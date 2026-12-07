@@ -219,6 +219,8 @@ body.shake #host,body.shake{animation:shake .45s linear}
 .tcol h3 .num{font-size:calc(var(--u)*3.6)}
 .chips{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:calc(var(--u)*.8);padding:calc(var(--u)*1.2);overflow:hidden}
 .chip{font-weight:800;font-size:calc(var(--u)*2.4*var(--sz-ui));padding:calc(var(--u)*.5) calc(var(--u)*1.2);background:#000a;border:1px solid #fff6;border-radius:99px;cursor:pointer;animation:popIn .4s both;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip .chipx{margin-left:calc(var(--u)*1);padding:0 calc(var(--u)*.7);border-radius:50%;background:#ff4d5e;color:#fff;font-size:.8em}
+.chip .chipx:hover{background:#ff1a33}
 .chip.off{opacity:1;border-style:dashed;color:#ffb3b3}
 .chip.bot{color:#c8e6ff}
 .bigBtn{font-family:var(--fd);letter-spacing:.06em;font-size:calc(var(--u)*4.4*var(--sz-btn));padding:calc(var(--u)*1) calc(var(--u)*4);border-radius:calc(var(--u)*1.6);border:calc(var(--u)*.4) solid #fff;color:#2a1400;background:linear-gradient(180deg,#fff2a8,#ffc83a 50%,#ff9000);box-shadow:0 0 calc(var(--u)*3) #ffae00}
@@ -415,6 +417,7 @@ body[data-mode=phone]{background:#050201}
     <div class="row">
       <button class="bigBtn" id="lStart">▶ START BATTLE</button>
       <button class="bigBtn sec" id="lChars">🥷</button>
+      <button class="bigBtn sec" id="lKickOff"></button>
       <button class="bigBtn sec" id="lBots">🤖 +2 test bots</button>
       <button class="bigBtn sec" id="lSet">⚙️ Settings</button>
       <button class="bigBtn sec" id="lHelp">❓</button>
@@ -606,7 +609,7 @@ const I = {
     netUrl: 'Phone link (web address of this file)', netUrlH: 'Only needed when you open the game from your computer (file://). If you open it from the web address, it is detected automatically.', room: 'Room code', newRoom: '🔄 New code',
     exp: '⬇ Export settings', imp: '📂 Import settings', factory: '⚠ Factory reset', credits: 'Placeholder fighters: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Network: PeerJS (MIT). QR: qrcode-generator (MIT).',
     size: '🔍 Display size', szUi: 'Text', szHud: 'HP bars', szChar: 'Characters', szQ: 'Question box', szBtn: 'Buttons',
-    plTitle: '👥 Players', plSearch: 'Search player…', kickOff: '🚫 Kick offline', cfKickOff: 'Remove all offline players?', plRen: 'Click name to rename · click avatar to change', capLab: '⚡ FIRST TO ANSWER', capNone: 'no correct answer', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'No players yet.', plHint: 'Tap ⇄ to move a player to the other team.', addBots: '🤖 +2 bots', clearBots: 'Remove bots', fixTitle: '⚖️ Fix HP', htHide: "Don't show at start",
+    plTitle: '👥 Players', kickOne: 'Remove this player', plSearch: 'Search player…', kickOff: '🚫 Kick offline', cfKickOff: 'Remove all offline players?', plRen: 'Click name to rename · click avatar to change', capLab: '⚡ FIRST TO ANSWER', capNone: 'no correct answer', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'No players yet.', plHint: 'Tap ⇄ to move a player to the other team.', addBots: '🤖 +2 bots', clearBots: 'Remove bots', fixTitle: '⚖️ Fix HP', htHide: "Don't show at start",
     ht1t: 'Join with your phone', ht1c: 'Scan the QR code, type your name, choose a team.',
     ht2t: 'Answer fast & right', ht2c: 'When enough of your team is correct, your fighter strikes first!',
     ht3t: 'Counter = Block', ht3c: 'If the other team is also correct a moment later, they raise a shield: damage −50%.',
@@ -645,7 +648,7 @@ const I = {
     netUrl: 'Link cho điện thoại (địa chỉ web của file này)', netUrlH: 'Chỉ cần khi bạn mở game từ máy tính (file://). Nếu mở bằng địa chỉ web thì game tự nhận.', room: 'Mã phòng', newRoom: '🔄 Đổi mã',
     exp: '⬇ Xuất cài đặt', imp: '📂 Nhập cài đặt', factory: '⚠ Khôi phục gốc', credits: 'Nhân vật mẫu: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Kết nối: PeerJS (MIT). QR: qrcode-generator (MIT).',
     size: '🔍 Cỡ hiển thị', szUi: 'Chữ', szHud: 'Thanh máu', szChar: 'Nhân vật', szQ: 'Khung câu hỏi', szBtn: 'Nút',
-    plTitle: '👥 Người chơi', plSearch: 'Tìm bạn…', kickOff: '🚫 Đuổi bạn offline', cfKickOff: 'Xóa tất cả bạn đang offline?', plRen: 'Bấm tên để đổi · bấm avatar để đổi hình', capLab: '⚡ TRẢ LỜI ĐÚNG ĐẦU TIÊN', capNone: 'không ai đúng', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'Chưa có người chơi.', plHint: 'Bấm ⇄ để chuyển bạn đó sang đội kia.', addBots: '🤖 +2 bot', clearBots: 'Xóa bot', fixTitle: '⚖️ Chỉnh máu', htHide: 'Không hiện khi mở game',
+    plTitle: '👥 Người chơi', kickOne: 'Xóa bạn này', plSearch: 'Tìm bạn…', kickOff: '🚫 Đuổi bạn offline', cfKickOff: 'Xóa tất cả bạn đang offline?', plRen: 'Bấm tên để đổi · bấm avatar để đổi hình', capLab: '⚡ TRẢ LỜI ĐÚNG ĐẦU TIÊN', capNone: 'không ai đúng', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'Chưa có người chơi.', plHint: 'Bấm ⇄ để chuyển bạn đó sang đội kia.', addBots: '🤖 +2 bot', clearBots: 'Xóa bot', fixTitle: '⚖️ Chỉnh máu', htHide: 'Không hiện khi mở game',
     ht1t: 'Vào game bằng điện thoại', ht1c: 'Quét mã QR, nhập tên, chọn đội.',
     ht2t: 'Trả lời nhanh và đúng', ht2c: 'Khi đủ số bạn trong đội trả lời đúng, nhân vật đội bạn ra đòn trước!',
     ht3t: 'Phản đòn = Đỡ', ht3c: 'Nếu đội kia cũng đúng ngay sau đó, họ dựng khiên: giảm 50% sát thương.',
@@ -1033,10 +1036,14 @@ function renderLobby() {
     const box = $('#ch' + k); box.innerHTML = '';
     ps.sort((a, b) => (a[1].joinedAt || 0) - (b[1].joinedAt || 0)).forEach(([id, p]) => {
       const c = document.createElement('div'); c.className = 'chip' + (p.online ? '' : ' off') + (p.bot ? ' bot' : '');
-      c.textContent = (p.bot ? '🤖 ' : '') + p.name; c.title = '⇄';
-      c.onclick = () => movePlayer(id); box.appendChild(c);
+      const nmS = document.createElement('span'); nmS.textContent = (p.bot ? '🤖 ' : '') + p.name; nmS.title = '⇄'; nmS.onclick = () => movePlayer(id);
+      const x = document.createElement('span'); x.className = 'chipx'; x.textContent = '✕'; x.title = t('kickOne');
+      x.onclick = e => { e.stopPropagation(); kickPlayer(id); };
+      c.append(nmS, x); box.appendChild(c);
     });
   });
+  const nOff = Object.values(S.players).filter(p => !p.online && !p.bot).length, kb = $('#lKickOff');
+  if (kb) { kb.textContent = t('kickOff') + (nOff ? ' (' + nOff + ')' : ''); kb.classList.toggle('hide', !nOff); }
   const w = []; if (!BANK.length) w.push(t('needQ')); if (!baseUrl()) w.push(t('needUrl'));
   $('#lobWarn').textContent = w.join('  ·  '); $('#lobWarn').classList.toggle('hide', !w.length);
   $('#lobNote').textContent = t('lobbyNote') + '  ·  ' + t('need', {n: P.thr + '%'});
@@ -1627,6 +1634,8 @@ async function initHost() {
   const old = LS.get('answerclash_session', null);
   if (old && old.players) {
     S.players = old.players; for (const p of Object.values(S.players)) p.online = !!p.bot;
+    // ở sảnh: bỏ người chơi cũ (bạn nào còn đang mở link sẽ tự vào lại); đang giữa ván thì giữ để học sinh nối lại
+    if (!old.phase || old.phase === 'lobby') for (const id of Object.keys(S.players)) if (!S.players[id].bot) delete S.players[id];
     if (old.phase && !['lobby'].includes(old.phase) && old.order && old.order.length) {
       Object.assign(S, {hp: old.hp, maxHp: old.maxHp, qi: old.qi, order: old.order, streak: old.streak || S.streak, winner: old.winner});
       if (old.phase === 'end') S.phase = 'end'; else { S.phase = 'between'; S.resume = true; }
@@ -1651,7 +1660,7 @@ async function initHost() {
   $('#bFull').onclick = toggleFull;
   $('#bNew').onclick = async () => { if (await ask(t('cfNew'))) newGame(true); };
   $('#bEnd').onclick = async () => { if (S.phase !== 'lobby' && S.phase !== 'end' && await ask(t('cfEnd'))) endGame(); };
-  $('#lStart').onclick = () => startGame(); $('#lBots').onclick = () => addBots(2); $('#lChars').onclick = openCharSel;
+  $('#lKickOff').onclick = async () => { if (await ask(t('cfKickOff'))) kickOffline(); }; $('#lStart').onclick = () => startGame(); $('#lBots').onclick = () => addBots(2); $('#lChars').onclick = openCharSel;
   $('#wBack').onclick = () => $('#winner').classList.add('hide');
   $('#wNew').onclick = () => newGame(false); $('#wLobby').onclick = () => newGame(true);
   $('#htPrev').onclick = () => showHowto(HT - 1); $('#htNext').onclick = () => HT === 4 ? $('#howto').classList.add('hide') : showHowto(HT + 1);
