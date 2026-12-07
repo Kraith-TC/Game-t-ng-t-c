@@ -248,7 +248,7 @@ body.shake #host,body.shake{animation:shake .45s linear}
 .seg button,.btn{font-size:1em;font-weight:800;color:#fff;background:#2b2b38;border:1px solid #fff4;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.8) calc(var(--u)*1.4)}
 .seg button.on{background:#ffc83a;color:#2a1400}
 .btn.y{background:#ffc83a;color:#2a1400}.btn.r{background:#c0283a}
-input[type=text],textarea{font-size:1em;font-family:var(--fb);padding:calc(var(--u)*.8);border-radius:calc(var(--u)*.6);border:1px solid #fff5;background:#000;color:#fff;width:100%}
+input[type=text],input[type=password],textarea{font-size:1em;font-family:var(--fb);padding:calc(var(--u)*.8);border-radius:calc(var(--u)*.6);border:1px solid #fff5;background:#000;color:#fff;width:100%}
 textarea{font-family:Consolas,'Courier New',monospace;height:42vh;resize:vertical;white-space:pre;font-size:.85em}
 .tcard{border:calc(var(--u)*.3) solid var(--c);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.4);margin-bottom:calc(var(--u)*1.6);background:color-mix(in srgb,var(--c) 14%,#0000)}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1)}
@@ -543,7 +543,7 @@ const DEF = {
   timeoutHit: true, autoNext: true, nextDelay: 4, anim: 3, maxQ: 20, shuffleQ: true, autoTeam: false, teamChoice: true,
   botAcc: 70, vol: 80, mute: false, catVol: {},
   sizes: {ui: 100, hud: 100, char: 100, q: 100, btn: 100},
-  phoneUrl: '', peerServer: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
+  useShared: true, phoneUrl: '', peerServer: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
 };
 const SND_CATS = ['start', 'charge', 'shoot', 'hit', 'block', 'gold', 'streak', 'tick', 'win', 'join'];
 const FX_TYPES = [['orb', '🔮'], ['fire', '🔥'], ['lightning', '⚡'], ['ice', '❄️'], ['slash', '⚔️'], ['beam', '🌀'], ['shuriken', '✴️'], ['meteor', '☄️']];
@@ -1456,6 +1456,7 @@ function buildSettings() {
     const e2 = el('button', {class: 'btn', text: t('imp')}); e2.onclick = () => fi.click();
     const e3 = el('button', {class: 'btn r', text: t('factory')}); e3.onclick = async () => { if (!await ask(t('cfReset'))) return; LS.del('answerclash_prefs'); LS.del('answerclash_session'); await IDB.clear(); location.reload(); };
     p.append(el('div', {class: 'seg'}, e1, e2, e3, fi));
+    buildGhPanel(p);
     p.append(el('p', {class: 'hint', text: t('credits')}));
   }
 }
@@ -1531,6 +1532,7 @@ function showHowto(i = 0) {
    HOST: INIT + INPUT
    ============================================================ */
 async function initHost() {
+  await syncFromRepo(false);
   BG.c = $('#bgc'); BG.x = BG.c.getContext('2d'); FX.c = $('#fxc'); FX.x = FX.c.getContext('2d');
   sizeCanvases(); bgInit(); requestAnimationFrame(loop);
   addEventListener('resize', () => { sizeCanvases(); refit(); });
@@ -1906,6 +1908,146 @@ function buildCharsTab(p) {
   const add = el('button', {class: 'btn y', text: t('cAdd')});
   add.onclick = () => { P.chars.push({...CHAR_TPL, id: 'c' + mkCode(6).toLowerCase(), name: 'Fighter ' + (P.chars.length + 1)}); saveP(); buildSettings(); setTimeout(() => { $('#tpane').scrollTop = 1e6; }, 30); };
   p.append(add);
+}
+
+/* ============================================================
+   SHARED SETTINGS ON GITHUB  (config/shared.json + config/img + config/snd)
+   - "Save to GitHub" writes the current settings, questions, characters and
+     uploaded images/sounds into the repo with ONE commit (needs a token).
+   - On start every device reads config/shared.json from the website itself
+     and applies it when its revision is new.
+   ============================================================ */
+Object.assign(I.en, {
+  ghTitle: '☁️ Shared settings (GitHub)', ghHint: 'Save once here → every computer that opens this website gets the same teams, characters, images, sounds and questions. Pages needs 1–2 minutes to update after saving.',
+  ghRepo: 'Repository', ghRepoH: 'owner/name, e.g. Kraith-TC/Game-t-ng-t-c', ghBranch: 'Branch', ghToken: 'Access token',
+  ghTokenH: 'Kept only in this browser. GitHub → Settings → Developer settings → Fine-grained tokens → this repo only → Contents: Read and write.',
+  ghSave: '⬆ Save to GitHub', ghLoad: '⬇ Load shared settings', ghUse: 'Load shared settings when the game opens', ghOn: 'ON', ghOff: 'OFF',
+  ghNeed: 'Fill in repository and token first.', ghWorking: 'Saving…', ghDone: 'Saved ✔ (revision {rev}). Other computers get it after the site updates (1–2 min).',
+  ghErr: 'GitHub error: ', ghNone: 'No shared settings found on this website (save from GitHub first, or open the game from its web address).', ghLoaded: 'Shared settings loaded ✔ (revision {rev}).',
+  ghConfirmLoad: 'Replace this computer\'s settings and images with the shared ones?',
+});
+Object.assign(I.vi, {
+  ghTitle: '☁️ Cài đặt dùng chung (GitHub)', ghHint: 'Lưu một lần ở đây → mọi máy mở web này đều có cùng đội, nhân vật, ảnh, âm thanh và câu hỏi. Sau khi lưu, GitHub Pages cần 1–2 phút để cập nhật.',
+  ghRepo: 'Repository', ghRepoH: 'dạng owner/name, ví dụ Kraith-TC/Game-t-ng-t-c', ghBranch: 'Nhánh', ghToken: 'Mã truy cập (token)',
+  ghTokenH: 'Chỉ lưu trong trình duyệt này. GitHub → Settings → Developer settings → Fine-grained tokens → chỉ chọn repo này → Contents: Read and write.',
+  ghSave: '⬆ Lưu lên GitHub', ghLoad: '⬇ Tải cài đặt dùng chung', ghUse: 'Tự tải cài đặt dùng chung khi mở game', ghOn: 'BẬT', ghOff: 'TẮT',
+  ghNeed: 'Hãy điền repository và token trước.', ghWorking: 'Đang lưu…', ghDone: 'Đã lưu ✔ (bản {rev}). Các máy khác sẽ nhận sau khi web cập nhật (1–2 phút).',
+  ghErr: 'Lỗi GitHub: ', ghNone: 'Không thấy cài đặt dùng chung trên web này (hãy lưu lên GitHub trước, hoặc mở game bằng địa chỉ web).', ghLoaded: 'Đã tải cài đặt dùng chung ✔ (bản {rev}).',
+  ghConfirmLoad: 'Thay cài đặt và ảnh trên máy này bằng bản dùng chung?',
+});
+
+const CFG_DIR = 'config', GH_KEY = 'answerclash_gh', CFG_REV = 'answerclash_cfgrev';
+const LOCAL_ONLY = ['room', 'peerServer', 'phoneUrl', 'howtoSeen'];   // never shared: they belong to one computer
+const EXT = {'image/png': 'png', 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/aac': 'aac', 'audio/webm': 'webm'};
+const SLOTS = ['idle', 'atk', 'ult'];
+
+function ghDefaults() {
+  const m = location.hostname.match(/^(.+)\.github\.io$/i), seg = location.pathname.split('/').filter(Boolean)[0];
+  return {repo: m && seg && !/\.html?$/i.test(seg) ? m[1] + '/' + seg : '', branch: 'main', token: ''};
+}
+const ghGet = () => ({...ghDefaults(), ...LS.get(GH_KEY, {})});
+function durlParts(d) {
+  const i = d.indexOf(','), meta = d.slice(5, i), mime = meta.split(';')[0];
+  const b64 = /;base64/i.test(meta) ? d.slice(i + 1) : btoa(unescape(encodeURIComponent(decodeURIComponent(d.slice(i + 1)))));
+  return {mime, b64};
+}
+const utf8b64 = s => btoa(unescape(encodeURIComponent(s)));
+function blobToDataURL(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); }); }
+
+async function ghCollect() {
+  const files = {}, images = {}, sounds = {};
+  for (const c of P.chars) for (const s of SLOTS) {
+    const key = 'cimg_' + c.id + '_' + s, d = await IDB.get(key); if (!d) continue;
+    const {mime, b64} = durlParts(d); const path = `${CFG_DIR}/img/${key}.${EXT[mime] || 'bin'}`; files[path] = b64; images[key] = path;
+  }
+  for (const cat of SND_CATS) {
+    const key = 'snd_' + cat, d = await IDB.get(key); if (!d) continue;
+    const {mime, b64} = durlParts(d); const path = `${CFG_DIR}/snd/${key}.${EXT[mime] || 'bin'}`; files[path] = b64; sounds[key] = path;
+  }
+  const prefs = JSON.parse(JSON.stringify(P)); LOCAL_ONLY.forEach(k => delete prefs[k]);
+  const rev = Date.now().toString(36);
+  files[CFG_DIR + '/shared.json'] = utf8b64(JSON.stringify({rev, saved: new Date().toISOString(), prefs, images, sounds}, null, 1));
+  return {files, rev};
+}
+async function ghApi(g, method, path, body) {
+  const r = await fetch('https://api.github.com/repos/' + g.repo + path, {method, headers: {Authorization: 'Bearer ' + g.token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch (e) {} throw new Error(r.status + ' ' + (m || r.statusText)); }
+  return r.json();
+}
+async function ghSave(g, say) {
+  const {files, rev} = await ghCollect();
+  say(t('ghWorking') + ' 1/4');
+  const ref = await ghApi(g, 'GET', '/git/ref/heads/' + encodeURIComponent(g.branch));
+  const head = ref.object.sha, cm = await ghApi(g, 'GET', '/git/commits/' + head);
+  const old = await ghApi(g, 'GET', '/git/trees/' + cm.tree.sha + '?recursive=1');
+  say(t('ghWorking') + ' 2/4');
+  const tree = [];
+  for (const [path, content] of Object.entries(files)) {
+    const b = await ghApi(g, 'POST', '/git/blobs', {content, encoding: 'base64'});
+    tree.push({path, mode: '100644', type: 'blob', sha: b.sha});
+  }
+  for (const o of old.tree || []) if (o.type === 'blob' && /^config\/(img|snd)\//.test(o.path) && !(o.path in files)) tree.push({path: o.path, mode: '100644', type: 'blob', sha: null});
+  say(t('ghWorking') + ' 3/4');
+  const nt = await ghApi(g, 'POST', '/git/trees', {base_tree: cm.tree.sha, tree});
+  const nc = await ghApi(g, 'POST', '/git/commits', {message: 'Answer Clash: save shared settings', tree: nt.sha, parents: [head]});
+  say(t('ghWorking') + ' 4/4');
+  await ghApi(g, 'PATCH', '/git/refs/heads/' + encodeURIComponent(g.branch), {sha: nc.sha});
+  LS.set(CFG_REV, rev);
+  return rev;
+}
+async function syncFromRepo(force) {
+  if (IS_PHONE || !/^https?:$/.test(location.protocol)) return null;
+  try {
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 5000);
+    const r = await fetch(CFG_DIR + '/shared.json?_=' + Date.now(), {cache: 'no-store', signal: ac.signal}); clearTimeout(to);
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (!force && (P.useShared === false || LS.get(CFG_REV, '') === j.rev)) return null;
+    const keep = {}; LOCAL_ONLY.forEach(k => keep[k] = P[k]);
+    P = loadPrefs({...j.prefs, ...keep});
+    for (const c of P.chars) for (const s of SLOTS) {
+      const key = 'cimg_' + c.id + '_' + s, path = (j.images || {})[key];
+      if (path) { const rr = await fetch(path + '?_=' + j.rev); if (rr.ok) await IDB.set(key, await blobToDataURL(await rr.blob())); } else await IDB.del(key);
+    }
+    for (const cat of SND_CATS) {
+      const key = 'snd_' + cat, path = (j.sounds || {})[key];
+      if (path) { const rr = await fetch(path + '?_=' + j.rev); if (rr.ok) await IDB.set(key, await blobToDataURL(await rr.blob())); } else await IDB.del(key);
+    }
+    LS.set(CFG_REV, j.rev); saveP();
+    return j.rev;
+  } catch (e) { console.warn('shared settings', e); return null; }
+}
+
+function buildGhPanel(p) {
+  const g = ghGet(), save = () => LS.set(GH_KEY, g);
+  p.append(el('h2', {text: t('ghTitle'), style: 'margin-top:calc(var(--u)*2.4)'}));
+  p.append(el('p', {class: 'hint', text: t('ghHint')}));
+  const inp = (k, type, ph) => { const i = el('input', {type, placeholder: ph || ''}); i.value = g[k] || ''; i.oninput = () => { g[k] = i.value.trim(); save(); }; return i; };
+  p.append(fld(t('ghRepo'), t('ghRepoH'), inp('repo', 'text', 'Kraith-TC/Game-t-ng-t-c')));
+  p.append(fld(t('ghBranch'), '', inp('branch', 'text', 'main')));
+  const tk = inp('token', 'password', 'github_pat_…'); tk.autocomplete = 'off';
+  p.append(fld(t('ghToken'), t('ghTokenH'), tk));
+  const msg = el('div', {class: 'hint', style: 'min-height:1.6em;font-weight:800'});
+  const say = (s, bad) => { msg.textContent = s; msg.style.color = bad ? '#ff8a8a' : ''; };
+  const b1 = el('button', {class: 'btn y', text: t('ghSave')});
+  b1.onclick = async () => {
+    if (!g.repo || !g.token) { say(t('ghNeed'), 1); return; }
+    b1.disabled = true;
+    try { say(t('ghDone', {rev: await ghSave(g, say)})); } catch (e) { say(t('ghErr') + e.message, 1); }
+    b1.disabled = false;
+  };
+  const b2 = el('button', {class: 'btn', text: t('ghLoad')});
+  b2.onclick = async () => {
+    if (!await ask(t('ghConfirmLoad'))) return;
+    say(t('ghWorking'));
+    const rev = await syncFromRepo(true);
+    if (!rev) { say(t('ghNone'), 1); return; }
+    await loadImages(); AU.uploads = {}; AU.bufs = {}; await loadSounds();
+    BANK = parseBank(P.bank).qs; renderFighters(); applyLook(); buildSettings();
+  };
+  const tg = el('button', {class: 'btn' + (P.useShared !== false ? ' on' : ''), text: t('ghUse') + ': ' + (P.useShared !== false ? t('ghOn') : t('ghOff'))});
+  tg.onclick = () => { P.useShared = P.useShared === false; saveP(); buildSettings(); };
+  p.append(el('div', {class: 'seg'}, b1, b2, tg), msg);
 }
 /* ============================================================
    PHONE (player) MODE
