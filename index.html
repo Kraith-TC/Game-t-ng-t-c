@@ -1261,7 +1261,7 @@ function clearCenter() {
 async function nextQuestion() {
   const g = S.gen;
   if (S.qi + 1 >= S.order.length) { endGame(); return; }
-  S.qi++; S.phase = 'intro'; S.resume = false; S.ans = {}; S.reach = [null, null]; S.countered = false; S.first = -1; S.paused = false;
+  S.qi++; S.phase = 'intro'; S.resume = false; S.ans = {}; S.reach = [null, null]; S.countered = false; S.blockEnd = null; S.first = -1; S.paused = false;
   S.gold = P.goldEvery > 0 && (S.qi + 1) % P.goldEvery === 0;
   document.body.classList.toggle('goldQ', S.gold);
   $('#goldChip').textContent = t('goldChip').replace('x2', 'x' + P.goldMult);
@@ -1291,9 +1291,9 @@ function tick() {
   if (!S || S.paused) return;
   const now = performance.now();
   if (S.phase === 'question') {
-    const left = S.qDur - (now - S.qStart), k = clamp((S.qDur0 || S.qDur) - (now - S.qStart), 0, 1e9) / (S.qDur0 || S.qDur);
-    $('#timer i').style.transform = `scaleX(${clamp(k, 0, 1)})`;
-    if (S.countered && S.first >= 0) { const bk = clamp(left / (P.counter * 1000), 0, 1); $('#blockT i').style.transform = `scaleX(${bk})`; }
+    const left = S.qDur - (now - S.qStart), k = clamp(left / S.qDur, 0, 1);
+    $('#timer i').style.transform = `scaleX(${k})`;
+    if (S.countered && S.first >= 0 && S.blockEnd != null) { const bk = clamp((S.blockEnd - now) / (P.counter * 1000), 0, 1); $('#blockT i').style.transform = `scaleX(${bk})`; if (bk <= 0) $('#blockT').classList.remove('on'); }
     const urgent = left < 3500; $('#timer').classList.toggle('urgent', urgent);
     if (urgent && left > 0) { const s = Math.ceil(left / 1000); if (s !== _lastTick) { _lastTick = s; AU.play('tick'); } }
     if (left <= 0) resolveTimeout();
@@ -1320,14 +1320,12 @@ function evaluate() {
   // first team reached its target: the other team only gets the (shorter) block time, not the whole question time
   const r1 = [0, 1].filter(i => S.reach[i] != null);
   if (r1.length === 1 && !S.countered && P.counter > 0) {
-    S.countered = true; const f = r1[0], used = now - S.qStart, left = S.qDur - used;
-    if (P.counter * 1000 < left) {
-      S.qDur = used + P.counter * 1000; S.first = f;
-      $('#blockT').classList.add('on'); $('#blockT').style.setProperty('--bc', P.teams[f].color);
-      const s = $('#status'); s.innerHTML = esc(t('first', {t: '\u0000'})).replace('\u0000', teamBadge(f)); s.classList.add('flash');
-      AU.play('charge'); chargeAura(f, true);
-      broadcast(pid => S.ans[pid] ? null : {t: 'hurry', remain: P.counter * 1000});
-    }
+    S.countered = true; const f = r1[0];
+    S.first = f; S.blockEnd = now + P.counter * 1000;   // block window runs on its own; the question itself keeps going
+    $('#blockT').classList.add('on'); $('#blockT').style.setProperty('--bc', P.teams[f].color);
+    const s = $('#status'); s.innerHTML = esc(t('first', {t: '\u0000'})).replace('\u0000', teamBadge(f)); s.classList.add('flash');
+    AU.play('charge'); chargeAura(f, true);
+    broadcast(pid => S.ans[pid] ? null : {t: 'hurry', remain: P.counter * 1000});
   }
   // no early stop at the target: wait until every online player answered (or time runs out) so slower students can finish
   if ((st[0].on + st[1].on) > 0 && st[0].tot >= st[0].on && st[1].tot >= st[1].on) finishQuestion();
@@ -1336,7 +1334,12 @@ function evaluate() {
 function finishQuestion() {
   if (S.phase !== 'question') return;
   const r = [0, 1].filter(i => S.reach[i] != null);
-  if (r.length === 2) resolve(S.reach[0] <= S.reach[1] ? 0 : 1, true);
+  if (r.length === 2) {
+    const att = S.countered && S.first >= 0 ? S.first : (S.reach[0] <= S.reach[1] ? 0 : 1), def = 1 - att;
+    // the other team only blocks if it reached its target inside the block window
+    const blocked = !S.countered || S.blockEnd == null || S.reach[def] <= S.blockEnd;
+    resolve(att, blocked, false);
+  }
   else if (r.length === 1) resolve(r[0], false);
   else resolveTimeout();
 }
@@ -1462,7 +1465,7 @@ function togglePause() {
   const now = performance.now();
   if (!S.paused) { S.paused = true; S.pausedAt = now; $('#status').textContent = t('paused'); }
   else {
-    const d = now - S.pausedAt; S.paused = false; S.qStart += d; S.counterEnd += d; $('#status').textContent = '';
+    const d = now - S.pausedAt; S.paused = false; S.qStart += d; S.counterEnd += d; if (S.blockEnd != null) S.blockEnd += d; $('#status').textContent = '';
     if (S.phase === 'between' && P.autoNext) nextQuestion();
   }
   broadcast(pid => ({t: 'pause', on: S.paused}));
