@@ -74,7 +74,7 @@ body.goldQ #tint{opacity:1}
 .fighter img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 0 calc(var(--u)*1.4) var(--tc)) drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2) #000c);transition:opacity .12s}
 #fA{--tc:var(--cA);--sc:var(--sA)}#fB{--tc:var(--cB);--sc:var(--sB)}
 .fighter.fit img{inset:0 auto 0 -40%;width:180%}
-.ansB{position:absolute;left:50%;top:calc(var(--u)*-6);translate:-50% 0;z-index:12;white-space:nowrap;text-align:center;padding:calc(var(--u)*.5) calc(var(--u)*2.4);border-radius:calc(var(--u)*2);background:#050a1ee8;border:calc(var(--u)*.55) solid var(--tc);box-shadow:0 0 calc(var(--u)*2.5) var(--tc);font-family:Verdana,Tahoma,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:#fff;font-weight:900;font-size:calc(var(--u)*5.4);line-height:1.1;-webkit-text-stroke:calc(var(--u)*.35) #000;paint-order:stroke fill}
+.ansB{position:relative;z-index:12;white-space:nowrap;text-align:center;padding:calc(var(--u)*.5) calc(var(--u)*2.4);border-radius:calc(var(--u)*2);background:#050a1ee8;border:calc(var(--u)*.55) solid var(--tc);box-shadow:0 0 calc(var(--u)*2.5) var(--tc);font-family:Verdana,Tahoma,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:#fff;font-weight:900;font-size:calc(var(--u)*5.2);line-height:1.05;-webkit-text-stroke:calc(var(--u)*.35) #000;paint-order:stroke fill}
 .ansB small{display:block;font-size:.38em;font-weight:800;color:#ffe9a8;-webkit-text-stroke:0}
 .ansB.full{background:#0b3d1fee;animation:ansPop .35s ease-out}
 @keyframes ansPop{50%{scale:1.15}}
@@ -372,6 +372,11 @@ body[data-mode=phone]{background:#050201}
 #hpA{--hc:var(--cA)}#hpB{--hc:var(--cB)}
 #hpA.low,#hpB.low{color:#ff6b78;--hc:#ff3b4e;animation:hpLow .8s ease-in-out infinite}
 @keyframes hpLow{50%{transform:scale(1.1)}}
+.pips{display:none!important}
+#ansA{--tc:var(--cA)}#ansB{--tc:var(--cB)}
+.th .prog{align-self:flex-start;font-size:calc(var(--u)*2.42*var(--sz-hud));margin-top:calc(var(--u)*-.1)}
+.th.R .prog{align-self:flex-end}
+.th .throw{flex-wrap:nowrap}
 </style>
 </head>
 <body data-mode="host" data-theme="arena">
@@ -385,18 +390,20 @@ body[data-mode=phone]{background:#050201}
     <div class="th L">
       <div class="tn outl" id="tnA">Blue</div>
       <div class="bar" id="barA"><div class="trail"></div><div class="fill"></div></div>
-      <div class="throw"><span class="num outl" id="hpA">100%</span><span class="pips" id="pipA"></span><span class="prog num" id="progA"></span></div>
+      <div class="throw"><span class="num outl" id="hpA">100%</span><div class="ansB hide" id="ansA"></div><span class="pips" id="pipA"></span></div>
+      <span class="prog num" id="progA"></span>
     </div>
     <div id="qcount"><span data-i="q">QUESTION</span> <span class="num" id="qn">0/0</span></div>
     <div class="th R">
       <div class="tn outl" id="tnB">Red</div>
       <div class="bar" id="barB"><div class="trail"></div><div class="fill"></div></div>
-      <div class="throw"><span class="num outl" id="hpB">100%</span><span class="pips" id="pipB"></span><span class="prog num" id="progB"></span></div>
+      <div class="throw"><span class="num outl" id="hpB">100%</span><div class="ansB hide" id="ansB"></div><span class="pips" id="pipB"></span></div>
+      <span class="prog num" id="progB"></span>
     </div>
   </div>
 
-  <div class="fighter idleBob" id="fA"><div class="ansB hide" id="ansA"></div><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
-  <div class="fighter idleBob" id="fB"><div class="ansB hide" id="ansB"></div><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
+  <div class="fighter idleBob" id="fA"><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
+  <div class="fighter idleBob" id="fB"><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
 
   <div id="center">
     <div id="streakBan"></div>
