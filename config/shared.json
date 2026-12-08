@@ -1,0 +1,132 @@
+{
+ "rev": "mxets8uw",
+ "saved": "2026-12-08T14:59:40.376Z",
+ "prefs": {
+  "lang": "en",
+  "theme": "arena",
+  "teams": [
+   {
+    "name": "Blue Dragons",
+    "color": "#2f8cff",
+    "char": "archer"
+   },
+   {
+    "name": "Red Phoenix",
+    "color": "#ff3b4f",
+    "char": "mystic"
+   }
+  ],
+  "chars": [
+   {
+    "id": "ninja",
+    "name": "Shadow Ninja",
+    "skill": "SHADOW STARS",
+    "skillColor": "#93ff6b",
+    "fx": "beam",
+    "facing": "right",
+    "art": "ninja",
+    "artAtk": "ninjaAtk"
+   },
+   {
+    "id": "brawler",
+    "name": "Iron Fist",
+    "skill": "BLAZE FIST",
+    "skillColor": "#ff7a1a",
+    "fx": "fire",
+    "facing": "right",
+    "art": "fighter",
+    "artAtk": "fighterAtk"
+   },
+   {
+    "id": "archer",
+    "name": "Sky Archer",
+    "skill": "FROST ARROWS",
+    "skillColor": "#04c6f1",
+    "fx": "beam",
+    "facing": "left",
+    "art": "archer",
+    "artAtk": "archerAtk"
+   },
+   {
+    "id": "knight",
+    "name": "Holy Knight",
+    "skill": "HOLY SLASH",
+    "skillColor": "#ffffff",
+    "fx": "slash",
+    "facing": "right",
+    "art": "knight",
+    "artAtk": "knight"
+   },
+   {
+    "id": "valkyrie",
+    "name": "Valkyrie",
+    "skill": "THUNDER STRIKE",
+    "skillColor": "#7ec8ff",
+    "fx": "lightning",
+    "facing": "right",
+    "art": "valkyrie",
+    "artAtk": "valkyrie"
+   },
+   {
+    "id": "mystic",
+    "name": "Mystic",
+    "skill": "METEOR FALL",
+    "skillColor": "#f709fb",
+    "fx": "orb",
+    "facing": "right",
+    "art": "mystic",
+    "artAtk": "mysticAtk"
+   }
+  ],
+  "qTime": 15,
+  "counter": 8,
+  "thr": 75,
+  "hp": 100,
+  "dmg": 10,
+  "dmgAuto": true,
+  "dmgEnd": 80,
+  "goldEvery": 3,
+  "goldMult": 2,
+  "revealSec": 4,
+  "teamSwitch": true,
+  "block": 50,
+  "streakBonus": 2,
+  "timeoutHit": true,
+  "autoNext": false,
+  "nextDelay": 4,
+  "anim": 2,
+  "maxQ": 0,
+  "shuffleQ": true,
+  "autoTeam": false,
+  "teamChoice": true,
+  "botAcc": 90,
+  "vol": 80,
+  "mute": false,
+  "catVol": {},
+  "sizes": {
+   "ui": 100,
+   "hud": 100,
+   "char": 100,
+   "q": 100,
+   "btn": 100
+  },
+  "useShared": true,
+  "autoFit": true,
+  "bank": "# Answer Clash question file\n# One question per line:  question | correct answer | wrong 1 | wrong 2 | wrong 3\n# (Lines starting with # are ignored. 1-3 wrong answers. Tabs from Google Sheets / Excel also work.)\nShe ___ to school every day. | goes | go | going | gone\nThey ___ football yesterday. | played | play | plays | playing\nI have lived here ___ 2019. | since | for | from | at\nOpposite of \"cheap\" | expensive | cheaper | free | small\nIf it rains, we ___ at home. | will stay | stayed | would stay | staying\n\"Huge\" means very ___. | big | small | old | fast\nHe is ___ than his brother. | taller | tallest | more tall | tall\nWhere ___ you born? | were | was | did | are\nChoose the correct spelling. | beautiful | beautifull | beatiful | beautyful\nWe ___ dinner when the phone rang. | were having | had | have | are having\nPlural of \"child\" | children | childs | childes | childrens\nA person who flies a plane is a ___. | pilot | driver | sailor | captain\nI'm not used to ___ up early. | getting | get | got | to get\n\"Rarely\" is closest to ___. | not often | always | quickly | loudly\nShe asked me where I ___. | lived | live | living | do live\nThere isn't ___ milk left. | any | some | many | a\nThe film was so ___ that I fell asleep. | boring | bored | bore | bores\nYou ___ wear a seatbelt. It's the law. | must | might | could | would\nPast tense of \"catch\" | caught | catched | cought | catch\nHe has ___ finished his homework. | already | yet | still | ever",
+  "rulesV2": true,
+  "rulesV3": true,
+  "maxQv2": true
+ },
+ "images": {
+  "cimg_archer_idle": "config/img/cimg_archer_idle.webp",
+  "cimg_archer_atk": "config/img/cimg_archer_atk.webp",
+  "cimg_archer_ult": "config/img/cimg_archer_ult.webp",
+  "cimg_knight_idle": "config/img/cimg_knight_idle.png",
+  "cimg_knight_atk": "config/img/cimg_knight_atk.webp",
+  "cimg_knight_ult": "config/img/cimg_knight_ult.webp",
+  "cimg_mystic_idle": "config/img/cimg_mystic_idle.webp",
+  "cimg_mystic_atk": "config/img/cimg_mystic_atk.png",
+  "cimg_mystic_ult": "config/img/cimg_mystic_ult.webp"
+ },
+ "sounds": {}
+}
