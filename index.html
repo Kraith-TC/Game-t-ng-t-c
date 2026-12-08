@@ -319,6 +319,8 @@ body[data-mode=phone]{background:#050201}
 .ph-teams{display:flex;flex-direction:column;gap:calc(3 * var(--u));width:100%}
 .ph-teams button{font-family:var(--fd);letter-spacing:.04em;font-size:1.4em;padding:calc(3.6 * var(--u));border-radius:calc(4 * var(--u));border:3px solid #fff3;color:#fff;background:var(--c);-webkit-text-stroke:1px #000;paint-order:stroke fill;opacity:.75}
 .ph-teams button.on{opacity:1;border-color:#fff;box-shadow:0 0 calc(5 * var(--u)) var(--c)}
+.ph-sw{display:flex;flex-direction:column;align-items:center;gap:calc(1.6 * var(--u));margin-top:calc(3 * var(--u))}
+.ph-swb{font-family:var(--fd);letter-spacing:.04em;font-size:calc(5 * var(--u));color:#fff;border:3px solid #fff;border-radius:calc(3 * var(--u));padding:calc(2 * var(--u)) calc(5 * var(--u));-webkit-text-stroke:calc(.4 * var(--u)) #000;paint-order:stroke fill;cursor:pointer}
 .ph-go{font-family:var(--fd);letter-spacing:.06em;font-size:1.6em;padding:calc(3 * var(--u)) calc(10 * var(--u));border-radius:calc(4 * var(--u));border:3px solid #fff;background:linear-gradient(180deg,#fff2a8,#ffc83a 50%,#ff9000);color:#2a1400}
 .ph-go:disabled{filter:saturate(.2)}
 .spin{width:calc(14 * var(--u));height:calc(14 * var(--u));border-radius:50%;border:calc(2 * var(--u)) solid #ffffff22;border-top-color:#ffc83a;animation:spin 1s linear infinite}
@@ -372,7 +374,7 @@ body[data-mode=phone]{background:#050201}
 
   <div id="center">
     <div id="streakBan"></div>
-    <div id="goldChip" class="hide" data-i="goldChip">⚡ GOLDEN QUESTION · DAMAGE x2 ⚡</div>
+    <div id="goldChip" class="hide" data-i="goldChip">⚡ HARD QUESTION · DAMAGE x2 ⚡</div>
     <div id="qbox"><div id="qtext"></div></div>
     <div id="timer"><i></i></div>
     <div id="ansLine"></div>
@@ -453,9 +455,9 @@ body[data-mode=phone]{background:#050201}
     <div class="ph-teams" id="phTeams"></div>
     <button class="ph-go" id="phGo">JOIN ▶</button>
   </div>
-  <div class="ph-s hide" id="phWait"><div class="ph-big">🎮</div><div class="ph-res" id="phWaitT"></div><div class="ph-msg" id="phWaitM"></div></div>
+  <div class="ph-s hide" id="phWait"><div class="ph-big">🎮</div><div class="ph-res" id="phWaitT"></div><div class="ph-msg" id="phWaitM"></div><div class="ph-sw" id="phSw"></div></div>
   <div class="ph-s hide" id="phQ">
-    <div class="ph-gold hide" id="phGold">⚡ GOLDEN x2 ⚡</div>
+    <div class="ph-gold hide" id="phGold">⚡ HARD x2 ⚡</div>
     <div class="ph-msg num" id="phQn"></div>
     <div class="ph-qbox"><div id="phQt"></div></div>
     <div class="ph-timer"><i id="phTi"></i></div>
@@ -534,29 +536,27 @@ const mkCode = n => Array.from({length: n}, () => CODE_CH[Math.random() * CODE_C
 /* ============================================================
    CONFIG / DEFAULTS
    ============================================================ */
-const SAMPLE_BANK = `# Answer Clash question file
-# One question per line:  question | correct answer | wrong 1 | wrong 2 | wrong 3
-# (Lines starting with # are ignored. 1-3 wrong answers. Tabs from Google Sheets / Excel also work.)
-She ___ to school every day. | goes | go | going | gone
-They ___ football yesterday. | played | play | plays | playing
-I have lived here ___ 2019. | since | for | from | at
-Opposite of "cheap" | expensive | cheaper | free | small
-If it rains, we ___ at home. | will stay | stayed | would stay | staying
-"Huge" means very ___. | big | small | old | fast
-He is ___ than his brother. | taller | tallest | more tall | tall
-Where ___ you born? | were | was | did | are
-Choose the correct spelling. | beautiful | beautifull | beatiful | beautyful
-We ___ dinner when the phone rang. | were having | had | have | are having
-Plural of "child" | children | childs | childes | childrens
-A person who flies a plane is a ___. | pilot | driver | sailor | captain
-I'm not used to ___ up early. | getting | get | got | to get
-"Rarely" is closest to ___. | not often | always | quickly | loudly
-She asked me where I ___. | lived | live | living | do live
-There isn't ___ milk left. | any | some | many | a
-The film was so ___ that I fell asleep. | boring | bored | bore | bores
-You ___ wear a seatbelt. It's the law. | must | might | could | would
-Past tense of "catch" | caught | catched | cought | catch
-He has ___ finished his homework. | already | yet | still | ever`;
+const SAMPLE_BANK = `question,correct,wrong1,wrong2,wrong3,hard
+She ___ to school every day.,goes,go,going,gone,
+They ___ football yesterday.,played,play,plays,playing,
+I have lived here ___ 2019.,since,for,from,at,
+"Opposite of ""cheap""",expensive,cheaper,free,small,
+"If it rains, we ___ at home.",will stay,stayed,would stay,staying,x
+"""Huge"" means very ___.",big,small,old,fast,
+He is ___ than his brother.,taller,tallest,more tall,tall,
+Where ___ you born?,were,was,did,are,
+Choose the correct spelling.,beautiful,beautifull,beatiful,beautyful,
+We ___ dinner when the phone rang.,were having,had,have,are having,x
+"Plural of ""child""",children,childs,childes,childrens,
+A person who flies a plane is a ___.,pilot,driver,sailor,captain,
+I'm not used to ___ up early.,getting,get,got,to get,x
+"""Rarely"" is closest to ___.",not often,always,quickly,loudly,x
+She asked me where I ___.,lived,live,living,do live,
+There isn't ___ milk left.,any,some,many,a,
+The film was so ___ that I fell asleep.,boring,bored,bore,bores,
+You ___ wear a seatbelt. It's the law.,must,might,could,would,
+"Past tense of ""catch""",caught,catched,cought,catch,
+He has ___ finished his homework.,already,yet,still,ever,x`;
 
 const DEF = {
   lang: 'en', theme: 'arena',
@@ -572,8 +572,8 @@ const DEF = {
     {id: 'valkyrie', name: 'Valkyrie', skill: 'THUNDER STRIKE', skillColor: '#7ec8ff', fx: 'lightning', facing: 'right', art: 'valkyrie', artAtk: 'valkyrie'},
     {id: 'mystic', name: 'Mystic', skill: 'METEOR FALL', skillColor: '#ff3d2e', fx: 'meteor', facing: 'right', art: 'mystic', artAtk: 'mysticAtk'},
   ],
-  qTime: 20, counter: 3, thr: 60, hp: 100, dmg: 10, dmgAuto: true, dmgEnd: 80, goldEvery: 3, goldMult: 2, block: 50, streakBonus: 2,
-  timeoutHit: true, autoNext: true, nextDelay: 4, anim: 3, maxQ: 0, shuffleQ: true, autoTeam: false, teamChoice: true,
+  qTime: 20, counter: 3, thr: 60, hp: 100, dmg: 10, dmgAuto: true, dmgEnd: 80, goldEvery: 0, goldMult: 2, revealSec: 4, teamSwitch: true, block: 50, streakBonus: 2,
+  timeoutHit: true, autoNext: false, nextDelay: 4, anim: 3, maxQ: 0, shuffleQ: true, autoTeam: false, teamChoice: true,
   botAcc: 70, vol: 80, mute: false, catVol: {},
   sizes: {ui: 100, hud: 100, char: 100, q: 100, btn: 100},
   useShared: true, phoneUrl: '', peerServer: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
@@ -587,7 +587,7 @@ const CHAR_TPL = {id: '', name: 'New fighter', skill: 'ULTIMATE', skillColor: '#
    ============================================================ */
 const I = {
   en: {
-    q: 'QUESTION', goldChip: '⚡ GOLDEN QUESTION · DAMAGE x2 ⚡', start: '▶ START BATTLE', bots: '🤖 +2 test bots', settings: '⚙️ Settings',
+    q: 'QUESTION', goldChip: '⚡ HARD QUESTION · DAMAGE x2 ⚡', start: '▶ START BATTLE', bots: '🤖 +2 test bots', settings: '⚙️ Settings',
     lobbyNote: 'Scan the QR code with your phone, type your name and pick a team.',
     needQ: 'No questions loaded. Open ⚙️ Settings → Questions.', needUrl: 'Phone link not set. Open ⚙️ Settings → Connect and paste the web address of this file (see the guide).',
     online: 'Online', offline: 'Offline – check internet', connecting: 'Connecting…', players: 'players',
@@ -595,17 +595,17 @@ const I = {
     fullHit: '💥 {t} could not block · full damage', chip: '⏱ Time up · {t} had more correct answers · weak hit', miss: '✖ MISS · nobody reached the target',
     stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', need: 'Need {n} correct per team',
     kill2: 'DOUBLE KILL', kill3: 'TRIPLE KILL', kill4: 'QUADRA KILL', kill5: 'PENTA KILL', killN: 'UNSTOPPABLE', inRow: '{t} · {n} in a row', shutdown: 'SHUTDOWN!',
-    hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · GOLDEN QUESTION · DAMAGE x{m}',
+    hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · HARD QUESTION · DAMAGE x{m}',
     winner: 'WINS!', draw: 'DRAW!', mvp: 'MVP: {list}', back: '⬅ Back', rematch: '🔁 Rematch', lobby: '👥 Lobby', paused: '⏸ PAUSED', next: 'Next ▶', cont: 'Continue ▶',
     cfNew: 'Start a new game? HP and scores reset, players stay.', cfEnd: 'End the game now and show the winner?', cfEmpty: 'A team has no players. Start anyway?', cfKick: 'Remove {n}?', cfReset: 'Reset ALL settings, images and sounds?',
     tabPlay: '▶ Play', tabTeams: '👥 Teams', tabQ: '❓ Questions', tabLook: '🎨 Look', tabSnd: '🔊 Sound', tabNet: '🌐 Connect', tabData: '💾 Data', close: '✖ Close',
-    sQTime: 'Time per question', sQTimeH: 'seconds', sCounter: 'Counter window', sCounterH: 'seconds the other team gets to block after the first team is right',
+    sQTime: 'Time per question', sQTimeH: 'seconds', sReveal: 'Show the answer before the attack', sRevealH: 'seconds the correct answer stays on the TV before the strike animation', sCounter: 'Counter window', sCounterH: 'seconds the other team gets to block after the first team is right',
     sThr: 'Team target', sThrH: '% of a team’s online players who must answer correctly to strike', sHp: 'Starting HP', sDmg: 'Damage per hit', sDmgAuto: 'Auto damage by question count', sDmgAutoH: 'more questions = smaller hits. You do not need to use every question', sDmgWin: 'A normal game ends after about this % of the questions', sDmgNow: 'Now: ≈{d} HP per hit · {n} questions · KO after ~{k} questions', sGold: 'Golden question every', sGoldH: 'questions (0 = off)',
-    sGoldM: 'Golden damage ×', sBlock: 'Block reduces damage by', sStreak: 'Streak bonus', sStreakH: 'extra damage for each hit in a row after the first', sTimeout: 'When time runs out', sTimeoutH: 'team with more correct answers gets a weak hit (½)',
-    sAuto: 'Auto next question', sDelay: 'Pause before next', sAnim: 'Animation length', sMaxQ: 'Questions per game', sMaxQH: '0 = use every question you add', sShuffle: 'Shuffle question order', sTeamPick: 'Students pick their team', sTeamPickH: 'off = game balances teams automatically', sBot: 'Test bot accuracy',
+    sGoldM: 'Hard question damage ×', sBlock: 'Block reduces damage by', sStreak: 'Streak bonus', sStreakH: 'extra damage for each hit in a row after the first', sTimeout: 'When time runs out', sTimeoutH: 'team with more correct answers gets a weak hit (½)',
+    sTeamSw: 'Students can switch team in the waiting room', sTeamSwH: 'adds a switch button on their phone until the game starts', sGrpTime: '⏱ Time', sGrpDmg: '💥 Damage', sGrpPl: '👥 Players', sGrpQ: '❓ Questions', sGrpRule: '⚔️ Rules', sAuto: 'Auto next question (off = teacher presses Next)', sDelay: 'Pause before next', sAnim: 'Animation length', sMaxQ: 'Questions per game', sMaxQH: '0 = use every question you add', sShuffle: 'Shuffle question order', sTeamPick: 'Students pick their team', sTeamPickH: 'off = game balances teams automatically', sBot: 'Test bot accuracy',
     on: 'On', off: 'Off', teamName: 'Team name', teamColor: 'Team colour', skillName: 'Ultimate skill name', skillColor: 'Skill colour', flip: 'Face the other way',
     imgIdle: 'Standing', imgAtk: 'Attack pose', imgUlt: 'Ultimate art (cut-in)', upload: 'Upload', remove: 'Remove', imgHint: 'PNG with transparent background works best. Missing images fall back to the standing image.',
-    qHint: 'Paste questions here (from a file, Google Sheets or Excel), then press Apply.', apply: '✔ Apply', importF: '📂 Import file', template: '⬇ Download template', sample: '↺ Sample questions', qOk: '{n} questions ready.', qErr: 'Line {l} skipped: needs a question, a correct answer and at least one wrong answer.',
+    qHint: 'Use a CSV file (Excel / Google Sheets): question, correct, wrong1, wrong2, wrong3, hard. Put x in the hard column to make a question hard (damage ×). Import a file or paste here, then press Apply.', apply: '✔ Apply', importF: '📂 Import CSV', template: '⬇ CSV template', exportQ: '⬇ Export CSV', hardN: '{n} hard questions', sample: '↺ Sample questions', qOk: '{n} questions ready.', qErr: 'Line {l} skipped: needs a question, a correct answer and at least one wrong answer.',
     theme: 'Theme', thArena: '🔥 Arena (teens/adults)', thKids: '🌈 Kids', vol: 'Master volume', mute: 'Mute', preview: '▶', reset: '↺',
     netUrl: 'Phone link (web address of this file)', netUrlH: 'Only needed when you open the game from your computer (file://). If you open it from the web address, it is detected automatically.', room: 'Room code', newRoom: '🔄 New code',
     exp: '⬇ Export settings', imp: '📂 Import settings', factory: '⚠ Factory reset', credits: 'Placeholder fighters: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Network: PeerJS (MIT). QR: qrcode-generator (MIT).',
@@ -620,13 +620,13 @@ const I = {
     tabChars: '🥷 Characters', fighter: 'Fighter', chooseChars: '🥷 Choose fighters', csTitle: 'CHOOSE YOUR FIGHTERS', csPick: 'Tap a team, then tap a fighter', random: '🎲 Random', done: '✔ Done',
     cName: 'Fighter name', cFx: 'Attack effect', cFacing: 'Images face', faceR: '→ right', faceL: '← left', cPreview: '▶ Test effect', cDel: '🗑 Delete', cAdd: '➕ Add fighter', cHint: 'Upload 3 images per fighter. Tell the game which way your images face, it turns them to face the enemy.', cMin: 'Keep at least 2 fighters.',
     fx_orb: 'Energy orb', fx_fire: 'Fireball', fx_lightning: 'Lightning', fx_ice: 'Ice shards', fx_slash: 'Sword slash', fx_beam: 'Mega beam', fx_shuriken: 'Shuriken', fx_meteor: 'Meteor',
-    pConn: 'Connecting to the game…', pName: 'Your name', pJoin: 'JOIN ▶', pPick: 'Choose your team', pAuto: 'The game will put you in a team', pIn: 'You are in', pLook: 'Look at the TV – the battle starts soon!',
+    pConn: 'Connecting to the game…', pName: 'Your name', pJoin: 'JOIN ▶', pPick: 'Choose your team', pAuto: 'The game will put you in a team', pIn: 'You are in', pLook: 'Look at the TV – the battle starts soon!', pSw: 'Switch to {t}', pSwH: 'Wrong team? You can switch until the game starts.',
     pSent: '✓ Answer locked – waiting for the others…', pTooLate: 'Time is up!', pRight: 'CORRECT!', pWrong: 'WRONG', pNoAns: 'NO ANSWER', pCorrect: 'Answer:', pYour: 'You chose:',
     pTeamHit: '⚔ Your team attacked!', pTeamBlocked: '🛡 Your team blocked the attack!', pTeamGotHit: '💥 Your team was hit!', pTeamHitBlocked: '⚔ Your team attacked – but it was blocked', pMiss: 'Nobody hit this time.',
     pEnd: 'Game over', pWin: '🎉 Your team won!', pLose: 'Your team lost – good fight!', pDraw: 'Draw!', pScore: 'Your score', pRank: 'Rank in your team', pKicked: 'You were removed from the game.', pLost: 'Connection lost – reconnecting…', pNoRoom: 'Game not found. Check the code / ask the teacher to open the game.', pPaused: '⏸ Paused',
   },
   vi: {
-    q: 'CÂU', goldChip: '⚡ CÂU VÀNG · SÁT THƯƠNG x2 ⚡', start: '▶ BẮT ĐẦU', bots: '🤖 +2 bot thử', settings: '⚙️ Cài đặt',
+    q: 'CÂU', goldChip: '⚡ CÂU KHÓ · SÁT THƯƠNG x2 ⚡', start: '▶ BẮT ĐẦU', bots: '🤖 +2 bot thử', settings: '⚙️ Cài đặt',
     lobbyNote: 'Quét mã QR bằng điện thoại, nhập tên và chọn đội.',
     needQ: 'Chưa có câu hỏi. Mở ⚙️ Cài đặt → Câu hỏi.', needUrl: 'Chưa có link cho điện thoại. Mở ⚙️ Cài đặt → Kết nối và dán địa chỉ web của file này (xem hướng dẫn).',
     online: 'Đã kết nối', offline: 'Mất kết nối – kiểm tra internet', connecting: 'Đang kết nối…', players: 'người chơi',
@@ -634,17 +634,17 @@ const I = {
     fullHit: '💥 {t} không đỡ được · trúng trọn', chip: '⏱ Hết giờ · {t} đúng nhiều hơn · đánh nhẹ', miss: '✖ TRƯỢT · không đội nào đạt mục tiêu',
     stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', need: 'Mỗi đội cần {n} bạn đúng',
     kill2: 'DOUBLE KILL', kill3: 'TRIPLE KILL', kill4: 'QUADRA KILL', kill5: 'PENTA KILL', killN: 'UNSTOPPABLE', inRow: '{t} · {n} lần liên tiếp', shutdown: 'SHUTDOWN!',
-    hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · CÂU VÀNG · SÁT THƯƠNG x{m}',
+    hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · CÂU KHÓ · SÁT THƯƠNG x{m}',
     winner: 'CHIẾN THẮNG!', draw: 'HÒA!', mvp: 'MVP: {list}', back: '⬅ Quay lại', rematch: '🔁 Đấu lại', lobby: '👥 Phòng chờ', paused: '⏸ TẠM DỪNG', next: 'Câu tiếp ▶', cont: 'Tiếp tục ▶',
     cfNew: 'Chơi ván mới? Máu và điểm sẽ reset, người chơi giữ nguyên.', cfEnd: 'Kết thúc ngay và xem đội thắng?', cfEmpty: 'Có đội chưa có người chơi. Vẫn bắt đầu?', cfKick: 'Xóa {n}?', cfReset: 'Xóa TẤT CẢ cài đặt, ảnh và âm thanh?',
     tabPlay: '▶ Luật chơi', tabTeams: '👥 Đội & nhân vật', tabQ: '❓ Câu hỏi', tabLook: '🎨 Giao diện', tabSnd: '🔊 Âm thanh', tabNet: '🌐 Kết nối', tabData: '💾 Dữ liệu', close: '✖ Đóng',
-    sQTime: 'Thời gian mỗi câu', sQTimeH: 'giây', sCounter: 'Thời gian phản đòn', sCounterH: 'số giây đội kia còn được trả lời để đỡ đòn',
+    sQTime: 'Thời gian mỗi câu', sQTimeH: 'giây', sReveal: 'Hiện đáp án trước khi ra đòn', sRevealH: 'số giây đáp án đúng hiện trên TV trước khi tung chiêu', sCounter: 'Thời gian phản đòn', sCounterH: 'số giây đội kia còn được trả lời để đỡ đòn',
     sThr: 'Mục tiêu của đội', sThrH: '% số bạn online của đội phải trả lời đúng thì mới ra đòn', sHp: 'Máu ban đầu', sDmg: 'Sát thương mỗi đòn', sDmgAuto: 'Tự chia sát thương theo số câu', sDmgAutoH: 'càng nhiều câu thì mỗi đòn càng nhẹ. Không cần dùng hết mọi câu', sDmgWin: 'Một ván bình thường kết thúc sau khoảng % số câu', sDmgNow: 'Hiện tại: ≈{d} máu/đòn · {n} câu · KO sau ~{k} câu', sGold: 'Câu vàng mỗi', sGoldH: 'câu (0 = tắt)',
-    sGoldM: 'Câu vàng nhân ×', sBlock: 'Đỡ đòn giảm sát thương', sStreak: 'Thưởng chuỗi thắng', sStreakH: 'cộng thêm sát thương cho mỗi lần thắng liên tiếp sau lần đầu', sTimeout: 'Khi hết giờ', sTimeoutH: 'đội đúng nhiều hơn được đánh nhẹ (½)',
-    sAuto: 'Tự chuyển câu', sDelay: 'Nghỉ trước câu sau', sAnim: 'Độ dài hiệu ứng', sMaxQ: 'Số câu mỗi ván', sMaxQH: '0 = dùng hết mọi câu đã thêm', sShuffle: 'Xáo trộn thứ tự câu', sTeamPick: 'Học sinh tự chọn đội', sTeamPickH: 'tắt = game tự chia đội cho đều', sBot: 'Độ chính xác của bot',
+    sGoldM: 'Câu khó nhân sát thương ×', sBlock: 'Đỡ đòn giảm sát thương', sStreak: 'Thưởng chuỗi thắng', sStreakH: 'cộng thêm sát thương cho mỗi lần thắng liên tiếp sau lần đầu', sTimeout: 'Khi hết giờ', sTimeoutH: 'đội đúng nhiều hơn được đánh nhẹ (½)',
+    sTeamSw: 'Học sinh được tự đổi đội ở phòng chờ', sTeamSwH: 'hiện nút đổi đội trên điện thoại cho đến khi game bắt đầu', sGrpTime: '⏱ Thời gian', sGrpDmg: '💥 Sát thương', sGrpPl: '👥 Người chơi', sGrpQ: '❓ Câu hỏi', sGrpRule: '⚔️ Luật', sAuto: 'Tự chuyển câu (tắt = thầy bấm Next)', sDelay: 'Nghỉ trước câu sau', sAnim: 'Độ dài hiệu ứng', sMaxQ: 'Số câu mỗi ván', sMaxQH: '0 = dùng hết mọi câu đã thêm', sShuffle: 'Xáo trộn thứ tự câu', sTeamPick: 'Học sinh tự chọn đội', sTeamPickH: 'tắt = game tự chia đội cho đều', sBot: 'Độ chính xác của bot',
     on: 'Bật', off: 'Tắt', teamName: 'Tên đội', teamColor: 'Màu đội', skillName: 'Tên chiêu cuối', skillColor: 'Màu chiêu', flip: 'Quay mặt ngược lại',
     imgIdle: 'Đứng', imgAtk: 'Tư thế đánh', imgUlt: 'Ảnh chiêu cuối (cut-in)', upload: 'Tải ảnh', remove: 'Xóa', imgHint: 'Ảnh PNG nền trong suốt là đẹp nhất. Thiếu ảnh nào game sẽ dùng ảnh Đứng thay thế.',
-    qHint: 'Dán câu hỏi vào đây (từ file, Google Sheets hoặc Excel), rồi bấm Áp dụng.', apply: '✔ Áp dụng', importF: '📂 Nhập file', template: '⬇ Tải file mẫu', sample: '↺ Câu hỏi mẫu', qOk: 'Đã sẵn sàng {n} câu.', qErr: 'Bỏ qua dòng {l}: cần câu hỏi, đáp án đúng và ít nhất 1 đáp án sai.',
+    qHint: 'Dùng file CSV (Excel / Google Sheets): question, correct, wrong1, wrong2, wrong3, hard. Ghi x vào cột hard để đánh dấu câu khó (nhân sát thương). Nhập file hoặc dán vào đây rồi bấm Áp dụng.', apply: '✔ Áp dụng', importF: '📂 Nhập CSV', template: '⬇ File CSV mẫu', exportQ: '⬇ Xuất CSV', hardN: '{n} câu khó', sample: '↺ Câu hỏi mẫu', qOk: 'Đã sẵn sàng {n} câu.', qErr: 'Bỏ qua dòng {l}: cần câu hỏi, đáp án đúng và ít nhất 1 đáp án sai.',
     theme: 'Giao diện', thArena: '🔥 Đấu trường (teen/người lớn)', thKids: '🌈 Trẻ em', vol: 'Âm lượng chung', mute: 'Tắt tiếng', preview: '▶', reset: '↺',
     netUrl: 'Link cho điện thoại (địa chỉ web của file này)', netUrlH: 'Chỉ cần khi bạn mở game từ máy tính (file://). Nếu mở bằng địa chỉ web thì game tự nhận.', room: 'Mã phòng', newRoom: '🔄 Đổi mã',
     exp: '⬇ Xuất cài đặt', imp: '📂 Nhập cài đặt', factory: '⚠ Khôi phục gốc', credits: 'Nhân vật mẫu: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Kết nối: PeerJS (MIT). QR: qrcode-generator (MIT).',
@@ -658,7 +658,7 @@ const I = {
     tabChars: '🥷 Nhân vật', fighter: 'Nhân vật', chooseChars: '🥷 Chọn nhân vật', csTitle: 'CHỌN NHÂN VẬT', csPick: 'Bấm vào một đội, rồi bấm nhân vật', random: '🎲 Ngẫu nhiên', done: '✔ Xong',
     cName: 'Tên nhân vật', cFx: 'Hiệu ứng đòn đánh', cFacing: 'Ảnh đang quay mặt về', faceR: '→ phải', faceL: '← trái', cPreview: '▶ Thử hiệu ứng', cDel: '🗑 Xóa', cAdd: '➕ Thêm nhân vật', cHint: 'Mỗi nhân vật 3 ảnh. Chọn hướng mặt của ảnh, game sẽ tự xoay cho nhân vật nhìn về phía đối thủ.', cMin: 'Cần ít nhất 2 nhân vật.',
     fx_orb: 'Cầu năng lượng', fx_fire: 'Cầu lửa', fx_lightning: 'Sấm sét', fx_ice: 'Mũi băng', fx_slash: 'Chém kiếm', fx_beam: 'Chưởng lực', fx_shuriken: 'Phi tiêu', fx_meteor: 'Thiên thạch',
-    pConn: 'Đang kết nối vào game…', pName: 'Tên của bạn', pJoin: 'VÀO GAME ▶', pPick: 'Chọn đội', pAuto: 'Game sẽ tự xếp đội cho bạn', pIn: 'Bạn ở đội', pLook: 'Nhìn lên TV – trận đấu sắp bắt đầu!',
+    pConn: 'Đang kết nối vào game…', pName: 'Tên của bạn', pJoin: 'VÀO GAME ▶', pPick: 'Chọn đội', pAuto: 'Game sẽ tự xếp đội cho bạn', pIn: 'Bạn ở đội', pLook: 'Nhìn lên TV – trận đấu sắp bắt đầu!', pSw: 'Chuyển sang {t}', pSwH: 'Nhầm đội? Bạn có thể đổi cho đến khi game bắt đầu.',
     pSent: '✓ Đã chốt đáp án – chờ các bạn khác…', pTooLate: 'Hết giờ!', pRight: 'ĐÚNG RỒI!', pWrong: 'SAI RỒI', pNoAns: 'CHƯA TRẢ LỜI', pCorrect: 'Đáp án:', pYour: 'Bạn chọn:',
     pTeamHit: '⚔ Đội bạn ra đòn!', pTeamBlocked: '🛡 Đội bạn đỡ được đòn!', pTeamGotHit: '💥 Đội bạn bị trúng đòn!', pTeamHitBlocked: '⚔ Đội bạn ra đòn – nhưng bị đỡ', pMiss: 'Lượt này không ai trúng.',
     pEnd: 'Hết trận', pWin: '🎉 Đội bạn thắng!', pLose: 'Đội bạn thua – chơi hay lắm!', pDraw: 'Hòa!', pScore: 'Điểm của bạn', pRank: 'Hạng trong đội', pKicked: 'Bạn đã bị mời ra khỏi game.', pLost: 'Mất kết nối – đang kết nối lại…', pNoRoom: 'Không tìm thấy game. Kiểm tra mã / nhờ thầy cô mở game.', pPaused: '⏸ Tạm dừng',
@@ -712,6 +712,11 @@ function parseCSVLine(line) {
   }
   out.push(cur); return out;
 }
+const HARD_WORD = /^(hard|difficult|khó|kho|★|\*|x2)$/i, HARD_COL = /^(hard|difficult|difficulty|khó|kho|level)$/i, HARD_YES = /^(x|1|y|yes|true|hard|khó|kho|★|\*|x2|✓|v)$/i;
+function bankToCSV(qs) {
+  const q = v => /[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  return '\ufeff' + ['question,correct,wrong1,wrong2,wrong3,hard'].concat(qs.map(o => [o.q, o.opts[0], o.opts[1] || '', o.opts[2] || '', o.opts[3] || '', o.hard ? 'x' : ''].map(q).join(','))).join('\r\n');
+}
 function parseBank(text) {
   const qs = [], errs = [];
   text = String(text || '').replace(/^﻿/, '');
@@ -721,23 +726,28 @@ function parseBank(text) {
       JSON.parse(tt).forEach((o, i) => {
         const w = (o.wrong || o.w || []).map(String).map(s => s.trim()).filter(Boolean).slice(0, 3);
         const q = String(o.question || o.q || '').trim(), a = String(o.answer || o.a || '').trim();
-        if (q && a && w.length) qs.push({q, opts: [a, ...w]}); else errs.push(i + 1);
+        if (q && a && w.length) qs.push({q, opts: [a, ...w], hard: !!(o.hard || o.difficult)}); else errs.push(i + 1);
       });
       return {qs, errs};
     } catch (e) { /* fall through */ }
   }
+  let hardIdx = -1;
   text.split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (!line || line.startsWith('#') || line.startsWith('//')) return;
     let cells;
     if (raw.includes('\t')) cells = raw.split('\t');
     else if (line.includes('|')) cells = line.split('|');
+    else if (!line.includes(',') && line.includes(';')) cells = line.split(';');
     else cells = parseCSVLine(line);
     cells = cells.map(s => s.trim());
     while (cells.length && !cells[cells.length - 1]) cells.pop();
-    if (i === 0 || qs.length === 0) { const h = (cells[0] || '').toLowerCase(); if (/^(question|câu hỏi|cau hoi|q)$/.test(h)) return; }
-    const [q, a, ...w] = cells; const wr = w.filter(Boolean).slice(0, 3);
-    if (q && a && wr.length) qs.push({q, opts: [a, ...wr]}); else errs.push(i + 1);
+    if (qs.length === 0) { const h = (cells[0] || '').toLowerCase(); if (/^(question|câu hỏi|cau hoi|q)$/.test(h)) { hardIdx = cells.findIndex(c => HARD_COL.test(c)); return; } }
+    let hard = false, body = cells;
+    if (hardIdx >= 2) { hard = HARD_YES.test(cells[hardIdx] || ''); body = cells.slice(0, hardIdx); }
+    else if (cells.length >= 4 && HARD_WORD.test(cells[cells.length - 1])) { hard = true; body = cells.slice(0, -1); }
+    const [q, a, ...w] = body; const wr = w.filter(Boolean).slice(0, 3);
+    if (q && a && wr.length) qs.push({q, opts: [a, ...wr], hard}); else errs.push(i + 1);
   });
   return {qs, errs};
 }
@@ -836,6 +846,7 @@ document.body.dataset.mode = IS_PHONE ? 'phone' : 'host';
 let P = loadPrefs(LS.get('answerclash_prefs', {}));
 function loadPrefs(saved) {
   const p = deepMerge(DEF, saved || {});
+  if (saved && !saved.rulesV2) { p.autoNext = false; p.revealSec = 4; p.rulesV2 = true; }
   if (saved && !saved.maxQv2) { p.maxQ = 0; p.maxQv2 = true; } // bản cũ mặc định 20 câu → nay mặc định dùng tất cả
   if (saved && Array.isArray(saved.chars) && saved.chars.length >= 2) p.chars = saved.chars.map(c => ({...CHAR_TPL, ...c}));
   else p.chars = DEF.chars.map(c => ({...c}));
@@ -1088,7 +1099,7 @@ function startHost() {
     else if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { NET.status = 'error'; renderNet(); setTimeout(() => { if (NET.peer === peer && (peer.disconnected || peer.destroyed)) startHost(); }, 4000); }
   });
 }
-function helloInfo() { return {lang: P.lang, teams: P.teams.map(x => ({name: x.name, color: x.color})), counts: [0, 1].map(i => teamPlayers(i, true).length), pick: P.teamChoice, phase: S.phase}; }
+function helloInfo() { return {lang: P.lang, teams: P.teams.map(x => ({name: x.name, color: x.color})), counts: [0, 1].map(i => teamPlayers(i, true).length), pick: P.teamChoice, sw: !!P.teamSwitch, phase: S.phase}; }
 function sendTo(pid, m) { const c = NET.conns.get(pid); if (c && c.open) { try { c.send(m); } catch (e) {} } }
 function broadcast(fn) { for (const [pid, c] of NET.conns) { const m = fn(pid); if (m && c.open) { try { c.send(m); } catch (e) {} } } }
 function onClose(conn) {
@@ -1113,7 +1124,7 @@ function onMsg(conn, m) {
     sendCurrent(pid);
     renderLobby(); renderHUD(); saveS();
   } else if (m.t === 'team') {
-    const pid = conn._pid; const p = S.players[pid]; if (!p || !P.teamChoice || S.phase !== 'lobby') return;
+    const pid = conn._pid; const p = S.players[pid]; if (!p || !P.teamSwitch || S.phase !== 'lobby') return;
     if (m.team === 0 || m.team === 1) { p.team = m.team; conn.send({t: 'welcome', pid, name: p.name, team: p.team, score: p.score, ...helloInfo()}); renderLobby(); saveS(); }
   } else if (m.t === 'ans') {
     onAnswer(conn._pid, m.qi, m.c);
@@ -1129,7 +1140,7 @@ function sendCurrent(pid) {
   const p = S.players[pid];
   if (['question', 'counter'].includes(S.phase) && !S.ans[pid]) sendTo(pid, qPayload(pid));
   else if (S.phase === 'end') sendTo(pid, endPayload(pid));
-  else sendTo(pid, {t: 'wait', team: p.team, score: p.score});
+  else sendTo(pid, {t: 'wait', team: p.team, score: p.score, lobby: S.phase === 'lobby', sw: !!P.teamSwitch});
 }
 function movePlayer(pid) {
   const p = S.players[pid]; if (!p) return; p.team = 1 - p.team;
@@ -1245,34 +1256,24 @@ function onAnswer(pid, qi, c) {
   renderProg(); evaluate();
 }
 function evaluate() {
-  if (!S || !['question', 'counter'].includes(S.phase) || S.paused) return;
+  if (!S || S.phase !== 'question' || S.paused) return;
   const st = [teamStats(0), teamStats(1)], now = performance.now();
   [0, 1].forEach(i => { if (S.reach[i] == null && st[i].on > 0 && st[i].corr >= st[i].need) S.reach[i] = now; });
-  // a team that can no longer reach its target (too many wrong answers) stops the wait
-  const can = st.map((s, i) => S.reach[i] != null || (s.on > 0 && s.on - (s.tot - s.corr) >= s.need));
-  if (S.phase === 'question') {
-    const r = [0, 1].filter(i => S.reach[i] != null);
-    if (r.length === 2) { resolve(S.reach[0] <= S.reach[1] ? 0 : 1, true); return; }
-    if (r.length === 1) {
-      const f = r[0], o = 1 - f; S.first = f;
-      if (st[o].on === 0 || st[o].tot >= st[o].on || !can[o]) { resolve(f, false); return; }
-      S.phase = 'counter'; S.counterEnd = now + P.counter * 1000;
-      const s = $('#status'); s.innerHTML = esc(t('first', {t: '\u0000'})).replace('\u0000', teamBadge(f)); s.classList.add('flash');
-      AU.play('charge'); chargeAura(f, true);
-      broadcast(pid => S.ans[pid] ? null : {t: 'hurry', remain: P.counter * 1000});
-      return;
-    }
-    if ((st[0].tot >= st[0].on && st[1].tot >= st[1].on && (st[0].on + st[1].on) > 0) || (!can[0] && !can[1])) resolveTimeout();
-  } else {
-    const o = 1 - S.first;
-    if (S.reach[o] != null) resolve(S.first, true);
-    else if (st[o].tot >= st[o].on || !can[o]) resolve(S.first, false);
-  }
+  // no early stop at the target: wait until every online player answered (or time runs out) so slower students can finish
+  if ((st[0].on + st[1].on) > 0 && st[0].tot >= st[0].on && st[1].tot >= st[1].on) finishQuestion();
+}
+// who strikes: the team that reached its target first; if the other team also reached it, it blocks
+function finishQuestion() {
+  if (S.phase !== 'question') return;
+  const r = [0, 1].filter(i => S.reach[i] != null);
+  if (r.length === 2) resolve(S.reach[0] <= S.reach[1] ? 0 : 1, true);
+  else if (r.length === 1) resolve(r[0], false);
+  else resolveTimeout();
 }
 function chargeAura(ti, on) { $('#f' + KEYS[ti]).style.filter = on ? `drop-shadow(0 0 3vh ${charOf(ti).skillColor})` : ''; }
 function resolveTimeout() {
-  if (!['question', 'counter'].includes(S.phase)) return;
-  if (S.phase === 'counter') { resolve(S.first, false); return; }
+  if (S.phase !== 'question') return;
+  if ([0, 1].some(i => S.reach[i] != null)) { finishQuestion(); return; }
   const st = [teamStats(0), teamStats(1)];
   const pc = st.map(s => s.on ? s.corr / s.on : 0);
   if (!P.timeoutHit || pc[0] === pc[1]) { resolve(-1, false); return; }
@@ -1321,13 +1322,17 @@ async function resolve(att, blocked, chip) {
     : `<div class="r1">${esc(t('fastest', {t: '\u0000'})).replace('\u0000', teamBadge(att))}</div><div>${(blocked ? esc(t('blocked', {t: '\u0000', p: P.block})) : esc(t('fullHit', {t: '\u0000'}))).replace('\u0000', teamBadge(def))}</div>`;
   const s2 = esc(t('stats', {a: '\u0001', x: st[0].corr, y: st[0].on, b: '\u0002', u: st[1].corr, v: st[1].on})).replace('\u0001', esc(P.teams[0].name)).replace('\u0002', esc(P.teams[1].name));
   $('#status').textContent = '';
-  $('#result').innerHTML = s1 + `<div style="color:#ffe9a8">${s2}</div>`;
+  const resHTML = s1 + `<div style="color:#ffe9a8">${s2}</div>`;
+  $('#result').innerHTML = `<div style="color:#ffe9a8">${s2}</div>`;
   // tell phones
   const outcome = att < 0 ? 'miss' : blocked ? 'blocked' : chip ? 'chip' : 'hit';
   broadcast(pid => { const p = S.players[pid]; if (!p) return null; const a = S.ans[pid]; const your = a ? q.opts[a.c] : null;
     return {t: 'res', qi: S.qi, ok: !!(a && a.ok), answered: !!a, your, correct: q.opts[0], pts: a ? a.pts : 0, score: p.score, outcome, att, myTeam: p.team}; });
   S.last = {att, def, dmg, blocked, chip};
   saveS();
+  // hold the answer on screen, then reveal who strikes
+  if (P.revealSec > 0) { await wait(P.revealSec * 1000); if (!alive(g)) return; }
+  $('#result').innerHTML = resHTML;
   // animate
   if (caps[0] || caps[1]) { await showCaptains(caps, g); if (!alive(g)) return; }
   if (att >= 0) await playAttack(att, blocked, dmg, chip, g); else { bigText(t('missBig'), 'bt-blue'); AU.play('block'); await tw(1100); }
@@ -1447,6 +1452,7 @@ const toggle = (key, after) => seg([[true, t('on')], [false, t('off')]], !!P[key
 let TAB = 'play';
 function openSettings(tab) { if (tab) TAB = tab; $('#settings').classList.remove('hide'); buildSettings(); }
 function closeSettings() { $('#settings').classList.add('hide'); applyLook(); }
+let PTAB = 'time';
 function buildSettings() {
   const tabs = [['play', t('tabPlay')], ['teams', t('tabTeams')], ['chars', t('tabChars')], ['q', t('tabQ')], ['look', t('tabLook')], ['snd', t('tabSnd')], ['net', t('tabNet')], ['data', t('tabData')]];
   const tb = $('#tabs'); tb.innerHTML = '';
@@ -1456,28 +1462,37 @@ function buildSettings() {
   const H = s => p.append(el('h2', {text: s}));
   if (TAB === 'play') {
     H(t('tabPlay'));
-    p.append(fld(t('sQTime'), t('sQTimeH'), slider('qTime', 5, 90, 1, 's')));
-    p.append(fld(t('sCounter'), t('sCounterH'), slider('counter', 0, 10, .5, 's')));
-    p.append(fld(t('sThr'), t('sThrH'), slider('thr', 10, 100, 5, '%', () => renderLobby())));
-    p.append(fld(t('sHp'), '', slider('hp', 20, 500, 10, 'HP')));
-    p.append(fld(t('sDmgAuto'), t('sDmgAutoH'), toggle('dmgAuto', () => buildSettings())));
-    if (P.dmgAuto) {
-      const nQ = Math.max(1, P.maxQ > 0 ? Math.min(BANK.length || P.maxQ, P.maxQ) : (BANK.length || 1));
-      const now = el('div', {class: 'hint', text: t('sDmgNow', {d: Math.round(baseDmg(nQ) * 10) / 10, n: nQ, k: Math.round(nQ * P.dmgEnd / 100)})});
-      p.append(fld(t('sDmgWin'), '', slider('dmgEnd', 20, 100, 5, '%', () => { now.textContent = t('sDmgNow', {d: Math.round(baseDmg(nQ) * 10) / 10, n: nQ, k: Math.round(nQ * P.dmgEnd / 100)}); })), now);
-    } else p.append(fld(t('sDmg'), '', slider('dmg', 1, 50, 1, 'HP')));
-    p.append(fld(t('sGold'), t('sGoldH'), slider('goldEvery', 0, 10, 1, '')));
-    p.append(fld(t('sGoldM'), '', slider('goldMult', 1, 5, .5, '×')));
-    p.append(fld(t('sBlock'), '', slider('block', 0, 100, 5, '%')));
-    p.append(fld(t('sStreak'), t('sStreakH'), slider('streakBonus', 0, 20, 1, 'HP')));
-    p.append(fld(t('sTimeout'), t('sTimeoutH'), toggle('timeoutHit')));
-    p.append(fld(t('sAuto'), '', toggle('autoNext')));
-    p.append(fld(t('sDelay'), '', slider('nextDelay', 1, 15, .5, 's')));
-    p.append(fld(t('sAnim'), '', slider('anim', 1, 10, .5, 's')));
-    p.append(fld(t('sMaxQ'), t('sMaxQH'), slider('maxQ', 0, 500, 1, '', () => renderHUD())));
-    p.append(fld(t('sShuffle'), '', toggle('shuffleQ')));
-    p.append(fld(t('sTeamPick'), t('sTeamPickH'), toggle('teamChoice')));
-    p.append(fld(t('sBot'), '', slider('botAcc', 0, 100, 5, '%')));
+    const grp = seg([['time', t('sGrpTime')], ['dmg', t('sGrpDmg')], ['rule', t('sGrpRule')], ['pl', t('sGrpPl')], ['qq', t('sGrpQ')]], PTAB, v => { PTAB = v; buildSettings(); });
+    p.append(grp);
+    if (PTAB === 'time') {
+      p.append(fld(t('sQTime'), t('sQTimeH'), slider('qTime', 5, 90, 1, 's')));
+      p.append(fld(t('sReveal'), t('sRevealH'), slider('revealSec', 0, 15, .5, 's')));
+      p.append(fld(t('sAuto'), '', toggle('autoNext', () => buildSettings())));
+      if (P.autoNext) p.append(fld(t('sDelay'), '', slider('nextDelay', 1, 15, .5, 's')));
+      p.append(fld(t('sAnim'), '', slider('anim', 1, 10, .5, 's')));
+    } else if (PTAB === 'dmg') {
+      p.append(fld(t('sHp'), '', slider('hp', 20, 500, 10, 'HP')));
+      p.append(fld(t('sDmgAuto'), t('sDmgAutoH'), toggle('dmgAuto', () => buildSettings())));
+      if (P.dmgAuto) {
+        const nQ = Math.max(1, P.maxQ > 0 ? Math.min(BANK.length || P.maxQ, P.maxQ) : (BANK.length || 1));
+        const nowT = () => t('sDmgNow', {d: Math.round(baseDmg(nQ) * 10) / 10, n: nQ, k: Math.round(nQ * P.dmgEnd / 100)});
+        const now = el('div', {class: 'hint', text: nowT()});
+        p.append(fld(t('sDmgWin'), '', slider('dmgEnd', 20, 100, 5, '%', () => { now.textContent = nowT(); })), now);
+      } else p.append(fld(t('sDmg'), '', slider('dmg', 1, 50, 1, 'HP')));
+      p.append(fld(t('sGoldM'), '', slider('goldMult', 1, 5, .5, '×')));
+      p.append(fld(t('sBlock'), '', slider('block', 0, 100, 5, '%')));
+      p.append(fld(t('sStreak'), t('sStreakH'), slider('streakBonus', 0, 20, 1, 'HP')));
+    } else if (PTAB === 'rule') {
+      p.append(fld(t('sThr'), t('sThrH'), slider('thr', 10, 100, 5, '%', () => renderLobby())));
+      p.append(fld(t('sTimeout'), t('sTimeoutH'), toggle('timeoutHit')));
+    } else if (PTAB === 'pl') {
+      p.append(fld(t('sTeamPick'), t('sTeamPickH'), toggle('teamChoice')));
+      p.append(fld(t('sTeamSw'), t('sTeamSwH'), toggle('teamSwitch')));
+      p.append(fld(t('sBot'), '', slider('botAcc', 0, 100, 5, '%')));
+    } else {
+      p.append(fld(t('sMaxQ'), t('sMaxQH'), slider('maxQ', 0, 500, 1, '', () => renderHUD())));
+      p.append(fld(t('sShuffle'), '', toggle('shuffleQ')));
+    }
   } else if (TAB === 'teams') {
     H(t('tabTeams')); const cb = el('button', {class: 'btn y', text: t('chooseChars')}); cb.onclick = () => { closeSettings(); openCharSel(); }; p.append(cb);
     P.teams.forEach((tm, i) => {
@@ -1493,15 +1508,16 @@ function buildSettings() {
     H(t('tabQ')); p.append(el('div', {class: 'hint', text: t('qHint')}));
     const ta = el('textarea', {spellcheck: 'false'}); ta.value = P.bank; p.append(ta);
     const info = el('div', {class: 'hint'});
-    const show = () => { const r = parseBank(ta.value); info.innerHTML = esc(t('qOk', {n: r.qs.length})) + (r.errs.length ? '<br><span class="err">' + r.errs.slice(0, 6).map(l => esc(t('qErr', {l}))).join('<br>') + (r.errs.length > 6 ? '<br>…' : '') + '</span>' : ''); return r; };
+    const show = () => { const r = parseBank(ta.value); info.innerHTML = esc(t('qOk', {n: r.qs.length})) + ' · ⭐ ' + esc(t('hardN', {n: r.qs.filter(x => x.hard).length})) + (r.errs.length ? '<br><span class="err">' + r.errs.slice(0, 6).map(l => esc(t('qErr', {l}))).join('<br>') + (r.errs.length > 6 ? '<br>…' : '') + '</span>' : ''); return r; };
     const apply = () => { const r = show(); P.bank = ta.value; saveP(); BANK = r.qs; renderLobby(); renderHUD(); };
-    const fi = el('input', {type: 'file', accept: '.txt,.csv,.tsv,.json,text/*', class: 'hide'});
+    const fi = el('input', {type: 'file', accept: '.csv,.txt,.tsv,.json,text/*', class: 'hide'});
     fi.onchange = async () => { const f = fi.files[0]; if (!f) return; ta.value = await f.text(); apply(); };
     const b1 = el('button', {class: 'btn y', text: t('apply')}); b1.onclick = apply;
     const b2 = el('button', {class: 'btn', text: t('importF')}); b2.onclick = () => fi.click();
-    const b3 = el('button', {class: 'btn', text: t('template')}); b3.onclick = () => download('answer_clash_questions.txt', SAMPLE_BANK);
+    const b3 = el('button', {class: 'btn', text: t('template')}); b3.onclick = () => download('answer_clash_questions.csv', '\ufeff' + SAMPLE_BANK.replace(/\n/g, '\r\n'));
+    const bx = el('button', {class: 'btn', text: t('exportQ')}); bx.onclick = () => download('answer_clash_questions.csv', bankToCSV(parseBank(ta.value).qs));
     const b4 = el('button', {class: 'btn', text: t('sample')}); b4.onclick = () => { ta.value = SAMPLE_BANK; apply(); };
-    p.append(el('div', {class: 'seg', style: 'margin-top:1vh'}, b1, b2, b3, b4, fi), info); show();
+    p.append(el('div', {class: 'seg', style: 'margin-top:1vh'}, b1, b2, b3, bx, b4, fi), info); show();
   } else if (TAB === 'look') {
     H(t('tabLook'));
     p.append(fld(t('theme'), '', seg([['arena', t('thArena')], ['kids', t('thKids')]], P.theme, v => { P.theme = v; saveP(); applyLook(); })));
@@ -2227,10 +2243,10 @@ function phMsg(m) {
     if (saved && saved.pid) { PH.pid = saved.pid; PH.name = saved.name; phSend({t: 'join', pid: PH.pid, name: PH.name}); }
     else { phShow('phJoin'); phBuildTeams(); phTop(); }
   } else if (m.t === 'welcome') {
-    PH.pid = m.pid; PH.name = m.name; PH.team = m.team; PH.teams = m.teams; PH.score = m.score || 0; PH.pick = m.pick;
+    PH.pid = m.pid; PH.name = m.name; PH.team = m.team; PH.teams = m.teams; PH.score = m.score || 0; PH.pick = m.pick; PH.sw = !!m.sw; PH.lobby = m.phase === 'lobby';
     LS.set('answerclash_phone_' + ROOM_PARAM, {pid: PH.pid, name: PH.name});
     phTop(); phWait();
-  } else if (m.t === 'wait') { PH.team = m.team; PH.score = m.score; phTop(); phWait(); }
+  } else if (m.t === 'wait') { PH.team = m.team; PH.score = m.score; PH.lobby = !!m.lobby; PH.sw = !!m.sw; phTop(); phWait(); }
   else if (m.t === 'q') phQuestion(m);
   else if (m.t === 'ack') { $('#phQm').textContent = t('pSent'); }
   else if (m.t === 'hurry') { if (!PH.locked) { PH.deadline = performance.now() + m.remain; PH.dur = m.remain; vib([60, 40, 60]); } }
@@ -2244,11 +2260,18 @@ function phWait() {
   const tm = PH.teams[PH.team];
   $('#phWaitT').textContent = t('pIn') + ' ' + (tm ? tm.name : '');
   $('#phWaitT').style.color = tm ? tm.color : '#fff'; $('#phWaitT').style.webkitTextStroke = '1px #000';
-  $('#phWaitM').textContent = t('pLook'); phShow('phWait');
+  $('#phWaitM').textContent = t('pLook');
+  const sw = $('#phSw'); sw.innerHTML = '';
+  if (PH.lobby && PH.sw && PH.teams && PH.teams.length > 1) {
+    const o = 1 - PH.team, ot = PH.teams[o];
+    if (ot) { const b = el('button', {class: 'ph-swb', text: '⇄ ' + t('pSw', {t: ot.name})}); b.style.background = ot.color; b.onclick = () => { phSend({t: 'team', team: o}); vib([30]); };
+      sw.append(b, el('div', {class: 'ph-msg', text: t('pSwH')})); }
+  }
+  phShow('phWait');
 }
 function phQuestion(m) {
   PH.q = m; PH.locked = false; PH.dur = Math.max(1, m.remain); PH.deadline = performance.now() + m.remain; PH.paused = !!m.paused;
-  $('#phGold').classList.toggle('hide', !m.gold); $('#phGold').textContent = `⚡ GOLDEN x${m.mult} ⚡`;
+  $('#phGold').classList.toggle('hide', !m.gold); $('#phGold').textContent = `⚡ HARD x${m.mult} ⚡`;
   $('#phQn').textContent = `${t('q')} ${m.n}/${m.total}`;
   $('#phQt').textContent = m.text; $('#phQt').style.fontSize = ''; $('#phQm').textContent = '';
   const box = $('#phOpts'); box.innerHTML = ''; const longest = Math.max(...m.opts.map(o => String(o[1]).length));
