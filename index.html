@@ -604,7 +604,7 @@ const I = {
     winner: 'WINS!', draw: 'DRAW!', mvp: 'MVP: {list}', back: '⬅ Back', rematch: '🔁 Rematch', lobby: '👥 Lobby', paused: '⏸ PAUSED', next: 'Next ▶', cont: 'Continue ▶',
     cfNew: 'Start a new game? HP and scores reset, players stay.', cfEnd: 'End the game now and show the winner?', cfEmpty: 'A team has no players. Start anyway?', cfKick: 'Remove {n}?', cfReset: 'Reset ALL settings, images and sounds?',
     tabPlay: '▶ Play', tabTeams: '👥 Teams', tabQ: '❓ Questions', tabLook: '🎨 Look', tabSnd: '🔊 Sound', tabNet: '🌐 Connect', tabData: '💾 Data', close: '✖ Close',
-    sQTime: 'Time per question', sQTimeH: 'seconds', sReveal: 'Show the answer before the attack', sRevealH: 'seconds the correct answer stays on the TV before the strike animation', sCounter: 'Counter window', sCounterH: 'seconds the other team gets to block after the first team is right',
+    sQTime: 'Time per question', sQTimeH: 'seconds', sReveal: 'Show the answer before the attack', sRevealH: 'seconds the correct answer stays on the TV before the strike animation', sCounter: 'Block time', sCounterH: 'seconds the other team still has to answer (and block) after the first team reaches its target. Shorter than the question time. 0 = no limit',
     sThr: 'Team target', sThrH: '% of a team’s online players who must answer correctly to strike', sHp: 'Starting HP', sDmg: 'Damage per hit', sDmgAuto: 'Auto damage by question count', sDmgAutoH: 'more questions = smaller hits. You do not need to use every question', sDmgWin: 'A normal game ends after about this % of the questions', sDmgNow: 'Now: ≈{d} HP per hit · {n} questions · KO after ~{k} questions', sGold: 'Golden question every', sGoldH: 'questions (0 = off)',
     sGoldM: 'Hard question damage ×', sBlock: 'Block reduces damage by', sStreak: 'Streak bonus', sStreakH: 'extra damage for each hit in a row after the first', sTimeout: 'When time runs out', sTimeoutH: 'team with more correct answers gets a weak hit (½)',
     sTeamSw: 'Students can switch team in the waiting room', sTeamSwH: 'adds a switch button on their phone until the game starts', sGrpTime: '⏱ Time', sGrpDmg: '💥 Damage', sGrpPl: '👥 Players', sGrpQ: '❓ Questions', sGrpRule: '⚔️ Rules', sAuto: 'Auto next question (off = teacher presses Next)', sDelay: 'Pause before next', sAnim: 'Animation length', sMaxQ: 'Questions per game', sMaxQH: '0 = use every question you add', sShuffle: 'Shuffle question order', sTeamPick: 'Students pick their team', sTeamPickH: 'off = game balances teams automatically', sBot: 'Test bot accuracy',
@@ -643,7 +643,7 @@ const I = {
     winner: 'CHIẾN THẮNG!', draw: 'HÒA!', mvp: 'MVP: {list}', back: '⬅ Quay lại', rematch: '🔁 Đấu lại', lobby: '👥 Phòng chờ', paused: '⏸ TẠM DỪNG', next: 'Câu tiếp ▶', cont: 'Tiếp tục ▶',
     cfNew: 'Chơi ván mới? Máu và điểm sẽ reset, người chơi giữ nguyên.', cfEnd: 'Kết thúc ngay và xem đội thắng?', cfEmpty: 'Có đội chưa có người chơi. Vẫn bắt đầu?', cfKick: 'Xóa {n}?', cfReset: 'Xóa TẤT CẢ cài đặt, ảnh và âm thanh?',
     tabPlay: '▶ Luật chơi', tabTeams: '👥 Đội & nhân vật', tabQ: '❓ Câu hỏi', tabLook: '🎨 Giao diện', tabSnd: '🔊 Âm thanh', tabNet: '🌐 Kết nối', tabData: '💾 Dữ liệu', close: '✖ Đóng',
-    sQTime: 'Thời gian mỗi câu', sQTimeH: 'giây', sReveal: 'Hiện đáp án trước khi ra đòn', sRevealH: 'số giây đáp án đúng hiện trên TV trước khi tung chiêu', sCounter: 'Thời gian phản đòn', sCounterH: 'số giây đội kia còn được trả lời để đỡ đòn',
+    sQTime: 'Thời gian mỗi câu', sQTimeH: 'giây', sReveal: 'Hiện đáp án trước khi ra đòn', sRevealH: 'số giây đáp án đúng hiện trên TV trước khi tung chiêu', sCounter: 'Thời gian đỡ đòn', sCounterH: 'số giây đội kia còn được trả lời (để đỡ đòn) sau khi đội đầu tiên đạt mục tiêu. Ngắn hơn thời gian câu hỏi. 0 = không giới hạn',
     sThr: 'Mục tiêu của đội', sThrH: '% số bạn online của đội phải trả lời đúng thì mới ra đòn', sHp: 'Máu ban đầu', sDmg: 'Sát thương mỗi đòn', sDmgAuto: 'Tự chia sát thương theo số câu', sDmgAutoH: 'càng nhiều câu thì mỗi đòn càng nhẹ. Không cần dùng hết mọi câu', sDmgWin: 'Một ván bình thường kết thúc sau khoảng % số câu', sDmgNow: 'Hiện tại: ≈{d} máu/đòn · {n} câu · KO sau ~{k} câu', sGold: 'Câu vàng mỗi', sGoldH: 'câu (0 = tắt)',
     sGoldM: 'Câu khó nhân sát thương ×', sBlock: 'Đỡ đòn giảm sát thương', sStreak: 'Thưởng chuỗi thắng', sStreakH: 'cộng thêm sát thương cho mỗi lần thắng liên tiếp sau lần đầu', sTimeout: 'Khi hết giờ', sTimeoutH: 'đội đúng nhiều hơn được đánh nhẹ (½)',
     sTeamSw: 'Học sinh được tự đổi đội ở phòng chờ', sTeamSwH: 'hiện nút đổi đội trên điện thoại cho đến khi game bắt đầu', sGrpTime: '⏱ Thời gian', sGrpDmg: '💥 Sát thương', sGrpPl: '👥 Người chơi', sGrpQ: '❓ Câu hỏi', sGrpRule: '⚔️ Luật', sAuto: 'Tự chuyển câu (tắt = thầy bấm Next)', sDelay: 'Nghỉ trước câu sau', sAnim: 'Độ dài hiệu ứng', sMaxQ: 'Số câu mỗi ván', sMaxQH: '0 = dùng hết mọi câu đã thêm', sShuffle: 'Xáo trộn thứ tự câu', sTeamPick: 'Học sinh tự chọn đội', sTeamPickH: 'tắt = game tự chia đội cho đều', sBot: 'Độ chính xác của bot',
@@ -852,6 +852,7 @@ let P = loadPrefs(LS.get('answerclash_prefs', {}));
 function loadPrefs(saved) {
   const p = deepMerge(DEF, saved || {});
   if (saved && !saved.rulesV2) { p.autoNext = false; p.revealSec = 4; p.rulesV2 = true; }
+  if (saved && !saved.rulesV3) { p.counter = 8; p.rulesV3 = true; }
   if (saved && !saved.maxQv2) { p.maxQ = 0; p.maxQv2 = true; } // bản cũ mặc định 20 câu → nay mặc định dùng tất cả
   if (saved && Array.isArray(saved.chars) && saved.chars.length >= 2) p.chars = saved.chars.map(c => ({...CHAR_TPL, ...c}));
   else p.chars = DEF.chars.map(c => ({...c}));
@@ -1241,7 +1242,7 @@ function clearCenter() {
 async function nextQuestion() {
   const g = S.gen;
   if (S.qi + 1 >= S.order.length) { endGame(); return; }
-  S.qi++; S.phase = 'intro'; S.resume = false; S.ans = {}; S.reach = [null, null]; S.first = -1; S.paused = false;
+  S.qi++; S.phase = 'intro'; S.resume = false; S.ans = {}; S.reach = [null, null]; S.countered = false; S.first = -1; S.paused = false;
   S.gold = P.goldEvery > 0 && (S.qi + 1) % P.goldEvery === 0;
   document.body.classList.toggle('goldQ', S.gold);
   $('#goldChip').textContent = t('goldChip').replace('x2', 'x' + P.goldMult);
@@ -1295,6 +1296,17 @@ function evaluate() {
   if (!S || S.phase !== 'question' || S.paused) return;
   const st = [teamStats(0), teamStats(1)], now = performance.now();
   [0, 1].forEach(i => { if (S.reach[i] == null && st[i].on > 0 && st[i].corr >= st[i].need) S.reach[i] = now; });
+  // first team reached its target: the other team only gets the (shorter) block time, not the whole question time
+  const r1 = [0, 1].filter(i => S.reach[i] != null);
+  if (r1.length === 1 && !S.countered && P.counter > 0) {
+    S.countered = true; const f = r1[0], used = now - S.qStart, left = S.qDur - used;
+    if (P.counter * 1000 < left) {
+      S.qDur = used + P.counter * 1000; S.first = f;
+      const s = $('#status'); s.innerHTML = esc(t('first', {t: '\u0000'})).replace('\u0000', teamBadge(f)); s.classList.add('flash');
+      AU.play('charge'); chargeAura(f, true);
+      broadcast(pid => S.ans[pid] ? null : {t: 'hurry', remain: P.counter * 1000});
+    }
+  }
   // no early stop at the target: wait until every online player answered (or time runs out) so slower students can finish
   if ((st[0].on + st[1].on) > 0 && st[0].tot >= st[0].on && st[1].tot >= st[1].on) finishQuestion();
 }
@@ -1502,6 +1514,7 @@ function buildSettings() {
     p.append(grp);
     if (PTAB === 'time') {
       p.append(fld(t('sQTime'), t('sQTimeH'), slider('qTime', 5, 90, 1, 's')));
+      p.append(fld(t('sCounter'), t('sCounterH'), slider('counter', 0, 30, 1, 's')));
       p.append(fld(t('sReveal'), t('sRevealH'), slider('revealSec', 0, 15, .5, 's')));
       p.append(fld(t('sAuto'), '', toggle('autoNext', () => buildSettings())));
       if (P.autoNext) p.append(fld(t('sDelay'), '', slider('nextDelay', 1, 15, .5, 's')));
