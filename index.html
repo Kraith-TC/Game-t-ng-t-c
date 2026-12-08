@@ -219,7 +219,8 @@ body.shake #host,body.shake{animation:shake .45s linear}
 .tcol h3 .num{font-size:calc(var(--u)*3.6)}
 .chips{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:calc(var(--u)*.8);padding:calc(var(--u)*1.2);overflow:hidden}
 .chip{font-weight:800;font-size:calc(var(--u)*2.4*var(--sz-ui));padding:calc(var(--u)*.5) calc(var(--u)*1.2);background:#000a;border:1px solid #fff6;border-radius:99px;cursor:pointer;animation:popIn .4s both;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.chip .chipx{margin-left:calc(var(--u)*1);padding:0 calc(var(--u)*.7);border-radius:50%;background:#ff4d5e;color:#fff;font-size:.8em}
+.chip{cursor:default}.chip .chipm{margin-left:calc(var(--u)*1);padding:0 calc(var(--u)*.8);border-radius:calc(var(--u)*.6);background:#ffd23a;color:#222;font-size:.85em;cursor:pointer}
+.chip .chipm:hover{background:#fff}.chip .chipx{cursor:pointer;margin-left:calc(var(--u)*1);padding:0 calc(var(--u)*.7);border-radius:50%;background:#ff4d5e;color:#fff;font-size:.8em}
 .chip .chipx:hover{background:#ff1a33}
 .chip.off{opacity:1;border-style:dashed;color:#ffb3b3}
 .chip.bot{color:#c8e6ff}
@@ -609,7 +610,7 @@ const I = {
     netUrl: 'Phone link (web address of this file)', netUrlH: 'Only needed when you open the game from your computer (file://). If you open it from the web address, it is detected automatically.', room: 'Room code', newRoom: '🔄 New code',
     exp: '⬇ Export settings', imp: '📂 Import settings', factory: '⚠ Factory reset', credits: 'Placeholder fighters: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Network: PeerJS (MIT). QR: qrcode-generator (MIT).',
     size: '🔍 Display size', szUi: 'Text', szHud: 'HP bars', szChar: 'Characters', szQ: 'Question box', szBtn: 'Buttons',
-    plTitle: '👥 Players', kickOne: 'Remove this player', plSearch: 'Search player…', kickOff: '🚫 Kick offline', cfKickOff: 'Remove all offline players?', plRen: 'Click name to rename · click avatar to change', capLab: '⚡ FIRST TO ANSWER', capNone: 'no correct answer', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'No players yet.', plHint: 'Tap ⇄ to move a player to the other team.', addBots: '🤖 +2 bots', clearBots: 'Remove bots', fixTitle: '⚖️ Fix HP', htHide: "Don't show at start",
+    plTitle: '👥 Players', kickOne: 'Remove this player', moveOne: 'Move to the other team', plSearch: 'Search player…', kickOff: '🚫 Kick offline', cfKickOff: 'Remove all offline players?', plRen: 'Click name to rename · click avatar to change', capLab: '⚡ FIRST TO ANSWER', capNone: 'no correct answer', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'No players yet.', plHint: 'Tap ⇄ to move a player to the other team.', addBots: '🤖 +2 bots', clearBots: 'Remove bots', fixTitle: '⚖️ Fix HP', htHide: "Don't show at start",
     ht1t: 'Join with your phone', ht1c: 'Scan the QR code, type your name, choose a team.',
     ht2t: 'Answer fast & right', ht2c: 'When enough of your team is correct, your fighter strikes first!',
     ht3t: 'Counter = Block', ht3c: 'If the other team is also correct a moment later, they raise a shield: damage −50%.',
@@ -648,7 +649,7 @@ const I = {
     netUrl: 'Link cho điện thoại (địa chỉ web của file này)', netUrlH: 'Chỉ cần khi bạn mở game từ máy tính (file://). Nếu mở bằng địa chỉ web thì game tự nhận.', room: 'Mã phòng', newRoom: '🔄 Đổi mã',
     exp: '⬇ Xuất cài đặt', imp: '📂 Nhập cài đặt', factory: '⚠ Khôi phục gốc', credits: 'Nhân vật mẫu: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Kết nối: PeerJS (MIT). QR: qrcode-generator (MIT).',
     size: '🔍 Cỡ hiển thị', szUi: 'Chữ', szHud: 'Thanh máu', szChar: 'Nhân vật', szQ: 'Khung câu hỏi', szBtn: 'Nút',
-    plTitle: '👥 Người chơi', kickOne: 'Xóa bạn này', plSearch: 'Tìm bạn…', kickOff: '🚫 Đuổi bạn offline', cfKickOff: 'Xóa tất cả bạn đang offline?', plRen: 'Bấm tên để đổi · bấm avatar để đổi hình', capLab: '⚡ TRẢ LỜI ĐÚNG ĐẦU TIÊN', capNone: 'không ai đúng', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'Chưa có người chơi.', plHint: 'Bấm ⇄ để chuyển bạn đó sang đội kia.', addBots: '🤖 +2 bot', clearBots: 'Xóa bot', fixTitle: '⚖️ Chỉnh máu', htHide: 'Không hiện khi mở game',
+    plTitle: '👥 Người chơi', kickOne: 'Xóa bạn này', moveOne: 'Chuyển sang đội kia', plSearch: 'Tìm bạn…', kickOff: '🚫 Đuổi bạn offline', cfKickOff: 'Xóa tất cả bạn đang offline?', plRen: 'Bấm tên để đổi · bấm avatar để đổi hình', capLab: '⚡ TRẢ LỜI ĐÚNG ĐẦU TIÊN', capNone: 'không ai đúng', stCorr: '✓', stCap: '⚡', stDmg: '💥', plOn: 'online', plOff: 'offline', plEmpty: 'Chưa có người chơi.', plHint: 'Bấm ⇄ để chuyển bạn đó sang đội kia.', addBots: '🤖 +2 bot', clearBots: 'Xóa bot', fixTitle: '⚖️ Chỉnh máu', htHide: 'Không hiện khi mở game',
     ht1t: 'Vào game bằng điện thoại', ht1c: 'Quét mã QR, nhập tên, chọn đội.',
     ht2t: 'Trả lời nhanh và đúng', ht2c: 'Khi đủ số bạn trong đội trả lời đúng, nhân vật đội bạn ra đòn trước!',
     ht3t: 'Phản đòn = Đỡ', ht3c: 'Nếu đội kia cũng đúng ngay sau đó, họ dựng khiên: giảm 50% sát thương.',
@@ -1037,10 +1038,12 @@ function renderLobby() {
     const box = $('#ch' + k); box.innerHTML = '';
     ps.sort((a, b) => (a[1].joinedAt || 0) - (b[1].joinedAt || 0)).forEach(([id, p]) => {
       const c = document.createElement('div'); c.className = 'chip' + (p.online ? '' : ' off') + (p.bot ? ' bot' : '');
-      const nmS = document.createElement('span'); nmS.textContent = (p.bot ? '🤖 ' : '') + p.name; nmS.title = '⇄'; nmS.onclick = () => movePlayer(id);
+      const nmS = document.createElement('span'); nmS.className = 'chipn'; nmS.textContent = avOf(p) + ' ' + p.name;
+      const mv = document.createElement('span'); mv.className = 'chipm'; mv.textContent = '⇄'; mv.title = t('moveOne');
+      mv.onclick = e => { e.stopPropagation(); movePlayer(id); };
       const x = document.createElement('span'); x.className = 'chipx'; x.textContent = '✕'; x.title = t('kickOne');
       x.onclick = e => { e.stopPropagation(); kickPlayer(id); };
-      c.append(nmS, x); box.appendChild(c);
+      c.onclick = null; c.append(nmS, mv, x); box.appendChild(c);
     });
   });
   const nOff = Object.values(S.players).filter(p => !p.online && !p.bot).length, kb = $('#lKickOff');
