@@ -2089,12 +2089,9 @@ const FXK = {
     const R = 46 * c.size * DPR, wc = mixc(c.col, '#9fe8ff', .5);
     await chargeUp(c, 420 * A(), (f, x, y, k, r) => drawWindStar(f, x, y, R * k, r * 2, wc), wc);
     AU.fxSnd('windstar');
-    for (let n = 0; n < (c.gold ? 3 : 1); n++) {
-      const job = flyProj(c, 480 * A(), (f, p, h) => {
-        afterimages(f, h, (q, a) => { f.globalAlpha = a * .35; drawWindStar(f, q.x, q.y, R * .9, q.rot, wc); }, 4); f.globalAlpha = 1; drawWindStar(f, p.x, p.y, R, p.rot, wc);
-      }, {spin: .55, ease: k => k, step: p => { fxAdd({t: 'spark', x: p.x - rnd(0, 1) * R, y: p.y + rnd(-1, 1) * R, vx: rnd(-3, -1) * (c.att === 0 ? 1 : -1), vy: rnd(-1, 1), g: 0, life: 22, max: 22, s: rnd(3, 6) * DPR, c: '#ffffff'}); }});
-      if (n < (c.gold ? 2 : 0)) await wait(140 * A()); else await job;
-    }
+    await flyProj(c, 480 * A(), (f, p, h) => {
+      afterimages(f, h, (q, a) => { f.globalAlpha = a * .35; drawWindStar(f, q.x, q.y, R * .9, q.rot, wc); }, 4); f.globalAlpha = 1; drawWindStar(f, p.x, p.y, R, p.rot, wc);
+    }, {spin: .55, ease: k => k, step: p => { fxAdd({t: 'spark', x: p.x - rnd(0, 1) * R, y: p.y + rnd(-1, 1) * R, vx: rnd(-3, -1) * (c.att === 0 ? 1 : -1), vy: rnd(-1, 1), g: 0, life: 22, max: 22, s: rnd(3, 6) * DPR, c: '#ffffff'}); }});
   },
   async custom(c) {   // user-made skill picture, used as a projectile
     const im = c.img, size = 150 * c.size * DPR, flip = c.att === 1, spin = c.spin ? .35 : 0, t0 = performance.now();
