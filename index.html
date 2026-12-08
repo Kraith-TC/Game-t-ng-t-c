@@ -1718,6 +1718,14 @@ async function initHost() {
   sizeCanvases(); bgInit(); requestAnimationFrame(loop);
   addEventListener('resize', () => { sizeCanvases(); refit(); });
   new ResizeObserver(refit).observe($('#qbox'));
+  /* keep the centre column (question, answer, result) above the button bar: shrink it when it would run underneath */
+  let _cq = 0; const fitCenter = () => { cancelAnimationFrame(_cq); _cq = requestAnimationFrame(() => {
+    const c = $('#center'); c.style.scale = ''; c.style.transformOrigin = '50% 0';
+    const h = c.offsetHeight, top = c.getBoundingClientRect().top, avail = innerHeight * .895 - top;
+    if (h > avail && avail > 0) c.style.scale = String(Math.max(.45, avail / h));
+  }); };
+  new MutationObserver(fitCenter).observe($('#center'), {childList: true, subtree: true, characterData: true});
+  addEventListener('resize', fitCenter); window.fitCenter = fitCenter;
   BANK = parseBank(P.bank).qs;
   S = freshState();
   const old = LS.get('answerclash_session', null);
