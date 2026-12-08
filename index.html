@@ -572,7 +572,7 @@ const DEF = {
     {id: 'mystic', name: 'Mystic', skill: 'METEOR FALL', skillColor: '#ff3d2e', fx: 'meteor', facing: 'right', art: 'mystic', artAtk: 'mysticAtk'},
   ],
   qTime: 20, counter: 3, thr: 60, hp: 100, dmg: 10, goldEvery: 3, goldMult: 2, block: 50, streakBonus: 2,
-  timeoutHit: true, autoNext: true, nextDelay: 4, anim: 3, maxQ: 20, shuffleQ: true, autoTeam: false, teamChoice: true,
+  timeoutHit: true, autoNext: true, nextDelay: 4, anim: 3, maxQ: 0, shuffleQ: true, autoTeam: false, teamChoice: true,
   botAcc: 70, vol: 80, mute: false, catVol: {},
   sizes: {ui: 100, hud: 100, char: 100, q: 100, btn: 100},
   useShared: true, phoneUrl: '', peerServer: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
@@ -601,7 +601,7 @@ const I = {
     sQTime: 'Time per question', sQTimeH: 'seconds', sCounter: 'Counter window', sCounterH: 'seconds the other team gets to block after the first team is right',
     sThr: 'Team target', sThrH: '% of a team’s online players who must answer correctly to strike', sHp: 'Starting HP', sDmg: 'Damage per hit', sGold: 'Golden question every', sGoldH: 'questions (0 = off)',
     sGoldM: 'Golden damage ×', sBlock: 'Block reduces damage by', sStreak: 'Streak bonus', sStreakH: 'extra damage for each hit in a row after the first', sTimeout: 'When time runs out', sTimeoutH: 'team with more correct answers gets a weak hit (½)',
-    sAuto: 'Auto next question', sDelay: 'Pause before next', sAnim: 'Animation length', sMaxQ: 'Questions per game', sMaxQH: '0 = all', sShuffle: 'Shuffle question order', sTeamPick: 'Students pick their team', sTeamPickH: 'off = game balances teams automatically', sBot: 'Test bot accuracy',
+    sAuto: 'Auto next question', sDelay: 'Pause before next', sAnim: 'Animation length', sMaxQ: 'Questions per game', sMaxQH: '0 = use every question you add', sShuffle: 'Shuffle question order', sTeamPick: 'Students pick their team', sTeamPickH: 'off = game balances teams automatically', sBot: 'Test bot accuracy',
     on: 'On', off: 'Off', teamName: 'Team name', teamColor: 'Team colour', skillName: 'Ultimate skill name', skillColor: 'Skill colour', flip: 'Face the other way',
     imgIdle: 'Standing', imgAtk: 'Attack pose', imgUlt: 'Ultimate art (cut-in)', upload: 'Upload', remove: 'Remove', imgHint: 'PNG with transparent background works best. Missing images fall back to the standing image.',
     qHint: 'Paste questions here (from a file, Google Sheets or Excel), then press Apply.', apply: '✔ Apply', importF: '📂 Import file', template: '⬇ Download template', sample: '↺ Sample questions', qOk: '{n} questions ready.', qErr: 'Line {l} skipped: needs a question, a correct answer and at least one wrong answer.',
@@ -640,7 +640,7 @@ const I = {
     sQTime: 'Thời gian mỗi câu', sQTimeH: 'giây', sCounter: 'Thời gian phản đòn', sCounterH: 'số giây đội kia còn được trả lời để đỡ đòn',
     sThr: 'Mục tiêu của đội', sThrH: '% số bạn online của đội phải trả lời đúng thì mới ra đòn', sHp: 'Máu ban đầu', sDmg: 'Sát thương mỗi đòn', sGold: 'Câu vàng mỗi', sGoldH: 'câu (0 = tắt)',
     sGoldM: 'Câu vàng nhân ×', sBlock: 'Đỡ đòn giảm sát thương', sStreak: 'Thưởng chuỗi thắng', sStreakH: 'cộng thêm sát thương cho mỗi lần thắng liên tiếp sau lần đầu', sTimeout: 'Khi hết giờ', sTimeoutH: 'đội đúng nhiều hơn được đánh nhẹ (½)',
-    sAuto: 'Tự chuyển câu', sDelay: 'Nghỉ trước câu sau', sAnim: 'Độ dài hiệu ứng', sMaxQ: 'Số câu mỗi ván', sMaxQH: '0 = tất cả', sShuffle: 'Xáo trộn thứ tự câu', sTeamPick: 'Học sinh tự chọn đội', sTeamPickH: 'tắt = game tự chia đội cho đều', sBot: 'Độ chính xác của bot',
+    sAuto: 'Tự chuyển câu', sDelay: 'Nghỉ trước câu sau', sAnim: 'Độ dài hiệu ứng', sMaxQ: 'Số câu mỗi ván', sMaxQH: '0 = dùng hết mọi câu đã thêm', sShuffle: 'Xáo trộn thứ tự câu', sTeamPick: 'Học sinh tự chọn đội', sTeamPickH: 'tắt = game tự chia đội cho đều', sBot: 'Độ chính xác của bot',
     on: 'Bật', off: 'Tắt', teamName: 'Tên đội', teamColor: 'Màu đội', skillName: 'Tên chiêu cuối', skillColor: 'Màu chiêu', flip: 'Quay mặt ngược lại',
     imgIdle: 'Đứng', imgAtk: 'Tư thế đánh', imgUlt: 'Ảnh chiêu cuối (cut-in)', upload: 'Tải ảnh', remove: 'Xóa', imgHint: 'Ảnh PNG nền trong suốt là đẹp nhất. Thiếu ảnh nào game sẽ dùng ảnh Đứng thay thế.',
     qHint: 'Dán câu hỏi vào đây (từ file, Google Sheets hoặc Excel), rồi bấm Áp dụng.', apply: '✔ Áp dụng', importF: '📂 Nhập file', template: '⬇ Tải file mẫu', sample: '↺ Câu hỏi mẫu', qOk: 'Đã sẵn sàng {n} câu.', qErr: 'Bỏ qua dòng {l}: cần câu hỏi, đáp án đúng và ít nhất 1 đáp án sai.',
@@ -835,6 +835,7 @@ document.body.dataset.mode = IS_PHONE ? 'phone' : 'host';
 let P = loadPrefs(LS.get('answerclash_prefs', {}));
 function loadPrefs(saved) {
   const p = deepMerge(DEF, saved || {});
+  if (saved && !saved.maxQv2) { p.maxQ = 0; p.maxQv2 = true; } // bản cũ mặc định 20 câu → nay mặc định dùng tất cả
   if (saved && Array.isArray(saved.chars) && saved.chars.length >= 2) p.chars = saved.chars.map(c => ({...CHAR_TPL, ...c}));
   else p.chars = DEF.chars.map(c => ({...c}));
   p.teams.forEach((tm, i) => { if (!p.chars.some(c => c.id === tm.char)) tm.char = p.chars[i % p.chars.length].id; });
@@ -1176,7 +1177,7 @@ async function startGame(skipCheck) {
   let ord = BANK.map((_, i) => i); if (P.shuffleQ) ord = shuffle(ord);
   if (P.maxQ > 0) ord = ord.slice(0, P.maxQ);
   Object.assign(S, {phase: 'intro', hp: [P.hp, P.hp], maxHp: P.hp, qi: -1, order: ord, streak: {team: -1, n: 0}, pendingStreak: null, winner: null, paused: false, resume: false});
-  for (const p of Object.values(S.players)) { p.score = 0; p.correct = 0; }
+  for (const p of Object.values(S.players)) { p.score = 0; p.correct = 0; p.caps = 0; p.dmg = 0; }
   KEYS.forEach(k => $('#f' + k).classList.remove('ko', 'win'));
   hideScreens(); renderHUD(); setMain(); AU.play('start');
   broadcast(pid => ({t: 'wait', team: S.players[pid].team, score: 0}));
@@ -1463,7 +1464,7 @@ function buildSettings() {
     p.append(fld(t('sAuto'), '', toggle('autoNext')));
     p.append(fld(t('sDelay'), '', slider('nextDelay', 1, 15, .5, 's')));
     p.append(fld(t('sAnim'), '', slider('anim', 1, 10, .5, 's')));
-    p.append(fld(t('sMaxQ'), t('sMaxQH'), slider('maxQ', 0, 100, 1, '', () => renderHUD())));
+    p.append(fld(t('sMaxQ'), t('sMaxQH'), slider('maxQ', 0, 500, 1, '', () => renderHUD())));
     p.append(fld(t('sShuffle'), '', toggle('shuffleQ')));
     p.append(fld(t('sTeamPick'), t('sTeamPickH'), toggle('teamChoice')));
     p.append(fld(t('sBot'), '', slider('botAcc', 0, 100, 5, '%')));
