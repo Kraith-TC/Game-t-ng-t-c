@@ -1404,7 +1404,7 @@ async function resolve(att, blocked, chip) {
   if (P.revealSec > 0) { await wait(P.revealSec * 1000); if (!alive(g)) return; }
   $('#result').innerHTML = resHTML;
   // animate
-  if (caps[0] || caps[1]) { await showCaptains(caps, g); if (!alive(g)) return; }
+  if (caps[0] || caps[1]) { document.body.classList.add('atkOn'); /* hide question while the VS / fastest-player cards show */ await showCaptains(caps, g); if (!alive(g)) return; if (att < 0) document.body.classList.remove('atkOn'); }
   if (att >= 0) { document.body.classList.add('atkOn'); /* hide question/answers: only fighters show during the attack */ await playAttack(att, blocked, dmg, chip, g); document.body.classList.remove('atkOn'); if (!alive(g)) return; await tw(350); if (!alive(g)) return; } else { bigText(t('missBig'), 'bt-blue'); AU.play('block'); await tw(1100); }
   if (!alive(g)) return;
   chargeAura(0, false); chargeAura(1, false);
