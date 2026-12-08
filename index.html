@@ -73,6 +73,11 @@ body.goldQ #tint{opacity:1}
 #fA{left:3vw}#fB{right:3vw}
 .fighter img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 0 calc(var(--u)*1.4) var(--tc)) drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2) #000c);transition:opacity .12s}
 #fA{--tc:var(--cA);--sc:var(--sA)}#fB{--tc:var(--cB);--sc:var(--sB)}
+.fighter.fit img{inset:0 auto 0 -40%;width:180%}
+.ansB{position:absolute;left:50%;top:calc(var(--u)*-11);translate:-50% 0;z-index:12;white-space:nowrap;text-align:center;padding:calc(var(--u)*.5) calc(var(--u)*2.4);border-radius:calc(var(--u)*2);background:#050a1ee8;border:calc(var(--u)*.55) solid var(--tc);box-shadow:0 0 calc(var(--u)*2.5) var(--tc);font-family:Verdana,Tahoma,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:#fff;font-weight:900;font-size:calc(var(--u)*5.4);line-height:1.1;-webkit-text-stroke:calc(var(--u)*.35) #000;paint-order:stroke fill}
+.ansB small{display:block;font-size:.38em;font-weight:800;color:#ffe9a8;-webkit-text-stroke:0}
+.ansB.full{background:#0b3d1fee;animation:ansPop .35s ease-out}
+@keyframes ansPop{50%{scale:1.15}}
 .fighter .atk{opacity:0}
 .fighter.attacking .idle{opacity:0}.fighter.attacking .atk{opacity:1}
 .fighter.flip img{transform:scaleX(-1)}
@@ -369,8 +374,8 @@ body[data-mode=phone]{background:#050201}
     </div>
   </div>
 
-  <div class="fighter idleBob" id="fA"><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
-  <div class="fighter idleBob" id="fB"><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
+  <div class="fighter idleBob" id="fA"><div class="ansB hide" id="ansA"></div><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
+  <div class="fighter idleBob" id="fB"><div class="ansB hide" id="ansB"></div><div class="aura"></div><img class="idle" alt=""><img class="atk" alt=""><div class="shield"></div></div>
 
   <div id="center">
     <div id="streakBan"></div>
@@ -576,7 +581,7 @@ const DEF = {
   timeoutHit: true, autoNext: false, nextDelay: 4, anim: 3, maxQ: 0, shuffleQ: true, autoTeam: false, teamChoice: true,
   botAcc: 70, vol: 80, mute: false, catVol: {},
   sizes: {ui: 100, hud: 100, char: 100, q: 100, btn: 100},
-  useShared: true, phoneUrl: '', peerServer: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
+  useShared: true, autoFit: true, phoneUrl: '', peerServer: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
 };
 const SND_CATS = ['start', 'charge', 'shoot', 'hit', 'block', 'gold', 'streak', 'tick', 'win', 'join'];
 const FX_TYPES = [['orb', '🔮'], ['fire', '🔥'], ['lightning', '⚡'], ['ice', '❄️'], ['slash', '⚔️'], ['beam', '🌀'], ['shuriken', '✴️'], ['meteor', '☄️']];
@@ -593,7 +598,7 @@ const I = {
     online: 'Online', offline: 'Offline – check internet', connecting: 'Connecting…', players: 'players',
     first: '⚡ {t} ANSWERED FIRST! Counter chance…', fastest: '{t} ANSWERED FIRST!', blocked: '🛡 {t} blocked it · damage −{p}%',
     fullHit: '💥 {t} could not block · full damage', chip: '⏱ Time up · {t} had more correct answers · weak hit', miss: '✖ MISS · nobody reached the target',
-    stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', need: 'Need {n} correct per team',
+    stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', ansLab: 'answered', need: 'Need {n} correct per team',
     kill2: 'DOUBLE KILL', kill3: 'TRIPLE KILL', kill4: 'QUADRA KILL', kill5: 'PENTA KILL', killN: 'UNSTOPPABLE', inRow: '{t} · {n} in a row', shutdown: 'SHUTDOWN!',
     hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · HARD QUESTION · DAMAGE x{m}',
     winner: 'WINS!', draw: 'DRAW!', mvp: 'MVP: {list}', back: '⬅ Back', rematch: '🔁 Rematch', lobby: '👥 Lobby', paused: '⏸ PAUSED', next: 'Next ▶', cont: 'Continue ▶',
@@ -617,7 +622,7 @@ const I = {
     ht4t: 'Golden question', ht4c: 'Every 3rd question is golden: ultimate skill, damage x2. Win in a row for DOUBLE / TRIPLE KILL bonus.',
     ht5t: 'Knock them out', ht5c: 'Bring the other team’s HP to 0 – or have more HP when the questions run out.',
     // phone
-    tabChars: '🥷 Characters', fighter: 'Fighter', chooseChars: '🥷 Choose fighters', csTitle: 'CHOOSE YOUR FIGHTERS', csPick: 'Tap a team, then tap a fighter', random: '🎲 Random', done: '✔ Done',
+    tabChars: '🥷 Characters', sAutoFit: 'Auto-fit character pictures', sAutoFitH: 'trims empty margins and makes every fighter the same height (best with transparent PNG)', fighter: 'Fighter', chooseChars: '🥷 Choose fighters', csTitle: 'CHOOSE YOUR FIGHTERS', csPick: 'Tap a team, then tap a fighter', random: '🎲 Random', done: '✔ Done',
     cName: 'Fighter name', cFx: 'Attack effect', cFacing: 'Images face', faceR: '→ right', faceL: '← left', cPreview: '▶ Test effect', cDel: '🗑 Delete', cAdd: '➕ Add fighter', cHint: 'Upload 3 images per fighter. Tell the game which way your images face, it turns them to face the enemy.', cMin: 'Keep at least 2 fighters.',
     fx_orb: 'Energy orb', fx_fire: 'Fireball', fx_lightning: 'Lightning', fx_ice: 'Ice shards', fx_slash: 'Sword slash', fx_beam: 'Mega beam', fx_shuriken: 'Shuriken', fx_meteor: 'Meteor',
     pConn: 'Connecting to the game…', pName: 'Your name', pJoin: 'JOIN ▶', pPick: 'Choose your team', pAuto: 'The game will put you in a team', pIn: 'You are in', pLook: 'Look at the TV – the battle starts soon!', pSw: 'Switch to {t}', pSwH: 'Wrong team? You can switch until the game starts.',
@@ -632,7 +637,7 @@ const I = {
     online: 'Đã kết nối', offline: 'Mất kết nối – kiểm tra internet', connecting: 'Đang kết nối…', players: 'người chơi',
     first: '⚡ {t} ĐÚNG TRƯỚC! Chờ phản đòn…', fastest: '{t} ĐÚNG NHANH NHẤT!', blocked: '🛡 {t} đỡ đòn · giảm {p}% sát thương',
     fullHit: '💥 {t} không đỡ được · trúng trọn', chip: '⏱ Hết giờ · {t} đúng nhiều hơn · đánh nhẹ', miss: '✖ TRƯỢT · không đội nào đạt mục tiêu',
-    stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', need: 'Mỗi đội cần {n} bạn đúng',
+    stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', ansLab: 'đã trả lời', need: 'Mỗi đội cần {n} bạn đúng',
     kill2: 'DOUBLE KILL', kill3: 'TRIPLE KILL', kill4: 'QUADRA KILL', kill5: 'PENTA KILL', killN: 'UNSTOPPABLE', inRow: '{t} · {n} lần liên tiếp', shutdown: 'SHUTDOWN!',
     hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · CÂU KHÓ · SÁT THƯƠNG x{m}',
     winner: 'CHIẾN THẮNG!', draw: 'HÒA!', mvp: 'MVP: {list}', back: '⬅ Quay lại', rematch: '🔁 Đấu lại', lobby: '👥 Phòng chờ', paused: '⏸ TẠM DỪNG', next: 'Câu tiếp ▶', cont: 'Tiếp tục ▶',
@@ -655,7 +660,7 @@ const I = {
     ht3t: 'Phản đòn = Đỡ', ht3c: 'Nếu đội kia cũng đúng ngay sau đó, họ dựng khiên: giảm 50% sát thương.',
     ht4t: 'Câu vàng', ht4c: 'Cứ 3 câu có 1 câu vàng: tung chiêu cuối, sát thương x2. Thắng liên tiếp để có DOUBLE / TRIPLE KILL.',
     ht5t: 'Hạ gục đối thủ', ht5c: 'Đưa máu đội kia về 0 – hoặc còn nhiều máu hơn khi hết câu hỏi.',
-    tabChars: '🥷 Nhân vật', fighter: 'Nhân vật', chooseChars: '🥷 Chọn nhân vật', csTitle: 'CHỌN NHÂN VẬT', csPick: 'Bấm vào một đội, rồi bấm nhân vật', random: '🎲 Ngẫu nhiên', done: '✔ Xong',
+    tabChars: '🥷 Nhân vật', sAutoFit: 'Tự căn chỉnh ảnh nhân vật', sAutoFitH: 'cắt phần trống quanh ảnh và đưa mọi nhân vật về cùng chiều cao (tốt nhất dùng PNG nền trong suốt)', fighter: 'Nhân vật', chooseChars: '🥷 Chọn nhân vật', csTitle: 'CHỌN NHÂN VẬT', csPick: 'Bấm vào một đội, rồi bấm nhân vật', random: '🎲 Ngẫu nhiên', done: '✔ Xong',
     cName: 'Tên nhân vật', cFx: 'Hiệu ứng đòn đánh', cFacing: 'Ảnh đang quay mặt về', faceR: '→ phải', faceL: '← trái', cPreview: '▶ Thử hiệu ứng', cDel: '🗑 Xóa', cAdd: '➕ Thêm nhân vật', cHint: 'Mỗi nhân vật 3 ảnh. Chọn hướng mặt của ảnh, game sẽ tự xoay cho nhân vật nhìn về phía đối thủ.', cMin: 'Cần ít nhất 2 nhân vật.',
     fx_orb: 'Cầu năng lượng', fx_fire: 'Cầu lửa', fx_lightning: 'Sấm sét', fx_ice: 'Mũi băng', fx_slash: 'Chém kiếm', fx_beam: 'Chưởng lực', fx_shuriken: 'Phi tiêu', fx_meteor: 'Thiên thạch',
     pConn: 'Đang kết nối vào game…', pName: 'Tên của bạn', pJoin: 'VÀO GAME ▶', pPick: 'Chọn đội', pAuto: 'Game sẽ tự xếp đội cho bạn', pIn: 'Bạn ở đội', pLook: 'Nhìn lên TV – trận đấu sắp bắt đầu!', pSw: 'Chuyển sang {t}', pSwH: 'Nhầm đội? Bạn có thể đổi cho đến khi game bắt đầu.',
@@ -972,9 +977,37 @@ function renderFighters() {
   KEYS.forEach((k, i) => {
     const f = $('#f' + k); f.querySelector('.idle').src = artSrc(i, 'idle'); f.querySelector('.atk').src = artSrc(i, 'atk');
     f.classList.toggle('flip', needsFlip(i));
+    f.classList.toggle('fit', !!(P.autoFit && IMG['c_' + charOf(i).id + '_idle']));
   });
 }
-async function loadImages() { for (const c of P.chars) for (const s of ['idle', 'atk', 'ult']) IMG['c_' + c.id + '_' + s] = await IDB.get('cimg_' + c.id + '_' + s); }
+// Auto-fit: trim transparent margins and give every pose of every character the same canvas height (feet on the bottom),
+// scaled from the idle pose, so all fighters stand at the same height whatever size the uploaded pictures are.
+const FIT_H = 1000, FIT_MAXW = 1500;
+function fitLoad(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
+function fitBox(im) {
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0);
+  let d; try { d = x.getImageData(0, 0, c.width, c.height).data; } catch (e) { return {sx: 0, sy: 0, w: c.width, h: c.height}; }
+  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let xx = 0; xx < c.width; xx++) if (d[(y * c.width + xx) * 4 + 3] > 14) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return {sx: 0, sy: 0, w: c.width, h: c.height};
+  return {sx: x0, sy: y0, w: x1 - x0 + 1, h: y1 - y0 + 1};
+}
+async function fitChar(c) {
+  const poses = ['idle', 'atk', 'ult'], raw = {}, ims = {}, bx = {};
+  for (const s of poses) { raw[s] = await IDB.get('cimg_' + c.id + '_' + s); if (raw[s] && P.autoFit) { ims[s] = await fitLoad(raw[s]); if (ims[s]) bx[s] = fitBox(ims[s]); } }
+  const ref = bx.idle || bx.atk || bx.ult, s0 = ref ? FIT_H / ref.h : 1;
+  for (const s of poses) {
+    const key = 'c_' + c.id + '_' + s;
+    if (!raw[s] || !ims[s] || !bx[s]) { IMG[key] = raw[s] || null; continue; }
+    const b = bx[s]; let k = s0; if (b.h * k > FIT_H) k = FIT_H / b.h; if (b.w * k > FIT_MAXW) k = FIT_MAXW / b.w;
+    const w = Math.max(2, Math.round(b.w * k)), h = Math.max(2, Math.round(b.h * k));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = FIT_H;
+    cv.getContext('2d').drawImage(ims[s], b.sx, b.sy, b.w, b.h, 0, FIT_H - h, w, h);
+    const u = cv.toDataURL('image/webp', .92); IMG[key] = u.startsWith('data:image/webp') ? u : cv.toDataURL('image/png');
+  }
+}
+async function loadImages() { for (const c of P.chars) await fitChar(c); }
 async function loadSounds() { for (const c of SND_CATS) { const v = await IDB.get('snd_' + c); if (v) AU.uploads[c] = v; } }
 
 /* ============================================================
@@ -1023,6 +1056,9 @@ function renderProg() {
     if (S.phase === 'lobby') { el.textContent = ''; el.classList.add('hide'); return; }
     el.classList.remove('hide');
     el.textContent = active ? t('answered', {x: st.tot, y: st.on, n: st.need}) : `📱 ${teamPlayers(i, true).length}`;
+    const ab = $('#ans' + k);
+    if (S.phase === 'question' && st.on > 0) { ab.classList.remove('hide'); ab.classList.toggle('full', st.tot >= st.on); ab.innerHTML = `✍ ${st.tot} / ${st.on}<small>${esc(t('ansLab'))}</small>`; }
+    else ab.classList.add('hide');
   });
   const online = Object.values(S.players).filter(p => p.online).length;
   $('#plCount').textContent = `👥 ${online}`;
@@ -1282,7 +1318,7 @@ function resolveTimeout() {
 function baseDmg(n) { return P.dmgAuto ? Math.max(.5, P.hp / (Math.max(1, n) * clamp(P.dmgEnd, 20, 100) / 100 * .6)) : P.dmg; }
 async function resolve(att, blocked, chip) {
   if (!['question', 'counter'].includes(S.phase)) return;
-  const g = S.gen; S.phase = 'resolve'; setMain();
+  const g = S.gen; S.phase = 'resolve'; setMain(); renderProg();
   $('#status').classList.remove('flash'); $('#timer i').style.transform = 'scaleX(0)';
   const q = BANK[S.order[S.qi]], st = [teamStats(0), teamStats(1)];
   const def = att >= 0 ? 1 - att : -1;
@@ -1996,6 +2032,7 @@ function renderCharSel() {
    ============================================================ */
 function buildCharsTab(p) {
   p.append(el('h2', {text: t('tabChars')}), el('div', {class: 'hint', text: t('cHint') + ' ' + t('imgHint')}));
+  p.append(fld(t('sAutoFit'), t('sAutoFitH'), toggle('autoFit', async () => { await loadImages(); renderFighters(); buildSettings(); })));
   P.chars.forEach((c, ci) => {
     const card = el('div', {class: 'tcard'}); card.style.setProperty('--c', c.skillColor);
     const nm = el('input', {type: 'text', maxlength: 22}); nm.value = c.name; nm.oninput = () => { c.name = nm.value.slice(0, 22) || 'Fighter'; saveP(); };
@@ -2018,9 +2055,9 @@ function buildCharsTab(p) {
     [['idle', t('imgIdle')], ['atk', t('imgAtk')], ['ult', t('imgUlt')]].forEach(([s, lab]) => {
       const key = 'c_' + c.id + '_' + s; const pvw = el('div', {class: 'pv'}); const im = el('img'); im.src = charSrc(c, s, '#9aa4ff'); pvw.append(im);
       const fi = el('input', {type: 'file', accept: 'image/*', class: 'hide'});
-      fi.onchange = async () => { const f = fi.files[0]; if (!f) return; const d = await loadImageFile(f); IMG[key] = d; await IDB.set('cimg_' + c.id + '_' + s, d); renderFighters(); buildSettings(); };
+      fi.onchange = async () => { const f = fi.files[0]; if (!f) return; const d = await loadImageFile(f); await IDB.set('cimg_' + c.id + '_' + s, d); await fitChar(c); renderFighters(); buildSettings(); };
       const up = el('button', {class: 'btn y', text: '📂 ' + t('upload')}); up.onclick = () => fi.click();
-      const rm = el('button', {class: 'btn', text: t('remove')}); rm.onclick = async () => { IMG[key] = null; await IDB.del('cimg_' + c.id + '_' + s); renderFighters(); buildSettings(); };
+      const rm = el('button', {class: 'btn', text: t('remove')}); rm.onclick = async () => { await IDB.del('cimg_' + c.id + '_' + s); await fitChar(c); renderFighters(); buildSettings(); };
       slots.append(el('div', {class: 'slot'}, el('b', {text: lab}), pvw, el('div', {class: 'seg'}, up, rm), fi));
     });
     card.append(slots, el('div', {class: 'seg', style: 'margin-top:1vh'}, pv, pvg, del));
