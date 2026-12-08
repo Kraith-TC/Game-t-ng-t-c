@@ -138,7 +138,7 @@ body.goldQ #timer i{background:#ffd23a;box-shadow:0 0 calc(var(--u)*1.4) #ffb700
 .tbA{background:var(--cA)}.tbB{background:var(--cB)}
 
 /* JOIN CHIP */
-#joinChip{position:absolute;left:50%;translate:-50% 0;top:9.6vh;z-index:22;display:flex;gap:calc(var(--u)*1);align-items:center;background:#000d;border:1px solid var(--line);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8)}
+#joinChip{cursor:zoom-in;position:absolute;left:50%;translate:-50% 0;top:9.6vh;z-index:22;display:flex;gap:calc(var(--u)*1);align-items:center;background:#000d;border:1px solid var(--line);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8)}
 #joinChip .qr{width:calc(var(--u)*11);height:calc(var(--u)*11);background:#fff;border-radius:calc(var(--u)*.6);padding:calc(var(--u)*.5)}
 #joinChip .qr svg{width:100%;height:100%;display:block}
 #joinChip .txt{font-size:calc(var(--u)*1.8);line-height:1.35;font-weight:700}
@@ -183,7 +183,9 @@ body.shake #host,body.shake{animation:shake .45s linear}
 .csTeam img{flex:1;min-height:0;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 calc(var(--u)*1.5) var(--c))}
 .csTn{font-family:var(--fd);font-size:calc(var(--u)*3.4)}.csCn{font-family:var(--fd);font-size:calc(var(--u)*3)}.csSk{font-weight:800;font-size:calc(var(--u)*2);color:#ffe9a8}
 .csVs{font-family:var(--fd);font-style:italic;font-size:calc(var(--u)*10);color:#ffd23a}
-.csGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.4);max-width:92vw;max-height:30vh;overflow:hidden}
+.csGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.4);max-width:92vw;flex:1 1 auto;min-height:0;overflow-y:auto;align-content:flex-start;padding:calc(var(--u)*.8);scrollbar-width:thin}
+#charSel{justify-content:flex-start;padding:2vh 0;gap:calc(var(--u)*1.2);overflow:hidden}
+#charSel .csTeam{height:calc(var(--u)*24)}
 .csCard{position:relative;width:calc(var(--u)*17);height:calc(var(--u)*21);border-radius:calc(var(--u)*1.4);border:calc(var(--u)*.35) solid #fff4;background:linear-gradient(180deg,#2a2a3a,#0d0d14);display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*.8);cursor:pointer;transition:transform .15s}
 .csCard:hover{transform:translateY(-4px) scale(1.05);border-color:#fff}
 .csCard.picked{border-color:var(--c);box-shadow:0 0 calc(var(--u)*2.5) var(--c)}
@@ -236,9 +238,11 @@ body.shake #host,body.shake{animation:shake .45s linear}
 .row{display:flex;gap:calc(var(--u)*1.6);align-items:center;flex-wrap:wrap;justify-content:center}
 .warn{background:#5a1010e6;border:1px solid #ff8a8a;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.6) calc(var(--u)*1.6);font-weight:800;font-size:calc(var(--u)*2.2)}
 .note{font-size:calc(var(--u)*2.2);color:#ffe9a8;font-weight:700;text-align:center}
-#winner .wname{font-family:var(--fd);font-size:calc(var(--u)*13);line-height:1;text-align:center}
-#winner img{height:42vh;filter:drop-shadow(0 0 calc(var(--u)*3) var(--wc))}
-#winner .trophy{font-size:calc(var(--u)*12);animation:bob 1.4s ease-in-out infinite}
+#qrZoom{background:#000e;cursor:zoom-out}#qrZoom .qr{width:70vh;height:70vh;background:#fff;border-radius:2vh;padding:2vh}#qrZoom .qr svg{width:100%;height:100%;display:block}#qrZoom .code{font-family:var(--fn);font-weight:900;font-size:9vh;letter-spacing:.14em;color:#ffe9a8;text-shadow:0 0 2vh #000}
+#winner{gap:1.6vh;padding:2vh 0}
+#winner .wname{font-family:var(--fd);font-size:min(calc(var(--u)*13),12vh);line-height:1;text-align:center}
+#winner img{height:30vh;max-width:70vw;object-fit:contain;filter:drop-shadow(0 0 calc(var(--u)*3) var(--wc))}
+#winner .trophy{font-size:min(calc(var(--u)*12),11vh);line-height:1;animation:bob 1.4s ease-in-out infinite}
 #winner .mvp{font-size:calc(var(--u)*2.8);font-weight:800;background:#000c;padding:calc(var(--u)*.6) calc(var(--u)*2);border-radius:calc(var(--u)*1)}
 
 .modal{position:absolute;inset:0;z-index:80;background:#000b;display:flex;align-items:center;justify-content:center}
@@ -624,7 +628,7 @@ const I = {
     ht4t: 'Golden question', ht4c: 'Every 3rd question is golden: ultimate skill, damage x2. Win in a row for DOUBLE / TRIPLE KILL bonus.',
     ht5t: 'Knock them out', ht5c: 'Bring the other team’s HP to 0 – or have more HP when the questions run out.',
     // phone
-    tabChars: '🥷 Characters', sAutoFit: 'Auto-fit character pictures', sAutoFitH: 'trims empty margins and makes every fighter the same height (best with transparent PNG)', fighter: 'Fighter', chooseChars: '🥷 Choose fighters', csTitle: 'CHOOSE YOUR FIGHTERS', csPick: 'Tap a team, then tap a fighter', random: '🎲 Random', done: '✔ Done',
+    randTeam: 'Random for {n}', qrClose: 'Click to close', tabChars: '🥷 Characters', sAutoFit: 'Auto-fit character pictures', sAutoFitH: 'trims empty margins and makes every fighter the same height (best with transparent PNG)', fighter: 'Fighter', chooseChars: '🥷 Choose fighters', csTitle: 'CHOOSE YOUR FIGHTERS', csPick: 'Tap a team, then tap a fighter', random: '🎲 Random', done: '✔ Done',
     cName: 'Fighter name', cFx: 'Attack effect', cFacing: 'Images face', faceR: '→ right', faceL: '← left', cPreview: '▶ Test effect', cDel: '🗑 Delete', cAdd: '➕ Add fighter', cHint: 'Upload 3 images per fighter. Tell the game which way your images face, it turns them to face the enemy.', cMin: 'Keep at least 2 fighters.',
     fx_orb: 'Energy orb', fx_fire: 'Fireball', fx_lightning: 'Lightning', fx_ice: 'Ice shards', fx_slash: 'Sword slash', fx_beam: 'Mega beam', fx_shuriken: 'Shuriken', fx_meteor: 'Meteor', fx_windstar: 'Wind shuriken',
     pConn: 'Connecting to the game…', pName: 'Your name', pJoin: 'JOIN ▶', pPick: 'Choose your team', pAuto: 'The game will put you in a team', pIn: 'You are in', pLook: 'Look at the TV – the battle starts soon!', pSw: 'Switch to {t}', pSwH: 'Wrong team? You can switch until the game starts.',
@@ -662,7 +666,7 @@ const I = {
     ht3t: 'Phản đòn = Đỡ', ht3c: 'Nếu đội kia cũng đúng ngay sau đó, họ dựng khiên: giảm 50% sát thương.',
     ht4t: 'Câu vàng', ht4c: 'Cứ 3 câu có 1 câu vàng: tung chiêu cuối, sát thương x2. Thắng liên tiếp để có DOUBLE / TRIPLE KILL.',
     ht5t: 'Hạ gục đối thủ', ht5c: 'Đưa máu đội kia về 0 – hoặc còn nhiều máu hơn khi hết câu hỏi.',
-    tabChars: '🥷 Nhân vật', sAutoFit: 'Tự căn chỉnh ảnh nhân vật', sAutoFitH: 'cắt phần trống quanh ảnh và đưa mọi nhân vật về cùng chiều cao (tốt nhất dùng PNG nền trong suốt)', fighter: 'Nhân vật', chooseChars: '🥷 Chọn nhân vật', csTitle: 'CHỌN NHÂN VẬT', csPick: 'Bấm vào một đội, rồi bấm nhân vật', random: '🎲 Ngẫu nhiên', done: '✔ Xong',
+    randTeam: 'Ngẫu nhiên cho {n}', qrClose: 'Bấm để đóng', tabChars: '🥷 Nhân vật', sAutoFit: 'Tự căn chỉnh ảnh nhân vật', sAutoFitH: 'cắt phần trống quanh ảnh và đưa mọi nhân vật về cùng chiều cao (tốt nhất dùng PNG nền trong suốt)', fighter: 'Nhân vật', chooseChars: '🥷 Chọn nhân vật', csTitle: 'CHỌN NHÂN VẬT', csPick: 'Bấm vào một đội, rồi bấm nhân vật', random: '🎲 Ngẫu nhiên', done: '✔ Xong',
     cName: 'Tên nhân vật', cFx: 'Hiệu ứng đòn đánh', cFacing: 'Ảnh đang quay mặt về', faceR: '→ phải', faceL: '← trái', cPreview: '▶ Thử hiệu ứng', cDel: '🗑 Xóa', cAdd: '➕ Thêm nhân vật', cHint: 'Mỗi nhân vật 3 ảnh. Chọn hướng mặt của ảnh, game sẽ tự xoay cho nhân vật nhìn về phía đối thủ.', cMin: 'Cần ít nhất 2 nhân vật.',
     fx_orb: 'Cầu năng lượng', fx_fire: 'Cầu lửa', fx_lightning: 'Sấm sét', fx_ice: 'Mũi băng', fx_slash: 'Chém kiếm', fx_beam: 'Chưởng lực', fx_shuriken: 'Phi tiêu', fx_meteor: 'Thiên thạch', fx_windstar: 'Phi tiêu gió',
     pConn: 'Đang kết nối vào game…', pName: 'Tên của bạn', pJoin: 'VÀO GAME ▶', pPick: 'Chọn đội', pAuto: 'Game sẽ tự xếp đội cho bạn', pIn: 'Bạn ở đội', pLook: 'Nhìn lên TV – trận đấu sắp bắt đầu!', pSw: 'Chuyển sang {t}', pSwH: 'Nhầm đội? Bạn có thể đổi cho đến khi game bắt đầu.',
@@ -1745,6 +1749,12 @@ async function initHost() {
   $('#bFull').onclick = toggleFull;
   $('#bNew').onclick = async () => { if (await ask(t('cfNew'))) newGame(true); };
   $('#bEnd').onclick = async () => { if (S.phase !== 'lobby' && S.phase !== 'end' && await ask(t('cfEnd'))) endGame(); };
+  $('#joinChip').onclick = () => {
+    const z = el('div', {id: 'qrZoom', class: 'screen'}); z.style.zIndex = 95;
+    const q = el('div', {class: 'qr'}); q.innerHTML = $('#qrSmall').innerHTML;
+    z.append(q, el('div', {class: 'code', text: $('#codeSmall').textContent}), el('div', {class: 'note', text: t('qrClose')}));
+    z.onclick = () => z.remove(); $('#host').append(z);
+  };
   $('#lKickOff').onclick = async () => { if (await ask(t('cfKickOff'))) kickOffline(); }; $('#lStart').onclick = () => startGame(); $('#lBots').onclick = () => addBots(2); $('#lChars').onclick = openCharSel;
   $('#wBack').onclick = () => $('#winner').classList.add('hide');
   $('#wNew').onclick = () => newGame(false); $('#wLobby').onclick = () => newGame(true);
@@ -2214,13 +2224,17 @@ function renderCharSel() {
     const im = el('img'); im.src = charSrc(c, 'idle', '#9aa4ff');
     card.append(im, el('div', {class: 'csNm', text: c.name}), el('div', {class: 'csFx', text: (FX_TYPES.find(f => f[0] === c.fx) || ['', '✨'])[1] + ' ' + t('fx_' + c.fx)}));
     pick.forEach(i => card.append(el('div', {class: 'csBadge', text: i === 0 ? 'P1' : 'P2', style: `background:${P.teams[i].color};${i === 0 ? 'left' : 'right'}:6%`})));
-    card.onclick = () => { P.teams[CS_TEAM].char = c.id; saveP(); AU.play('join'); applyLook(); CS_TEAM = 1 - CS_TEAM; renderCharSel(); };
+    card.onclick = () => { P.teams[CS_TEAM].char = c.id; saveP(); AU.play('join'); applyLook(); renderCharSel(); };
     grid.append(card);
   });
   box.append(grid);
-  const rb = el('button', {class: 'bigBtn sec', text: t('random')}); rb.onclick = () => { const ids = shuffle(P.chars.map(c => c.id)); P.teams[0].char = ids[0]; P.teams[1].char = ids[1]; saveP(); applyLook(); AU.play('streak'); renderCharSel(); };
+  const rbs = [0, 1].map(i => {
+    const rb = el('button', {class: 'bigBtn sec', text: '🎲 ' + t('randTeam', {n: P.teams[i].name})}); rb.style.borderColor = P.teams[i].color;
+    rb.onclick = () => { const ids = P.chars.map(c => c.id).filter(id => id !== P.teams[1 - i].char); P.teams[i].char = ids[Math.floor(Math.random() * ids.length)] || P.teams[i].char; CS_TEAM = i; saveP(); applyLook(); AU.play('streak'); renderCharSel(); };
+    return rb;
+  });
   const db = el('button', {class: 'bigBtn', text: t('done')}); db.onclick = () => { $('#charSel').classList.add('hide'); applyLook(); };
-  box.append(el('div', {class: 'row'}, rb, db));
+  box.append(el('div', {class: 'row'}, rbs[0], db, rbs[1]));
 }
 
 /* ============================================================
