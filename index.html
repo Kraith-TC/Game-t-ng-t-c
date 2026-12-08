@@ -586,7 +586,7 @@ const DEF = {
   useShared: true, autoFit: true, phoneUrl: '', peerServer: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
 };
 const SND_CATS = ['start', 'charge', 'shoot', 'hit', 'block', 'gold', 'streak', 'tick', 'win', 'join'];
-const FX_TYPES = [['orb', '🔮'], ['fire', '🔥'], ['lightning', '⚡'], ['ice', '❄️'], ['slash', '⚔️'], ['beam', '🌀'], ['shuriken', '✴️'], ['meteor', '☄️'], ['cyclone', '🌪️']];
+const FX_TYPES = [['orb', '🔮'], ['fire', '🔥'], ['lightning', '⚡'], ['ice', '❄️'], ['slash', '⚔️'], ['beam', '🌀'], ['shuriken', '✴️'], ['meteor', '☄️'], ['windstar', '💨']];
 const CHAR_TPL = {id: '', name: 'New fighter', skill: 'ULTIMATE', skillColor: '#ffcc33', fx: 'orb', facing: 'right', art: 'mystic', artAtk: 'mysticAtk'};
 
 /* ============================================================
@@ -626,7 +626,7 @@ const I = {
     // phone
     tabChars: '🥷 Characters', sAutoFit: 'Auto-fit character pictures', sAutoFitH: 'trims empty margins and makes every fighter the same height (best with transparent PNG)', fighter: 'Fighter', chooseChars: '🥷 Choose fighters', csTitle: 'CHOOSE YOUR FIGHTERS', csPick: 'Tap a team, then tap a fighter', random: '🎲 Random', done: '✔ Done',
     cName: 'Fighter name', cFx: 'Attack effect', cFacing: 'Images face', faceR: '→ right', faceL: '← left', cPreview: '▶ Test effect', cDel: '🗑 Delete', cAdd: '➕ Add fighter', cHint: 'Upload 3 images per fighter. Tell the game which way your images face, it turns them to face the enemy.', cMin: 'Keep at least 2 fighters.',
-    fx_orb: 'Energy orb', fx_fire: 'Fireball', fx_lightning: 'Lightning', fx_ice: 'Ice shards', fx_slash: 'Sword slash', fx_beam: 'Mega beam', fx_shuriken: 'Shuriken', fx_meteor: 'Meteor', fx_cyclone: 'Cyclone',
+    fx_orb: 'Energy orb', fx_fire: 'Fireball', fx_lightning: 'Lightning', fx_ice: 'Ice shards', fx_slash: 'Sword slash', fx_beam: 'Mega beam', fx_shuriken: 'Shuriken', fx_meteor: 'Meteor', fx_windstar: 'Wind shuriken',
     pConn: 'Connecting to the game…', pName: 'Your name', pJoin: 'JOIN ▶', pPick: 'Choose your team', pAuto: 'The game will put you in a team', pIn: 'You are in', pLook: 'Look at the TV – the battle starts soon!', pSw: 'Switch to {t}', pSwH: 'Wrong team? You can switch until the game starts.',
     pSent: '✓ Answer locked – waiting for the others…', pTooLate: 'Time is up!', pRight: 'CORRECT!', pWrong: 'WRONG', pNoAns: 'NO ANSWER', pCorrect: 'Answer:', pYour: 'You chose:',
     pTeamHit: '⚔ Your team attacked!', pTeamBlocked: '🛡 Your team blocked the attack!', pTeamGotHit: '💥 Your team was hit!', pTeamHitBlocked: '⚔ Your team attacked – but it was blocked', pMiss: 'Nobody hit this time.',
@@ -664,7 +664,7 @@ const I = {
     ht5t: 'Hạ gục đối thủ', ht5c: 'Đưa máu đội kia về 0 – hoặc còn nhiều máu hơn khi hết câu hỏi.',
     tabChars: '🥷 Nhân vật', sAutoFit: 'Tự căn chỉnh ảnh nhân vật', sAutoFitH: 'cắt phần trống quanh ảnh và đưa mọi nhân vật về cùng chiều cao (tốt nhất dùng PNG nền trong suốt)', fighter: 'Nhân vật', chooseChars: '🥷 Chọn nhân vật', csTitle: 'CHỌN NHÂN VẬT', csPick: 'Bấm vào một đội, rồi bấm nhân vật', random: '🎲 Ngẫu nhiên', done: '✔ Xong',
     cName: 'Tên nhân vật', cFx: 'Hiệu ứng đòn đánh', cFacing: 'Ảnh đang quay mặt về', faceR: '→ phải', faceL: '← trái', cPreview: '▶ Thử hiệu ứng', cDel: '🗑 Xóa', cAdd: '➕ Thêm nhân vật', cHint: 'Mỗi nhân vật 3 ảnh. Chọn hướng mặt của ảnh, game sẽ tự xoay cho nhân vật nhìn về phía đối thủ.', cMin: 'Cần ít nhất 2 nhân vật.',
-    fx_orb: 'Cầu năng lượng', fx_fire: 'Cầu lửa', fx_lightning: 'Sấm sét', fx_ice: 'Mũi băng', fx_slash: 'Chém kiếm', fx_beam: 'Chưởng lực', fx_shuriken: 'Phi tiêu', fx_meteor: 'Thiên thạch', fx_cyclone: 'Gió xoáy',
+    fx_orb: 'Cầu năng lượng', fx_fire: 'Cầu lửa', fx_lightning: 'Sấm sét', fx_ice: 'Mũi băng', fx_slash: 'Chém kiếm', fx_beam: 'Chưởng lực', fx_shuriken: 'Phi tiêu', fx_meteor: 'Thiên thạch', fx_windstar: 'Phi tiêu gió',
     pConn: 'Đang kết nối vào game…', pName: 'Tên của bạn', pJoin: 'VÀO GAME ▶', pPick: 'Chọn đội', pAuto: 'Game sẽ tự xếp đội cho bạn', pIn: 'Bạn ở đội', pLook: 'Nhìn lên TV – trận đấu sắp bắt đầu!', pSw: 'Chuyển sang {t}', pSwH: 'Nhầm đội? Bạn có thể đổi cho đến khi game bắt đầu.',
     pSent: '✓ Đã chốt đáp án – chờ các bạn khác…', pTooLate: 'Hết giờ!', pRight: 'ĐÚNG RỒI!', pWrong: 'SAI RỒI', pNoAns: 'CHƯA TRẢ LỜI', pCorrect: 'Đáp án:', pYour: 'Bạn chọn:',
     pTeamHit: '⚔ Đội bạn ra đòn!', pTeamBlocked: '🛡 Đội bạn đỡ được đòn!', pTeamGotHit: '💥 Đội bạn bị trúng đòn!', pTeamHitBlocked: '⚔ Đội bạn ra đòn – nhưng bị đỡ', pMiss: 'Lượt này không ai trúng.',
@@ -1912,20 +1912,26 @@ function drawMeteorRock(f, x, y, R, rot) {
   [[.2, .1, .22], [-.35, .25, .15], [.1, -.4, .13], [-.15, -.1, .1]].forEach(([cx, cy, cr]) => { f.beginPath(); f.arc(cx * R, cy * R, cr * R, 0, 7); f.fill(); });
   f.restore();
 }
-function drawCyclone(f, x, y, R, col, t) {
-  const H = R * 2.6, lt = mixc(col, '#ffffff', .65);
-  glowBall(f, x, y + H * .3, R * 1.8, [[0, rgba(lt, .35)], [1, rgba(col, 0)]]);
-  for (let i = 0; i < 12; i++) {
-    const k = i / 11, yy = y + H * (k - .5), w = R * (.22 + .95 * (1 - k)), ph = t * 9 + i * .85;
-    f.globalCompositeOperation = 'lighter'; f.lineCap = 'round'; f.lineWidth = Math.max(2, R * (.09 + .05 * (1 - k)));
-    f.strokeStyle = rgba(i % 3 ? lt : col, .3 + .55 * (1 - k)); f.shadowColor = col; f.shadowBlur = 16 * DPR;
-    f.beginPath(); f.ellipse(x + Math.sin(t * 4 + i) * R * .06, yy, w, w * .26, 0, ph, ph + Math.PI * 1.15); f.stroke();
+function drawWindStar(f, x, y, R, rot, col) {
+  const lt = mixc(col, '#ffffff', .7), t = performance.now() / 1000;
+  glowBall(f, x, y, R * 2.2, [[0, rgba(lt, .55)], [.5, rgba(col, .3)], [1, rgba(col, 0)]]);
+  f.save(); f.translate(x, y); f.globalCompositeOperation = 'lighter'; f.lineCap = 'round';
+  for (let g = 0; g < 3; g++) {   // spinning ghosts = motion blur
+    f.save(); f.rotate(rot - g * .3); f.globalAlpha = g ? .28 / g : 1;
+    for (let i = 0; i < 4; i++) {
+      f.save(); f.rotate(i * Math.PI / 2);
+      const gr = f.createLinearGradient(0, 0, R, 0); gr.addColorStop(0, rgba(col, .25)); gr.addColorStop(.6, rgba(lt, .85)); gr.addColorStop(1, '#fff');
+      f.shadowColor = col; f.shadowBlur = 22 * DPR; f.fillStyle = gr;
+      f.beginPath(); f.moveTo(0, -R * .2); f.quadraticCurveTo(R * .6, -R * .5, R, R * .05); f.quadraticCurveTo(R * .5, R * .02, 0, R * .2); f.closePath(); f.fill(); f.restore();
+    }
+    f.restore();
   }
   f.shadowBlur = 0;
-  for (let i = 0; i < 9; i++) {  // flying leaves / debris
-    const k = (i * .113 + t * .8) % 1, a = t * 7 + i * 2.1, w = R * (.25 + .9 * (1 - k)), px = x + Math.cos(a) * w, py = y + H * (k - .5) + Math.sin(a) * w * .26;
-    f.fillStyle = i % 2 ? '#fff' : lt; f.globalAlpha = .8; f.beginPath(); f.ellipse(px, py, R * .1, R * .045, a, 0, 7); f.fill(); f.globalAlpha = 1;
+  for (let i = 0; i < 3; i++) {   // wind streaks circling the blades
+    f.strokeStyle = rgba(lt, .7); f.lineWidth = Math.max(2, R * .06);
+    const ph = -rot * 1.6 + i * 2.09; f.beginPath(); f.arc(0, 0, R * (1.15 + i * .12), ph, ph + 1.1); f.stroke();
   }
+  f.fillStyle = '#fff'; f.beginPath(); f.arc(0, 0, R * .16, 0, 7); f.fill(); f.restore();
 }
 function drawSkillImg(f, im, x, y, size, rot, col, flip) {
   const s = size / Math.max(im.naturalWidth, im.naturalHeight);
@@ -2052,12 +2058,16 @@ const FXK = {
     await tween(650 * A(), k => { pr.x = S0.x + (T.x - S0.x) * k; pr.y = S0.y + (T.y - S0.y) * k; pr.rot += .08; flames(pr.x, pr.y, 8, 12); }, easeIn);
     pr.life = 0;
   },
-  async cyclone(c) {   // original wind-tornado skill
-    const R = 52 * c.size * DPR, wc = mixc(c.col, '#b8f0ff', .45), t0 = performance.now();
-    await chargeUp(c, 420 * A(), (f, x, y, k) => drawCyclone(f, x, y, R * k * .8, wc, (performance.now() - t0) / 1000), wc);
-    AU.fxSnd('cyclone');
-    await flyProj(c, 640 * A(), (f, p) => drawCyclone(f, p.x, p.y, R, wc, (performance.now() - t0) / 1000), {ease: k => k, arc: -innerHeight * .03,
-      step: p => { fxAdd({t: 'spark', x: p.x + rnd(-1, 1) * R, y: p.y + rnd(.4, 1.3) * R, vx: rnd(-2, 2), vy: rnd(-1, 0), g: 0, life: 24, max: 24, s: rnd(3, 6) * DPR, c: '#ffffff'}); }});
+  async windstar(c) {   // original wind-shuriken skill
+    const R = 46 * c.size * DPR, wc = mixc(c.col, '#9fe8ff', .5);
+    await chargeUp(c, 420 * A(), (f, x, y, k, r) => drawWindStar(f, x, y, R * k, r * 2, wc), wc);
+    AU.fxSnd('windstar');
+    for (let n = 0; n < (c.gold ? 3 : 1); n++) {
+      const job = flyProj(c, 480 * A(), (f, p, h) => {
+        afterimages(f, h, (q, a) => { f.globalAlpha = a * .35; drawWindStar(f, q.x, q.y, R * .9, q.rot, wc); }, 4); f.globalAlpha = 1; drawWindStar(f, p.x, p.y, R, p.rot, wc);
+      }, {spin: .55, ease: k => k, step: p => { fxAdd({t: 'spark', x: p.x - rnd(0, 1) * R, y: p.y + rnd(-1, 1) * R, vx: rnd(-3, -1) * (c.att === 0 ? 1 : -1), vy: rnd(-1, 1), g: 0, life: 22, max: 22, s: rnd(3, 6) * DPR, c: '#ffffff'}); }});
+      if (n < (c.gold ? 2 : 0)) await wait(140 * A()); else await job;
+    }
   },
   async custom(c) {   // user-made skill picture, used as a projectile
     const im = c.img, size = 150 * c.size * DPR, flip = c.att === 1, spin = c.spin ? .35 : 0, t0 = performance.now();
@@ -2081,7 +2091,7 @@ const FXI = {   // extra impact flavour (after the shared impact)
   slash(x, y) { timed(12, (f, k) => { glowLine(f, [[x - 200 * DPR, y - 200 * DPR], [x + 200 * DPR, y + 200 * DPR]], 14 * DPR * k, '#fff', false); glowLine(f, [[x + 200 * DPR, y - 200 * DPR], [x - 200 * DPR, y + 200 * DPR]], 14 * DPR * k, '#fff', false); }); },
   meteor(x, y) { flames(x, y, 120, 16); smoke(x, y, 16, 140); ring(x, y, '#ff6a00', 30, 900, 40, 30); ring(x, y, '#ffd27a', 10, 520, 30, 12); for (let i = 0; i < 24; i++) fxAdd({t: 'spark', x, y, vx: rnd(-9, 9), vy: rnd(-14, -3), g: .45, life: 50, max: 50, s: rnd(4, 9) * DPR, c: Math.random() < .5 ? '#6a3a20' : '#ff9a00'}); setTimeout(shake, 250); },
   shuriken() {}, beam(x, y, col) { ring(x, y, col, 30, 600, 34, 24); }, orb(x, y, col) { ring(x, y, mixc(col, '#fff', .5), 10, 260, 22, 8); },
-  cyclone(x, y, col) {
+  windstar(x, y, col) {
     const wc = mixc(col, '#b8f0ff', .45); ring(x, y, wc, 20, 420, 30, 10); ring(x, y, '#ffffff', 10, 260, 22, 6);
     for (let i = 0; i < 8; i++) { const a = i * .785, v = 12 * DPR; timed(26, (f, k) => { const d = (1 - k) * 280 * DPR; glowLine(f, [[x + Math.cos(a) * d * .5, y + Math.sin(a) * d * .3], [x + Math.cos(a) * d, y + Math.sin(a) * d * .6]], 5 * DPR * k, wc, false); }); }
   },
@@ -2101,7 +2111,7 @@ AU.fxSnd = function (type) {
     beam() { T.tone(110, 1.1, 'sawtooth', .22, 140, 0, o); T.tone(220, 1.1, 'square', .08, 260, 0, o); T.noise(1.1, .35, 'bandpass', 800, 2400, 0, o); },
     shuriken() { [0, .11, .22, .33, .44].forEach(d => T.tone(2600, .16, 'sine', .1, 1200, d, o)); },
     meteor() { T.tone(900, 1, 'sawtooth', .12, 60, 0, o); T.noise(1, .4, 'lowpass', 3000, 200, 0, o); },
-    cyclone() { T.noise(1.1, .5, 'bandpass', 500, 2200, 0, o); T.noise(.9, .3, 'bandpass', 1800, 400, .25, o); T.tone(160, 1, 'sine', .12, 420, 0, o); },
+    windstar() { [0, .12, .24].forEach(d => { T.noise(.25, .5, 'bandpass', 3500, 900, d, o); }); T.tone(600, .5, 'sine', .08, 1800, 0, o); },
   }[type] || (() => T.synth.shoot(o)))();
 };
 
