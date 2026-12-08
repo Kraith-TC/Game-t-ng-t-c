@@ -78,6 +78,8 @@ body.goldQ #tint{opacity:1}
 .ansB small{display:block;font-size:.38em;font-weight:800;color:#ffe9a8;-webkit-text-stroke:0}
 .ansB.full{background:#0b3d1fee;animation:ansPop .35s ease-out}
 @keyframes ansPop{50%{scale:1.15}}
+#center{transition:opacity .3s}
+body.atkOn #center{opacity:0;pointer-events:none}
 .fighter .atk{opacity:0}
 .fighter.attacking .idle{opacity:0}.fighter.attacking .atk{opacity:1}
 .fighter.flip img{transform:scaleX(-1)}
@@ -1237,6 +1239,7 @@ async function startGame(skipCheck) {
   nextQuestion();
 }
 function clearCenter() {
+  document.body.classList.remove('atkOn');
   $('#result').innerHTML = ''; $('#status').textContent = ''; $('#status').classList.remove('flash'); $('#ansLine').innerHTML = '';
 }
 async function nextQuestion() {
@@ -1383,7 +1386,7 @@ async function resolve(att, blocked, chip) {
   $('#result').innerHTML = resHTML;
   // animate
   if (caps[0] || caps[1]) { await showCaptains(caps, g); if (!alive(g)) return; }
-  if (att >= 0) await playAttack(att, blocked, dmg, chip, g); else { bigText(t('missBig'), 'bt-blue'); AU.play('block'); await tw(1100); }
+  if (att >= 0) { document.body.classList.add('atkOn'); /* hide question/answers: only fighters show during the attack */ await playAttack(att, blocked, dmg, chip, g); document.body.classList.remove('atkOn'); if (!alive(g)) return; await tw(350); if (!alive(g)) return; } else { bigText(t('missBig'), 'bt-blue'); AU.play('block'); await tw(1100); }
   if (!alive(g)) return;
   chargeAura(0, false); chargeAura(1, false);
   if (shutdown) { bigText(t('shutdown'), 'bt-red'); AU.play('streak'); await tw(1000); if (!alive(g)) return; }
