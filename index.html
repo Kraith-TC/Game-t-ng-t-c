@@ -123,7 +123,13 @@ body.goldQ #qbox{border-color:#ffd54a;box-shadow:0 0 calc(var(--u)*4) #ffb70088,
 @keyframes qIn{0%{opacity:0;transform:scale(.6);filter:blur(8px)}}
 #ansLine{min-height:calc(var(--u)*10);display:flex;align-items:center;justify-content:center}
 #ansChip{font-weight:900;font-size:calc(var(--u)*7.2*var(--sz-ui));line-height:1.15;color:#062b12;background:linear-gradient(180deg,#b8ffd2,#3dff8b);border:calc(var(--u)*.3) solid #fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8) calc(var(--u)*3);box-shadow:0 0 calc(var(--u)*3) #3dff8b;max-width:100%;text-align:center}
-#timer{width:80%;height:calc(var(--u)*1.4);background:#ffffff22;border-radius:99px;overflow:hidden;border:1px solid #fff4}
+#timers{width:94%;display:flex;align-items:center;gap:calc(var(--u)*1.6)}
+#blockT{width:30%;display:flex;align-items:center;gap:calc(var(--u)*.6);--bc:#8fd0ff}
+#blockT b{font-size:calc(var(--u)*2.4);line-height:1;filter:drop-shadow(0 0 4px #000)}
+#blockT .bt{flex:1;height:calc(var(--u)*1.4);background:#ffffff22;border-radius:99px;overflow:hidden;border:1px solid #fff4}
+#blockT .bt i{display:block;height:100%;width:100%;background:var(--bc);box-shadow:0 0 calc(var(--u)*1.4) var(--bc);transform-origin:left;transform:scaleX(0)}
+#blockT.on .bt{border-color:var(--bc)}
+#timer{flex:1;width:auto;height:calc(var(--u)*1.4);background:#ffffff22;border-radius:99px;overflow:hidden;border:1px solid #fff4}
 #timer i{display:block;height:100%;width:100%;background:#fff;box-shadow:0 0 calc(var(--u)*1.4) #fff;transform-origin:left}
 body.goldQ #timer i{background:#ffd23a;box-shadow:0 0 calc(var(--u)*1.4) #ffb700}
 #timer.urgent i{background:#ff4d5e;box-shadow:0 0 calc(var(--u)*1.4) #ff4d5e}
@@ -387,7 +393,7 @@ body[data-mode=phone]{background:#050201}
     <div id="streakBan"></div>
     <div id="goldChip" class="hide" data-i="goldChip">⚡ HARD QUESTION · DAMAGE x2 ⚡</div>
     <div id="qbox"><div id="qtext"></div></div>
-    <div id="timer"><i></i></div>
+    <div id="timers"><div id="timer"><i></i></div><div id="blockT"><b>🛡</b><div class="bt"><i></i></div></div></div>
     <div id="ansLine"></div>
     <div id="status"></div>
     <div id="result"></div>
@@ -1274,8 +1280,9 @@ async function nextQuestion() {
   const q = BANK[S.order[S.qi]];
   const qt = $('#qtext'); qt.textContent = q.q; qt.classList.remove('in'); void qt.offsetWidth; qt.classList.add('in'); refit();
   $('#timer').classList.remove('urgent'); $('#timer i').style.transform = 'scaleX(1)';
+  $('#blockT').style.display = P.counter > 0 ? '' : 'none'; $('#blockT').classList.remove('on'); $('#blockT i').style.transform = 'scaleX(0)';
   await wait(350); if (!alive(g)) return;
-  S.phase = 'question'; S.qDur = P.qTime * 1000; S.qStart = performance.now();
+  S.phase = 'question'; S.qDur = S.qDur0 = P.qTime * 1000; S.qStart = performance.now();
   broadcast(pid => S.players[pid] ? qPayload(pid) : null);
   scheduleBots(); renderHUD(); setMain(); saveS();
 }
@@ -1284,14 +1291,15 @@ function tick() {
   if (!S || S.paused) return;
   const now = performance.now();
   if (S.phase === 'question') {
-    const left = S.qDur - (now - S.qStart), k = clamp(left / S.qDur, 0, 1);
-    $('#timer i').style.transform = `scaleX(${k})`;
+    const left = S.qDur - (now - S.qStart), k = clamp((S.qDur0 || S.qDur) - (now - S.qStart), 0, 1e9) / (S.qDur0 || S.qDur);
+    $('#timer i').style.transform = `scaleX(${clamp(k, 0, 1)})`;
+    if (S.countered && S.first >= 0) { const bk = clamp(left / (P.counter * 1000), 0, 1); $('#blockT i').style.transform = `scaleX(${bk})`; }
     const urgent = left < 3500; $('#timer').classList.toggle('urgent', urgent);
     if (urgent && left > 0) { const s = Math.ceil(left / 1000); if (s !== _lastTick) { _lastTick = s; AU.play('tick'); } }
     if (left <= 0) resolveTimeout();
   } else if (S.phase === 'counter') {
     const left = S.counterEnd - now, k = clamp(left / (P.counter * 1000), 0, 1);
-    $('#timer i').style.transform = `scaleX(${k})`; $('#timer').classList.add('urgent');
+    $('#blockT i').style.transform = `scaleX(${k})`; $('#timer').classList.add('urgent');
     if (left <= 0) resolve(S.first, false);
   }
 }
@@ -1315,6 +1323,7 @@ function evaluate() {
     S.countered = true; const f = r1[0], used = now - S.qStart, left = S.qDur - used;
     if (P.counter * 1000 < left) {
       S.qDur = used + P.counter * 1000; S.first = f;
+      $('#blockT').classList.add('on'); $('#blockT').style.setProperty('--bc', P.teams[f].color);
       const s = $('#status'); s.innerHTML = esc(t('first', {t: '\u0000'})).replace('\u0000', teamBadge(f)); s.classList.add('flash');
       AU.play('charge'); chargeAura(f, true);
       broadcast(pid => S.ans[pid] ? null : {t: 'hurry', remain: P.counter * 1000});
@@ -1344,7 +1353,7 @@ function baseDmg(n) { return P.dmgAuto ? Math.max(.5, P.hp / (Math.max(1, n) * c
 async function resolve(att, blocked, chip) {
   if (!['question', 'counter'].includes(S.phase)) return;
   const g = S.gen; S.phase = 'resolve'; setMain(); renderProg();
-  $('#status').classList.remove('flash'); $('#timer i').style.transform = 'scaleX(0)';
+  $('#status').classList.remove('flash'); $('#timer i').style.transform = 'scaleX(0)'; $('#blockT i').style.transform = 'scaleX(0)';
   const q = BANK[S.order[S.qi]], st = [teamStats(0), teamStats(1)];
   const def = att >= 0 ? 1 - att : -1;
   // streak
