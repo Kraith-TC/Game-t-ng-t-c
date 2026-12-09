@@ -1,6 +1,6 @@
 {
- "rev": "mxf3bxoc",
- "saved": "2026-12-08T19:26:55.548Z",
+ "rev": "mxfs4vq7",
+ "saved": "2026-12-09T07:01:16.831Z",
  "prefs": {
   "lang": "en",
   "theme": "arena",
@@ -8,24 +8,25 @@
    {
     "name": "Blue Dragons",
     "color": "#2f8cff",
-    "char": "knight"
+    "char": "valkyrie"
    },
    {
     "name": "Red Phoenix",
     "color": "#ff3b4f",
-    "char": "archer"
+    "char": "knight"
    }
   ],
   "chars": [
    {
     "id": "ninja",
-    "name": "Doremi",
+    "name": "Doraemi",
     "skill": "Super Air Fire",
     "skillColor": "#ffffff",
     "fx": "orb",
     "facing": "right",
     "art": "ninja",
-    "artAtk": "ninjaAtk"
+    "artAtk": "ninjaAtk",
+    "imgSpin": true
    },
    {
     "id": "brawler",
@@ -87,10 +88,21 @@
     "facing": "right",
     "art": "mystic",
     "artAtk": "mysticAtk"
+   },
+   {
+    "id": "cbdp44c",
+    "name": "Detective Conan",
+    "skill": "There's only one truth",
+    "skillColor": "#000000",
+    "fx": "windstar",
+    "facing": "right",
+    "art": "mystic",
+    "artAtk": "mysticAtk",
+    "imgSpin": true
    }
   ],
   "qTime": 20,
-  "counter": 8,
+  "counter": 4,
   "thr": 75,
   "hp": 100,
   "dmg": 10,
@@ -98,7 +110,7 @@
   "dmgEnd": 75,
   "goldEvery": 3,
   "goldMult": 2,
-  "revealSec": 4,
+  "revealSec": 2,
   "teamSwitch": true,
   "block": 50,
   "streakBonus": 2,
@@ -123,10 +135,8 @@
   },
   "useShared": true,
   "autoFit": true,
-  "bank": "# Answer Clash question file\n# One question per line:  question | correct answer | wrong 1 | wrong 2 | wrong 3\n# (Lines starting with # are ignored. 1-3 wrong answers. Tabs from Google Sheets / Excel also work.)\nShe ___ to school every day. | goes | go | going | gone\nThey ___ football yesterday. | played | play | plays | playing\nI have lived here ___ 2019. | since | for | from | at\nOpposite of \"cheap\" | expensive | cheaper | free | small\nIf it rains, we ___ at home. | will stay | stayed | would stay | staying\n\"Huge\" means very ___. | big | small | old | fast\nHe is ___ than his brother. | taller | tallest | more tall | tall\nWhere ___ you born? | were | was | did | are\nChoose the correct spelling. | beautiful | beautifull | beatiful | beautyful\nWe ___ dinner when the phone rang. | were having | had | have | are having\nPlural of \"child\" | children | childs | childes | childrens\nA person who flies a plane is a ___. | pilot | driver | sailor | captain\nI'm not used to ___ up early. | getting | get | got | to get\n\"Rarely\" is closest to ___. | not often | always | quickly | loudly\nShe asked me where I ___. | lived | live | living | do live\nThere isn't ___ milk left. | any | some | many | a\nThe film was so ___ that I fell asleep. | boring | bored | bore | bores\nYou ___ wear a seatbelt. It's the law. | must | might | could | would\nPast tense of \"catch\" | caught | catched | cought | catch\nHe has ___ finished his homework. | already | yet | still | ever",
-  "rulesV2": true,
-  "rulesV3": true,
-  "maxQv2": true
+  "bank": "question,correct,wrong1,wrong2,wrong3,hard\nShe ___ to school every day.,goes,go,going,gone,\nThey ___ football yesterday.,played,play,plays,playing,\nI have lived here ___ 2019.,since,for,from,at,\n\"Opposite of \"\"cheap\"\"\",expensive,cheaper,free,small,\n\"If it rains, we ___ at home.\",will stay,stayed,would stay,staying,x\n\"\"\"Huge\"\" means very ___.\",big,small,old,fast,\nHe is ___ than his brother.,taller,tallest,more tall,tall,\nWhere ___ you born?,were,was,did,are,\nChoose the correct spelling.,beautiful,beautifull,beatiful,beautyful,\nWe ___ dinner when the phone rang.,were having,had,have,are having,x\n\"Plural of \"\"child\"\"\",children,childs,childes,childrens,\nA person who flies a plane is a ___.,pilot,driver,sailor,captain,\nI'm not used to ___ up early.,getting,get,got,to get,x\n\"\"\"Rarely\"\" is closest to ___.\",not often,always,quickly,loudly,x\nShe asked me where I ___.,lived,live,living,do live,\nThere isn't ___ milk left.,any,some,many,a,\nThe film was so ___ that I fell asleep.,boring,bored,bore,bores,\nYou ___ wear a seatbelt. It's the law.,must,might,could,would,\n\"Past tense of \"\"catch\"\"\",caught,catched,cought,catch,\nHe has ___ finished his homework.,already,yet,still,ever,x",
+  "charsOrder": null
  },
  "images": {
   "cimg_ninja_idle": "config/img/cimg_ninja_idle.webp",
@@ -149,7 +159,11 @@
   "cimg_mystic_ult": "config/img/cimg_mystic_ult.webp",
   "cimg_csvb88w_idle": "config/img/cimg_csvb88w_idle.webp",
   "cimg_csvb88w_atk": "config/img/cimg_csvb88w_atk.webp",
-  "cimg_csvb88w_ult": "config/img/cimg_csvb88w_ult.webp"
+  "cimg_csvb88w_ult": "config/img/cimg_csvb88w_ult.webp",
+  "cimg_cbdp44c_idle": "config/img/cimg_cbdp44c_idle.webp",
+  "cimg_cbdp44c_atk": "config/img/cimg_cbdp44c_atk.png",
+  "cimg_cbdp44c_ult": "config/img/cimg_cbdp44c_ult.webp",
+  "cimg_cbdp44c_skill": "config/img/cimg_cbdp44c_skill.png"
  },
  "sounds": {}
 }
