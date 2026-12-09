@@ -225,7 +225,7 @@ body.shake #host,body.shake{animation:shake .45s linear}
 
 /* LOBBY / WINNER / MODALS */
 .screen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);background:radial-gradient(100% 80% at 50% 40%,color-mix(in srgb,var(--bg1) 85%,#000),var(--bg3) 75%)}
-.logo{font-family:var(--fd);font-style:italic;font-size:calc(var(--u)*11);line-height:1;letter-spacing:.04em;color:transparent;background:linear-gradient(180deg,#fffbe0,#ffd23a 45%,#ff7a00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 calc(var(--u)*2) #ff9a00) drop-shadow(0 calc(var(--u)*.7) 0 #000)}
+.logo{display:inline-block;padding:0 .18em .08em .1em;font-family:var(--fd);font-style:italic;font-size:calc(var(--u)*11);line-height:1;letter-spacing:.04em;color:transparent;background:linear-gradient(180deg,#fffbe0,#ffd23a 45%,#ff7a00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 calc(var(--u)*2) #ff9a00) drop-shadow(0 calc(var(--u)*.7) 0 #000)}
 .lobGrid{display:grid;grid-template-columns:calc(58vh * .82) 1fr 1fr;gap:calc(var(--u)*2.4);width:92vw;height:58vh}
 .qrCard{background:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);color:#111;height:58vh;min-width:0;overflow:hidden}
 .qrCard .qr{flex:1 1 0;width:100%;min-height:0}
