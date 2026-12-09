@@ -1150,11 +1150,12 @@ const NET = {peer: null, conns: new Map(), status: 'connecting', retries: 0};
 const KEYS = ['A', 'B'];
 function freshState() {
   return {phase: 'lobby', players: {}, hp: [P.hp, P.hp], maxHp: P.hp, qi: -1, order: [], gold: false, streak: {team: -1, n: 0}, pendingStreak: null,
-    ans: {}, reach: [null, null], first: -1, qStart: 0, qDur: 0, counterEnd: 0, paused: false, pausedAt: 0, winner: null, gen: 0, last: null, votes: {}, voteResult: null};
+    ans: {}, reach: [null, null], first: -1, qStart: 0, qDur: 0, counterEnd: 0, paused: false, pausedAt: 0, winner: null, gen: 0, last: null, votes: {}, voteResult: null, sid: mkCode(8)};
 }
 function saveP() { LS.set('answerclash_prefs', P); }
 let _saveT = 0;
-function saveS() { clearTimeout(_saveT); _saveT = setTimeout(() => { const c = {...S, ans: {}, gen: 0}; LS.set('answerclash_session', c); }, 120); }
+setInterval(() => { if (!IS_PHONE && S) saveS(); }, 60000);   // keeps the 'last used' time fresh while the host page is open
+function saveS() { clearTimeout(_saveT); _saveT = setTimeout(() => { const c = {...S, ans: {}, gen: 0, savedAt: Date.now()}; LS.set('answerclash_session', c); }, 120); }
 
 /* ============================================================
    HOST: FX ENGINE (background canvas + particle canvas)
@@ -1423,7 +1424,7 @@ function startHost() {
     else if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { NET.status = 'error'; renderNet(); setTimeout(() => { if (NET.peer === peer && (peer.disconnected || peer.destroyed)) startHost(); }, 4000); }
   });
 }
-function helloInfo() { return {lang: P.lang, teams: P.teams.map(x => ({name: x.name, color: x.color})), counts: [0, 1].map(i => teamPlayers(i, true).length), pick: P.teamChoice, sw: !!P.teamSwitch, phase: S.phase}; }
+function helloInfo() { return {sid: S.sid, lang: P.lang, teams: P.teams.map(x => ({name: x.name, color: x.color})), counts: [0, 1].map(i => teamPlayers(i, true).length), pick: P.teamChoice, sw: !!P.teamSwitch, phase: S.phase}; }
 function sendTo(pid, m) { const c = NET.conns.get(pid); if (c && c.open) { try { c.send(m); } catch (e) {} } }
 function broadcast(fn) { for (const [pid, c] of NET.conns) { const m = fn(pid); if (m && c.open) { try { c.send(m); } catch (e) {} } } }
 function onClose(conn) {
@@ -1769,7 +1770,7 @@ function skipAction() {
 function newGame(toLobby) {
   S.gen++; voteReset(); const players = S.players;
   for (const p of Object.values(players)) { p.score = 0; p.correct = 0; }
-  const room = S; S = freshState(); S.players = players; void room;
+  const room = S; S = freshState(); S.players = players; S.sid = room.sid || S.sid;
   document.body.classList.remove('goldQ'); clearCenter(); $('#qtext').textContent = ''; $('#goldChip').classList.add('hide'); $('#streakBan').innerHTML = '';
   KEYS.forEach(k => $('#f' + k).classList.remove('ko', 'win', 'attacking', 'lunge'));
   hideScreens();
@@ -2030,8 +2031,11 @@ async function initHost() {
   BANK = parseBank(P.bank).qs;
   S = freshState();
   const old = LS.get('answerclash_session', null);
-  if (old && old.players) {
-    S.players = old.players; for (const p of Object.values(S.players)) p.online = !!p.bot;
+  // a saved game is only resumed if it is unfinished and was used in the last 15 minutes; otherwise start in a fresh lobby (team choice first)
+  const fresh = old && old.phase && old.phase !== 'end' && old.savedAt && Date.now() - old.savedAt < 15 * 60 * 1000;
+  if (old && !fresh) LS.del('answerclash_session');
+  if (old && old.players && fresh) {
+    S.sid = old.sid || S.sid; S.players = old.players; for (const p of Object.values(S.players)) p.online = !!p.bot;
     // ở sảnh: bỏ người chơi cũ (bạn nào còn đang mở link sẽ tự vào lại); đang giữa ván thì giữ để học sinh nối lại
     if (!old.phase || old.phase === 'lobby') for (const id of Object.keys(S.players)) if (!S.players[id].bot) delete S.players[id];
     if (old.phase && !['lobby'].includes(old.phase) && old.order && old.order.length) {
@@ -2962,11 +2966,11 @@ function phMsg(m) {
   if (m.t === 'hello') {
     PH.teams = m.teams; PH.pick = m.pick; PH.counts = m.counts;
     const saved = LS.get('answerclash_phone_' + ROOM_PARAM, null);
-    if (saved && saved.pid) { PH.pid = saved.pid; PH.name = saved.name; phSend({t: 'join', pid: PH.pid, name: PH.name}); }
-    else { phShow('phJoin'); phBuildTeams(); phTop(); }
+    if (saved && saved.pid && saved.sid && saved.sid === m.sid) { PH.pid = saved.pid; PH.name = saved.name; phSend({t: 'join', pid: PH.pid, name: PH.name}); }
+    else { if (saved) LS.del('answerclash_phone_' + ROOM_PARAM); phShow('phJoin'); phBuildTeams(); phTop(); }
   } else if (m.t === 'welcome') {
     PH.pid = m.pid; PH.name = m.name; PH.team = m.team; PH.teams = m.teams; PH.score = m.score || 0; PH.pick = m.pick; PH.sw = !!m.sw; PH.lobby = m.phase === 'lobby' || m.phase === 'voting';
-    LS.set('answerclash_phone_' + ROOM_PARAM, {pid: PH.pid, name: PH.name});
+    LS.set('answerclash_phone_' + ROOM_PARAM, {pid: PH.pid, name: PH.name, sid: m.sid});
     phTop(); phWait();
   } else if (m.t === 'wait') { PH.team = m.team; PH.score = m.score; PH.lobby = !!m.lobby; PH.sw = !!m.sw; phTop(); phWait(); }
   else if (m.t === 'vote') phVoteShow(m);
