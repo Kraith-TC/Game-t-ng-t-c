@@ -386,6 +386,39 @@ body[data-mode=phone]{background:#050201}
 .ph-go{font-size:calc(5 * var(--u));font-weight:900;padding:calc(2.2 * var(--u));border-radius:calc(3 * var(--u));border:0;background:linear-gradient(180deg,#ffe27a,#ff9a00);color:#2a1600;font-family:inherit}
 .ph-go:disabled,.ph-in:disabled{opacity:.55}
 .typeHint{font-weight:800;font-size:calc(var(--u)*2.2);color:#ffe9a8;background:#000c;padding:calc(var(--u)*.4) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);border:1px solid #ffe9a855}
+#voteScr{justify-content:flex-start;align-items:center;padding:2vh 0;gap:calc(var(--u)*1.6);overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2a1608,#0b0603)}
+.vsCols{display:flex;align-items:stretch;gap:calc(var(--u)*2);width:94%;flex:1;min-height:0}
+.vsTeam{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*1.4);border-radius:calc(var(--u)*2);border:calc(var(--u)*.5) solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#000d),#000d);box-shadow:0 0 calc(var(--u)*3) color-mix(in srgb,var(--c) 60%,transparent)}
+.vsTn{font-family:var(--fd);font-size:calc(var(--u)*4.4);color:#fff;letter-spacing:.04em}
+.vsVoted{font-weight:900;font-size:calc(var(--u)*2.2);color:#ffe9a8}
+.vsGrid{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*15),1fr));grid-auto-rows:1fr;gap:calc(var(--u)*1)}
+.vsCard{position:relative;display:flex;flex-direction:column;align-items:center;min-height:0;padding:calc(var(--u)*.6);border-radius:calc(var(--u)*1.4);border:calc(var(--u)*.3) solid #fff3;background:#0009;transition:transform .2s}
+.vsCard.lead{border-color:#ffd23a;box-shadow:0 0 calc(var(--u)*2.5) #ffd23a;transform:scale(1.04)}
+.vsCard img{flex:1;min-height:0;max-width:100%;object-fit:contain}
+.vsNm{font-weight:900;font-size:calc(var(--u)*1.9);color:#fff;text-align:center;line-height:1.05}
+.vsN{position:absolute;top:calc(var(--u)*-1);right:calc(var(--u)*-1);min-width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:#ffd23a;color:#2a1400;font-family:var(--fn);font-weight:900;font-size:calc(var(--u)*2.6);display:flex;align-items:center;justify-content:center;-webkit-text-stroke:0;text-shadow:none}
+.vsN:empty,.vsN[data-z]{display:none}
+.vsMid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1)}
+.vsCnt{font-family:var(--fn);font-weight:900;font-size:calc(var(--u)*14);color:#ffd23a;line-height:1}
+.vsMsg{font-weight:900;font-size:calc(var(--u)*2.4);color:#fff}
+.vrRow{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);flex:1;min-height:0;width:94%}
+.vrCard{flex:1;max-width:calc(var(--u)*55);height:100%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*1.6);border-radius:calc(var(--u)*2.4);border:calc(var(--u)*.6) solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 40%,#000c),#000e);box-shadow:0 0 calc(var(--u)*4) var(--c);animation:vrPop .6s both cubic-bezier(.2,1.4,.4,1)}
+.vrCard img{flex:1;min-height:0;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 calc(var(--u)*2) var(--c))}
+.vrNm{font-family:var(--fd);font-size:calc(var(--u)*5.4);color:#fff}
+.vrSk{font-weight:900;font-size:calc(var(--u)*2.6);color:#ffe9a8}
+.vrV{font-weight:900;font-size:calc(var(--u)*2.2);color:#fff}
+@keyframes vrPop{from{transform:scale(.3) translateY(8vh);opacity:0}to{transform:none;opacity:1}}
+.vGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(2.4 * var(--u));width:100%;max-height:52%;overflow-y:auto;padding:calc(1 * var(--u))}
+.vGrid.c3{grid-template-columns:repeat(3,1fr);gap:calc(1.6 * var(--u))}.vGrid.c3 .vc{padding:calc(1.2 * var(--u))}.vGrid.c3 .vc img{width:calc(17 * var(--u));height:calc(17 * var(--u))}.vGrid.c3 .vn{font-size:.78em}.vGrid.c3 .vf{display:none}
+#phVt{font-size:1.7em}
+.vGrid.res{grid-template-columns:1fr 1fr}
+.vc{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(.6 * var(--u));padding:calc(2 * var(--u));border-radius:calc(3 * var(--u));border:3px solid #fff3;background:#000b;color:#fff;font-family:inherit}
+.vc img{width:calc(26 * var(--u));height:calc(26 * var(--u));object-fit:contain}
+.vc .vn{font-weight:900;font-size:.9em;line-height:1.1}
+.vc .vf{font-size:.62em;color:#ffe9a8;font-weight:800}
+.vc .vt{font-family:var(--fd);font-size:.9em;color:var(--c)}
+.vc.on{border-color:var(--c,#ffd23a);background:color-mix(in srgb,var(--c,#ffd23a) 35%,#000d);box-shadow:0 0 calc(4 * var(--u)) var(--c,#ffd23a),0 0 0 3px #fff;transform:scale(1.03)}
+.vc .vb{position:absolute;top:calc(-1.4 * var(--u));right:calc(-1 * var(--u));min-width:calc(7 * var(--u));height:calc(7 * var(--u));border-radius:50%;background:#ffd23a;color:#2a1400;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9em}
 </style>
 </head>
 <body data-mode="host" data-theme="arena">
@@ -472,6 +505,7 @@ body[data-mode=phone]{background:#050201}
 
   <!-- WINNER -->
   <div class="screen hide" id="charSel" style="z-index:70"></div>
+  <div class="screen hide" id="voteScr" style="z-index:72"></div>
   <div class="screen hide" id="winner">
     <div class="trophy">🏆</div>
     <div class="wname outl" id="wName"></div>
@@ -499,6 +533,7 @@ body[data-mode=phone]{background:#050201}
     <button class="ph-go" id="phGo">JOIN ▶</button>
   </div>
   <div class="ph-s hide" id="phWait"><div class="ph-big">🎮</div><div class="ph-res" id="phWaitT"></div><div class="ph-msg" id="phWaitM"></div><div class="ph-sw" id="phSw"></div></div>
+  <div class="ph-s hide" id="phVote"><div class="ph-res" id="phVt"></div><div class="ph-msg" id="phVm"></div><div class="vGrid" id="phVg"></div><div class="ph-msg" id="phVc"></div><div class="ph-sw" id="phVs"></div></div>
   <div class="ph-s hide" id="phQ">
     <div class="ph-gold hide" id="phGold">⚡ HARD x2 ⚡</div>
     <div class="ph-msg num" id="phQn"></div>
@@ -616,7 +651,7 @@ const DEF = {
     {id: 'mystic', name: 'Mystic', skill: 'METEOR FALL', skillColor: '#ff3d2e', fx: 'meteor', facing: 'right', art: 'mystic', artAtk: 'mysticAtk'},
   ],
   qTime: 20, counter: 3, thr: 60, hp: 100, dmg: 10, dmgAuto: true, dmgEnd: 80, goldEvery: 0, goldMult: 2, revealSec: 4, teamSwitch: true, block: 50, streakBonus: 2,
-  timeoutHit: true, autoNext: false, nextDelay: 4, anim: 3, maxQ: 0, shuffleQ: true, autoTeam: false, teamChoice: true,
+  timeoutHit: true, autoNext: false, voteChars: true, voteTime: 12, nextDelay: 4, anim: 3, maxQ: 0, shuffleQ: true, autoTeam: false, teamChoice: true,
   botAcc: 70, vol: 80, mute: false, catVol: {},
   sizes: {ui: 100, hud: 100, char: 100, q: 100, btn: 100},
   useShared: true, autoFit: true, phoneUrl: '', peerServer: '', fbUrl: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
@@ -630,6 +665,7 @@ const CHAR_TPL = {id: '', name: 'New fighter', skill: 'ULTIMATE', skillColor: '#
    ============================================================ */
 const I = {
   en: {
+    sVote: 'Players vote for their fighter', sVoteH: 'after choosing a team, phones vote; the most votes wins (tie = random)', sVoteT: 'Voting countdown', sVoteTH: '0 = no countdown, the result shows right away', vTitle: 'VOTE YOUR FIGHTER!', vVoted: '{n}/{m} voted', vLeft: 'seconds left', vSkip: 'Show result', vCancel: 'Cancel', vReady: 'FIGHTERS READY!', vStart: '▶ START BATTLE', vBack: 'Back', vVotes: 'Votes: {n}', vHint: 'Tap the fighter for {t}', vEnds: 'Voting ends in {n}s', vWait: 'Waiting for the teacher…',
     q: 'QUESTION', goldChip: '⚡ HARD QUESTION · DAMAGE x2 ⚡', start: '▶ START BATTLE', bots: '🤖 +2 test bots', settings: '⚙️ Settings',
     lobbyNote: 'Scan the QR code with your phone, type your name and pick a team.',
     needQ: 'No questions loaded. Open ⚙️ Settings → Questions.', needUrl: 'Phone link not set. Open ⚙️ Settings → Connect and paste the web address of this file (see the guide).',
@@ -669,6 +705,7 @@ const I = {
     pEnd: 'Game over', pWin: '🎉 Your team won!', pLose: 'Your team lost – good fight!', pDraw: 'Draw!', pScore: 'Your score', pRank: 'Rank in your team', pKicked: 'You were removed from the game.', pLost: 'Connection lost – reconnecting…', pNoRoom: 'Game not found. Check the code / ask the teacher to open the game.', pPaused: '⏸ Paused',
   },
   vi: {
+    sVote: 'Học sinh vote chọn nhân vật', sVoteH: 'sau khi chọn đội, điện thoại hiện màn vote; nhiều phiếu nhất thắng (bằng nhau = ngẫu nhiên)', sVoteT: 'Đếm ngược vote', sVoteTH: '0 = không đếm ngược, hiện kết quả ngay', vTitle: 'VOTE NHÂN VẬT!', vVoted: 'Đã vote {n}/{m}', vLeft: 'giây', vSkip: 'Xem kết quả', vCancel: 'Huỷ', vReady: 'NHÂN VẬT ĐÃ SẴN SÀNG!', vStart: '▶ BẮT ĐẦU', vBack: 'Quay lại', vVotes: 'Phiếu: {n}', vHint: 'Chạm vào nhân vật cho đội {t}', vEnds: 'Còn {n} giây để vote', vWait: 'Chờ thầy cô bắt đầu…',
     q: 'CÂU', goldChip: '⚡ CÂU KHÓ · SÁT THƯƠNG x2 ⚡', start: '▶ BẮT ĐẦU', bots: '🤖 +2 bot thử', settings: '⚙️ Cài đặt',
     lobbyNote: 'Quét mã QR bằng điện thoại, nhập tên và chọn đội.',
     needQ: 'Chưa có câu hỏi. Mở ⚙️ Cài đặt → Câu hỏi.', needUrl: 'Chưa có link cho điện thoại. Mở ⚙️ Cài đặt → Kết nối và dán địa chỉ web của file này (xem hướng dẫn).',
@@ -1113,7 +1150,7 @@ const NET = {peer: null, conns: new Map(), status: 'connecting', retries: 0};
 const KEYS = ['A', 'B'];
 function freshState() {
   return {phase: 'lobby', players: {}, hp: [P.hp, P.hp], maxHp: P.hp, qi: -1, order: [], gold: false, streak: {team: -1, n: 0}, pendingStreak: null,
-    ans: {}, reach: [null, null], first: -1, qStart: 0, qDur: 0, counterEnd: 0, paused: false, pausedAt: 0, winner: null, gen: 0, last: null};
+    ans: {}, reach: [null, null], first: -1, qStart: 0, qDur: 0, counterEnd: 0, paused: false, pausedAt: 0, winner: null, gen: 0, last: null, votes: {}, voteResult: null};
 }
 function saveP() { LS.set('answerclash_prefs', P); }
 let _saveT = 0;
@@ -1352,7 +1389,7 @@ function renderLobby() {
 }
 function setMain() {
   const b = $('#bMain'); b.classList.remove('pulse');
-  if (S.phase === 'lobby') b.textContent = '▶';
+  if (S.phase === 'lobby' || S.phase === 'voting') b.textContent = '▶';
   else if (S.phase === 'between') { b.textContent = S.resume ? t('cont') : t('next'); b.classList.toggle('pulse', !P.autoNext || !!S.resume); }
   else if (S.phase === 'end') b.textContent = '🏆';
   else b.textContent = S.paused ? '▶' : '⏸';
@@ -1408,11 +1445,13 @@ function onMsg(conn, m) {
     conn._pid = pid; NET.conns.set(pid, conn);
     AU.play('join');
     conn.send({t: 'welcome', pid, name: p.name, team: p.team, score: p.score, ...helloInfo()});
-    sendCurrent(pid);
+    sendCurrent(pid); sendVote(pid);
     renderLobby(); renderHUD(); saveS();
+  } else if (m.t === 'vote') {
+    onVoteMsg(conn._pid, m.id);
   } else if (m.t === 'team') {
     const pid = conn._pid; const p = S.players[pid]; if (!p || !P.teamSwitch || S.phase !== 'lobby') return;
-    if (m.team === 0 || m.team === 1) { p.team = m.team; conn.send({t: 'welcome', pid, name: p.name, team: p.team, score: p.score, ...helloInfo()}); renderLobby(); saveS(); }
+    if (m.team === 0 || m.team === 1) { p.team = m.team; if (S.votes) delete S.votes[pid]; conn.send({t: 'welcome', pid, name: p.name, team: p.team, score: p.score, ...helloInfo()}); sendVote(pid); pushTally(); renderLobby(); saveS(); }
   } else if (m.t === 'ans') {
     onAnswer(conn._pid, m.qi, m.c, m.text);
   }
@@ -1478,7 +1517,7 @@ async function startGame(skipCheck) {
   S.gen++;
   let ord = BANK.map((_, i) => i); if (P.shuffleQ) ord = shuffle(ord);
   if (P.maxQ > 0) ord = ord.slice(0, P.maxQ);
-  Object.assign(S, {phase: 'intro', hp: [P.hp, P.hp], maxHp: P.hp, qi: -1, order: ord, streak: {team: -1, n: 0}, pendingStreak: null, winner: null, paused: false, resume: false});
+  Object.assign(S, {phase: 'intro', hp: [P.hp, P.hp], maxHp: P.hp, qi: -1, order: ord, streak: {team: -1, n: 0}, pendingStreak: null, winner: null, paused: false, resume: false, votes: {}, voteResult: null});
   for (const p of Object.values(S.players)) { p.score = 0; p.correct = 0; p.caps = 0; p.dmg = 0; }
   KEYS.forEach(k => $('#f' + k).classList.remove('ko', 'win'));
   hideScreens(); renderHUD(); setMain(); AU.play('start');
@@ -1717,7 +1756,8 @@ function togglePause() {
 }
 function mainAction() {
   AU.init();
-  if (S.phase === 'lobby') startGame();
+  if (S.phase === 'lobby') beginVote();
+  else if (S.phase === 'voting') voteAdvance();
   else if (S.phase === 'between') { if (S.resume) { S.resume = false; } nextQuestion(); }
   else if (S.phase === 'end') $('#winner').classList.remove('hide');
   else togglePause();
@@ -1727,7 +1767,7 @@ function skipAction() {
   else if (S.phase === 'between') nextQuestion();
 }
 function newGame(toLobby) {
-  S.gen++; const players = S.players;
+  S.gen++; voteReset(); const players = S.players;
   for (const p of Object.values(players)) { p.score = 0; p.correct = 0; }
   const room = S; S = freshState(); S.players = players; void room;
   document.body.classList.remove('goldQ'); clearCenter(); $('#qtext').textContent = ''; $('#goldChip').classList.add('hide'); $('#streakBan').innerHTML = '';
@@ -1806,6 +1846,8 @@ function buildSettings() {
     } else if (PTAB === 'pl') {
       p.append(fld(t('sTeamPick'), t('sTeamPickH'), toggle('teamChoice')));
       p.append(fld(t('sTeamSw'), t('sTeamSwH'), toggle('teamSwitch')));
+      p.append(fld(t('sVote'), t('sVoteH'), toggle('voteChars', () => buildSettings())));
+      if (P.voteChars) p.append(fld(t('sVoteT'), t('sVoteTH'), slider('voteTime', 0, 60, 1, 's')));
       p.append(fld(t('sBot'), '', slider('botAcc', 0, 100, 5, '%')));
     } else {
       p.append(fld(t('sMaxQ'), t('sMaxQH'), slider('maxQ', 0, 500, 1, '', () => renderHUD())));
@@ -2022,7 +2064,7 @@ async function initHost() {
     z.append(q, el('div', {class: 'code', text: $('#codeSmall').textContent}), el('div', {class: 'note', text: t('qrClose')}));
     z.onclick = () => z.remove(); $('#host').append(z);
   };
-  $('#lKickOff').onclick = async () => { if (await ask(t('cfKickOff'))) kickOffline(); }; $('#lStart').onclick = () => startGame(); $('#lBots').onclick = () => addBots(2); $('#lChars').onclick = openCharSel;
+  $('#lKickOff').onclick = async () => { if (await ask(t('cfKickOff'))) kickOffline(); }; $('#lStart').onclick = () => beginVote(); $('#lBots').onclick = () => addBots(2); $('#lChars').onclick = openCharSel;
   $('#wBack').onclick = () => $('#winner').classList.add('hide');
   $('#wNew').onclick = () => newGame(false); $('#wLobby').onclick = () => newGame(true);
   $('#htPrev').onclick = () => showHowto(HT - 1); $('#htNext').onclick = () => HT === 4 ? $('#howto').classList.add('hide') : showHowto(HT + 1);
@@ -2691,10 +2733,166 @@ function buildGhPanel(p) {
   p.append(el('div', {class: 'seg'}, b1, b2, tg), msg);
 }
 /* ============================================================
+   CHARACTER VOTE: players vote on their phone for their team's fighter (majority wins, ties are random)
+   flow: lobby (phones can vote) -> teacher presses START -> countdown -> result (both fighters) -> teacher presses START BATTLE
+   ============================================================ */
+const VT = {t: null, end: 0, stage: '', chars: null, lastSec: -1};
+const VCACHE = {};
+function charThumb(c) {
+  const src = charSrc(c, 'idle', '#9aa4ff'), k = c.id + ':' + src.length;
+  if (VCACHE[k]) return Promise.resolve(VCACHE[k]);
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => { try { const s = 96, cv = document.createElement('canvas'); cv.width = cv.height = s; const iw = im.naturalWidth || im.width || 512, ih = im.naturalHeight || im.height || 512, r = Math.min(s / iw, s / ih); cv.getContext('2d').drawImage(im, (s - iw * r) / 2, (s - ih * r) / 2, iw * r, ih * r); res(VCACHE[k] = cv.toDataURL('image/png')); } catch (e) { res(''); } };
+    im.onerror = () => res(''); im.src = src;
+  });
+}
+const fxIcon = c => (FX_TYPES.find(f => f[0] === c.fx) || ['', '✨'])[1];
+async function voteCharList() { return Promise.all(P.chars.map(async c => ({id: c.id, name: c.name, fx: fxIcon(c), skill: c.skill || '', img: await charThumb(c)}))); }
+function voteTally(team) { const r = {}; for (const [pid, id] of Object.entries(S.votes || {})) { const p = S.players[pid]; if (p && p.team === team) r[id] = (r[id] || 0) + 1; } return r; }
+function voteActive() { return !!P.voteChars && P.chars.length > 1 && (S.phase === 'lobby' || S.phase === 'voting'); }
+async function sendVote(pid) {
+  const p = S.players[pid]; if (!p || p.bot || !voteActive()) return;
+  if (!VT.chars) VT.chars = await voteCharList();
+  if (S.voteResult) sendTo(pid, {t: 'vdone', chars: VT.chars, res: S.voteResult, myTeam: p.team});
+  else sendTo(pid, {t: 'vote', chars: VT.chars, mine: (S.votes || {})[pid] || null, tally: voteTally(p.team), end: VT.stage === 'count' ? Math.max(0, VT.end - performance.now()) : null});
+}
+function pushTally() {
+  for (const pid of NET.conns.keys()) { const p = S.players[pid]; if (p && voteActive() && !S.voteResult) sendTo(pid, {t: 'vt', mine: (S.votes || {})[pid] || null, tally: voteTally(p.team)}); }
+  if (VT.stage) renderVoteScr();
+}
+function onVoteMsg(pid, id) {
+  const p = S.players[pid]; if (!p || !voteActive() || S.voteResult) return;
+  if (!P.chars.some(c => c.id === id)) return;
+  S.votes = S.votes || {}; S.votes[pid] = id; pushTally(); saveS();
+}
+async function beginVote() {
+  AU.init();
+  if (!BANK.length) { openSettings('q'); return; }
+  if (teamPlayers(0, true).length === 0 || teamPlayers(1, true).length === 0) { if (!await ask(t('cfEmpty'))) return; }
+  if (!P.voteChars || P.chars.length < 2) { startGame(true); return; }
+  VT.chars = await voteCharList();
+  S.phase = 'voting'; S.voteResult = null; S.votes = S.votes || {};
+  for (const [id, p] of Object.entries(S.players)) if (p.bot && !S.votes[id]) S.votes[id] = P.chars[Math.random() * P.chars.length | 0].id;   // bots vote randomly
+  VT.stage = 'count'; VT.end = performance.now() + Math.max(0, P.voteTime) * 1000; VT.lastSec = -1;
+  $('#voteScr').classList.remove('hide'); setMain(); renderVoteScr(); AU.play('charge');
+  for (const pid of NET.conns.keys()) sendVote(pid);
+  clearInterval(VT.t); VT.t = setInterval(voteTick, 200);
+  if (P.voteTime <= 0) voteResolve();
+}
+function voteTick() {
+  if (S.phase !== 'voting' || VT.stage !== 'count') { clearInterval(VT.t); return; }
+  const left = VT.end - performance.now(); if (left <= 0) { voteResolve(); return; }
+  const sec = Math.ceil(left / 1000), e = $('#vCount'); if (e) e.textContent = sec;
+  if (sec !== VT.lastSec) { VT.lastSec = sec; if (sec <= 5) AU.play('tick'); }
+}
+function voteResolve() {
+  if (VT.stage !== 'count') return;
+  clearInterval(VT.t); VT.stage = 'reveal';
+  const ids = P.chars.map(c => c.id), res = [];
+  for (const ti of [0, 1]) {
+    const tl = voteTally(ti), max = Math.max(0, ...ids.map(id => tl[id] || 0));
+    let top = max === 0 ? [P.teams[ti].char] : ids.filter(id => (tl[id] || 0) === max);   // no votes at all: keep the current fighter
+    const id = top[Math.random() * top.length | 0];
+    res.push({id, name: getChar(id).name, votes: tl[id] || 0, tie: top.length > 1 && max > 0});
+    P.teams[ti].char = id;
+  }
+  S.voteResult = res; saveP(); applyLook(); renderVoteScr(); setMain(); saveS();
+  AU.play('win'); setTimeout(() => confetti(160), 150);
+  for (const pid of NET.conns.keys()) sendVote(pid);
+}
+function voteStart() { clearInterval(VT.t); VT.stage = ''; $('#voteScr').classList.add('hide'); startGame(true); }
+function voteCancel() {
+  clearInterval(VT.t); VT.stage = ''; S.voteResult = null; if (S.phase === 'voting') S.phase = 'lobby';
+  $('#voteScr').classList.add('hide'); setMain(); for (const pid of NET.conns.keys()) sendVote(pid);
+}
+function voteReset() { clearInterval(VT.t); VT.stage = ''; $('#voteScr').classList.add('hide'); }
+function voteAdvance() { if (VT.stage === 'count') voteResolve(); else if (VT.stage === 'reveal') voteStart(); }
+function renderVoteScr() {
+  const box = $('#voteScr'); if (!box || !VT.stage) return; box.innerHTML = '';
+  if (VT.stage === 'count') {
+    box.append(el('div', {class: 'logo', style: 'font-size:calc(var(--u)*6)', text: t('vTitle')}));
+    const cols = el('div', {class: 'vsCols'});
+    [0, 1].forEach(ti => {
+      const tl = voteTally(ti), voters = Object.keys(S.votes || {}).filter(pid => S.players[pid] && S.players[pid].team === ti).length, tot = teamPlayers(ti, true).length;
+      const max = Math.max(0, ...P.chars.map(c => tl[c.id] || 0));
+      const col = el('div', {class: 'vsTeam'}); col.style.setProperty('--c', P.teams[ti].color);
+      col.append(el('div', {class: 'vsTn outl', text: P.teams[ti].name}), el('div', {class: 'vsVoted outl', text: t('vVoted', {n: voters, m: tot})}));
+      const g = el('div', {class: 'vsGrid'});
+      P.chars.forEach(c => {
+        const n = tl[c.id] || 0, cd = el('div', {class: 'vsCard' + (n && n === max ? ' lead' : '')});
+        const im = el('img'); im.src = charSrc(c, 'idle', P.teams[ti].color);
+        cd.append(im, el('div', {class: 'vsNm outl', text: c.name}), el('div', {class: 'vsN outl', text: n || ''}));
+        g.append(cd);
+      });
+      col.append(g); cols.append(col);
+      if (ti === 0) cols.append(el('div', {class: 'vsMid'}, el('div', {class: 'vsCnt outl', id: 'vCount', text: Math.max(0, Math.ceil((VT.end - performance.now()) / 1000))}), el('div', {class: 'vsMsg outl', text: t('vLeft')})));
+    });
+    const sk = el('button', {class: 'bigBtn', text: '⏩ ' + t('vSkip')}), cn = el('button', {class: 'bigBtn sec', text: '✖ ' + t('vCancel')});
+    sk.onclick = voteResolve; cn.onclick = voteCancel;
+    box.append(cols, el('div', {class: 'row'}, cn, sk));
+  } else {
+    box.append(el('div', {class: 'logo', style: 'font-size:calc(var(--u)*6)', text: t('vReady')}));
+    const row = el('div', {class: 'vrRow'});
+    [0, 1].forEach(ti => {
+      const r = S.voteResult[ti], c = getChar(r.id), card = el('div', {class: 'vrCard', style: `--c:${P.teams[ti].color};animation-delay:${ti * .25}s`});
+      const im = el('img'); im.src = artSrc(ti, 'idle'); if (needsFlip(ti)) im.style.transform = 'scaleX(-1)';
+      card.append(el('div', {class: 'vsTn outl', text: P.teams[ti].name}), im, el('div', {class: 'vrNm outl', text: c.name}), el('div', {class: 'vrSk outl', text: fxIcon(c) + ' ' + (c.skill || '')}), el('div', {class: 'vrV outl', text: t('vVotes', {n: r.votes}) + (r.tie ? ' · 🎲' : '')}));
+      row.append(card); if (ti === 0) row.append(el('div', {class: 'csVs outl', text: 'VS'}));
+    });
+    const go = el('button', {class: 'bigBtn pulse', text: t('vStart')}), bk = el('button', {class: 'bigBtn sec', text: '↩ ' + t('vBack')});
+    go.onclick = voteStart; bk.onclick = voteCancel;
+    box.append(row, el('div', {class: 'row'}, bk, go));
+  }
+}
+/* ---------- phone side ---------- */
+function phSwBtn(sw) {
+  sw.innerHTML = '';
+  if (PH.lobby && PH.sw && PH.teams && PH.teams.length > 1) {
+    const o = 1 - PH.team, ot = PH.teams[o];
+    if (ot) { const b = el('button', {class: 'ph-swb', text: '⇄ ' + t('pSw', {t: ot.name})}); b.style.background = ot.color; b.onclick = () => { phSend({t: 'team', team: o}); vib([30]); }; sw.append(b); }
+  }
+}
+function phVoteShow(m) {
+  if (m.chars) PH.vchars = m.chars;
+  PH.vres = null; PH.vmine = m.mine || null; PH.vtally = m.tally || {}; PH.vend = m.end != null ? performance.now() + m.end : null;
+  phVoteRender(); phShow('phVote'); if (PH.vend != null) vib([40, 30, 40]);
+}
+function phVoteRender() {
+  const tm = PH.teams && PH.teams[PH.team], g = $('#phVg'); g.innerHTML = '';
+  if (PH.vres) {
+    $('#phVt').textContent = t('vReady'); $('#phVm').textContent = t('pLook'); $('#phVc').textContent = '';
+    g.className = 'vGrid res';
+    PH.vres.forEach((r, ti) => {
+      const c = (PH.vchars || []).find(x => x.id === r.id) || {}, cd = el('div', {class: 'vc on'}); cd.style.setProperty('--c', PH.teams[ti] ? PH.teams[ti].color : '#fff');
+      const im = el('img'); im.src = c.img || ''; if (ti === 1) im.style.transform = 'scaleX(-1)';
+      cd.append(el('div', {class: 'vt', text: PH.teams[ti] ? PH.teams[ti].name : ''}), im, el('div', {class: 'vn', text: r.name}));
+      g.append(cd);
+    });
+    $('#phVs').innerHTML = ''; return;
+  }
+  g.className = 'vGrid' + ((PH.vchars || []).length > 4 ? ' c3' : '');
+  $('#phVt').textContent = t('vTitle'); $('#phVm').textContent = t('vHint', {t: tm ? tm.name : ''});
+  (PH.vchars || []).forEach(c => {
+    const b = el('button', {class: 'vc' + (PH.vmine === c.id ? ' on' : '')}); if (tm) b.style.setProperty('--c', tm.color);
+    const im = el('img'); im.src = c.img;
+    b.append(im, el('div', {class: 'vn', text: c.name}), el('div', {class: 'vf', text: c.fx + ' ' + c.skill}));
+    const n = (PH.vtally || {})[c.id] || 0; if (n) b.append(el('div', {class: 'vb', text: n}));
+    b.onclick = () => { PH.vmine = c.id; phSend({t: 'vote', id: c.id}); phSnd('tap'); vib(25); phVoteRender(); };
+    g.append(b);
+  });
+  phSwBtn($('#phVs')); phVoteTick();
+}
+function phVoteTick() {
+  if (PH.vres || $('#phVote').classList.contains('hide')) return;
+  $('#phVc').textContent = PH.vend != null ? t('vEnds', {n: Math.max(0, Math.ceil((PH.vend - performance.now()) / 1000))}) : t('vWait');
+}
+setInterval(() => { if (IS_PHONE) phVoteTick(); }, 300);
+/* ============================================================
    PHONE (player) MODE
    ============================================================ */
 const PH = {peer: null, conn: null, pid: null, name: '', team: -1, teams: [], pick: true, score: 0, q: null, deadline: 0, locked: false, ctx: null, retry: 0, kicked: false, lastRes: null};
-function phShow(id) { ['phConnect', 'phJoin', 'phWait', 'phQ', 'phRes', 'phEnd'].forEach(s => $('#' + s).classList.toggle('hide', s !== id)); }
+function phShow(id) { ['phConnect', 'phJoin', 'phWait', 'phVote', 'phQ', 'phRes', 'phEnd'].forEach(s => $('#' + s).classList.toggle('hide', s !== id)); }
 function phSnd(kind) {
   try {
     if (!PH.ctx) PH.ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -2767,10 +2965,13 @@ function phMsg(m) {
     if (saved && saved.pid) { PH.pid = saved.pid; PH.name = saved.name; phSend({t: 'join', pid: PH.pid, name: PH.name}); }
     else { phShow('phJoin'); phBuildTeams(); phTop(); }
   } else if (m.t === 'welcome') {
-    PH.pid = m.pid; PH.name = m.name; PH.team = m.team; PH.teams = m.teams; PH.score = m.score || 0; PH.pick = m.pick; PH.sw = !!m.sw; PH.lobby = m.phase === 'lobby';
+    PH.pid = m.pid; PH.name = m.name; PH.team = m.team; PH.teams = m.teams; PH.score = m.score || 0; PH.pick = m.pick; PH.sw = !!m.sw; PH.lobby = m.phase === 'lobby' || m.phase === 'voting';
     LS.set('answerclash_phone_' + ROOM_PARAM, {pid: PH.pid, name: PH.name});
     phTop(); phWait();
   } else if (m.t === 'wait') { PH.team = m.team; PH.score = m.score; PH.lobby = !!m.lobby; PH.sw = !!m.sw; phTop(); phWait(); }
+  else if (m.t === 'vote') phVoteShow(m);
+  else if (m.t === 'vt') { PH.vmine = m.mine || null; PH.vtally = m.tally || {}; if (!PH.vres && !$('#phVote').classList.contains('hide')) phVoteRender(); }
+  else if (m.t === 'vdone') { if (m.chars) PH.vchars = m.chars; PH.vres = m.res; PH.team = m.myTeam; phVoteRender(); phShow('phVote'); phSnd('ok'); vib([60, 40, 120]); }
   else if (m.t === 'q') phQuestion(m);
   else if (m.t === 'ack') { $('#phQm').textContent = t('pSent'); }
   else if (m.t === 'hurry') { if (!PH.locked) { PH.deadline = performance.now() + m.remain; PH.dur = m.remain; vib([60, 40, 60]); } }
