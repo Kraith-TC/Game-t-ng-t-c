@@ -1164,7 +1164,7 @@ const BG = {c: null, x: null, streaks: [], embers: []};
 const FX = {c: null, x: null, parts: [], rays: []};
 let DPR = 1;
 function sizeCanvases() {
-  DPR = Math.min(2, window.devicePixelRatio || 1);
+  DPR = Math.min(1.5, window.devicePixelRatio || 1);
   for (const o of [BG, FX]) { o.c.width = innerWidth * DPR; o.c.height = innerHeight * DPR; }
 }
 function bgInit() {
@@ -2102,9 +2102,10 @@ function jag(x1, y1, x2, y2, n, amp) {
 }
 function glowLine(f, pts, w, col, core = true) {
   f.globalCompositeOperation = 'lighter'; f.lineCap = 'round'; f.lineJoin = 'round';
-  f.shadowColor = col; f.shadowBlur = 25 * DPR; f.strokeStyle = col; f.lineWidth = w;
-  f.beginPath(); pts.forEach(([x, y], i) => i ? f.lineTo(x, y) : f.moveTo(x, y)); f.stroke();
-  if (core) { f.shadowBlur = 0; f.strokeStyle = '#fff'; f.lineWidth = Math.max(1, w * .35); f.stroke(); }
+  f.shadowBlur = 0;   // no canvas blur (very slow on TV browsers): fake the glow with a wide faint stroke under the line
+  f.beginPath(); pts.forEach(([x, y], i) => i ? f.lineTo(x, y) : f.moveTo(x, y));
+  f.strokeStyle = rgba(col, .22); f.lineWidth = w * 3.2; f.stroke(); f.strokeStyle = col; f.lineWidth = w; f.stroke();
+  if (core) { f.strokeStyle = '#fff'; f.lineWidth = Math.max(1, w * .35); f.stroke(); }
 }
 function smoke(x, y, n = 8, r = 60) {
   for (let i = 0; i < n; i++) {
@@ -2235,32 +2236,36 @@ function drawMeteorRock(f, x, y, R, rot) {
   [[.2, .1, .22], [-.35, .25, .15], [.1, -.4, .13], [-.15, -.1, .1]].forEach(([cx, cy, cr]) => { f.beginPath(); f.arc(cx * R, cy * R, cr * R, 0, 7); f.fill(); });
   f.restore();
 }
+const WS_CACHE = {};
+function windStarSprite(col) {   // drawn ONCE per colour (blur is expensive), then just stamped each frame
+  if (WS_CACHE[col]) return WS_CACHE[col];
+  const R = 100, S = 360, cv = document.createElement('canvas'); cv.width = cv.height = S; const f = cv.getContext('2d'), lt = mixc(col, '#ffffff', .7);
+  f.translate(S / 2, S / 2); f.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 4; i++) {
+    f.save(); f.rotate(i * Math.PI / 2);
+    const gr = f.createLinearGradient(0, 0, R, 0); gr.addColorStop(0, rgba(col, .25)); gr.addColorStop(.6, rgba(lt, .85)); gr.addColorStop(1, '#fff');
+    f.shadowColor = col; f.shadowBlur = 22; f.fillStyle = gr;
+    f.beginPath(); f.moveTo(0, -R * .2); f.quadraticCurveTo(R * .6, -R * .5, R, R * .05); f.quadraticCurveTo(R * .5, R * .02, 0, R * .2); f.closePath(); f.fill(); f.restore();
+  }
+  f.shadowBlur = 0; f.fillStyle = '#fff'; f.beginPath(); f.arc(0, 0, R * .16, 0, 7); f.fill();
+  return WS_CACHE[col] = cv;
+}
 function drawWindStar(f, x, y, R, rot, col) {
-  const lt = mixc(col, '#ffffff', .7), t = performance.now() / 1000;
+  const lt = mixc(col, '#ffffff', .7), sp = windStarSprite(col), k = R / 100, S = sp.width * k;
   glowBall(f, x, y, R * 2.2, [[0, rgba(lt, .55)], [.5, rgba(col, .3)], [1, rgba(col, 0)]]);
   f.save(); f.translate(x, y); f.globalCompositeOperation = 'lighter'; f.lineCap = 'round';
-  for (let g = 0; g < 3; g++) {   // spinning ghosts = motion blur
-    f.save(); f.rotate(rot - g * .3); f.globalAlpha = g ? .28 / g : 1;
-    for (let i = 0; i < 4; i++) {
-      f.save(); f.rotate(i * Math.PI / 2);
-      const gr = f.createLinearGradient(0, 0, R, 0); gr.addColorStop(0, rgba(col, .25)); gr.addColorStop(.6, rgba(lt, .85)); gr.addColorStop(1, '#fff');
-      f.shadowColor = col; f.shadowBlur = 22 * DPR; f.fillStyle = gr;
-      f.beginPath(); f.moveTo(0, -R * .2); f.quadraticCurveTo(R * .6, -R * .5, R, R * .05); f.quadraticCurveTo(R * .5, R * .02, 0, R * .2); f.closePath(); f.fill(); f.restore();
-    }
-    f.restore();
+  for (let g = 0; g < 2; g++) {   // spinning ghost = motion blur
+    f.save(); f.rotate(rot - g * .3); f.globalAlpha = g ? .3 : 1; f.drawImage(sp, -S / 2, -S / 2, S, S); f.restore();
   }
-  f.shadowBlur = 0;
-  for (let i = 0; i < 3; i++) {   // wind streaks circling the blades
-    f.strokeStyle = rgba(lt, .7); f.lineWidth = Math.max(2, R * .06);
-    const ph = -rot * 1.6 + i * 2.09; f.beginPath(); f.arc(0, 0, R * (1.15 + i * .12), ph, ph + 1.1); f.stroke();
-  }
-  f.fillStyle = '#fff'; f.beginPath(); f.arc(0, 0, R * .16, 0, 7); f.fill(); f.restore();
+  f.strokeStyle = rgba(lt, .7); f.lineWidth = Math.max(2, R * .06);
+  for (let i = 0; i < 2; i++) { const ph = -rot * 1.6 + i * 3.14; f.beginPath(); f.arc(0, 0, R * (1.15 + i * .12), ph, ph + 1.1); f.stroke(); }
+  f.restore();
 }
 function drawSkillImg(f, im, x, y, size, rot, col, flip) {
   const s = size / Math.max(im.naturalWidth, im.naturalHeight);
   f.save(); f.translate(x, y); f.rotate(rot); if (flip) f.scale(-1, 1);
-  f.shadowColor = col; f.shadowBlur = 30 * DPR; f.drawImage(im, -im.naturalWidth * s / 2, -im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s);
-  f.shadowBlur = 0; f.globalCompositeOperation = 'lighter'; f.globalAlpha = .12; f.drawImage(im, -im.naturalWidth * s / 2, -im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s); f.restore();
+  f.drawImage(im, -im.naturalWidth * s / 2, -im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s);
+  f.globalCompositeOperation = 'lighter'; f.globalAlpha = .12; f.drawImage(im, -im.naturalWidth * s / 2, -im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s); f.restore();
 }
 
 const FXK = {
@@ -2386,7 +2391,7 @@ const FXK = {
     await chargeUp(c, 420 * A(), (f, x, y, k, r) => drawWindStar(f, x, y, R * k, r * 2, wc), wc);
     AU.fxSnd('windstar');
     await flyProj(c, 480 * A(), (f, p, h) => {
-      afterimages(f, h, (q, a) => { f.globalAlpha = a * .35; drawWindStar(f, q.x, q.y, R * .9, q.rot, wc); }, 4); f.globalAlpha = 1; drawWindStar(f, p.x, p.y, R, p.rot, wc);
+      afterimages(f, h, (q, a) => { f.globalAlpha = a * .35; f.save(); f.translate(q.x, q.y); f.rotate(q.rot); const sp = windStarSprite(wc), S = sp.width * R * .9 / 100; f.globalCompositeOperation = 'lighter'; f.drawImage(sp, -S / 2, -S / 2, S, S); f.restore(); }, 2); f.globalAlpha = 1; drawWindStar(f, p.x, p.y, R, p.rot, wc);
     }, {spin: .55, ease: k => k, step: p => { fxAdd({t: 'spark', x: p.x - rnd(0, 1) * R, y: p.y + rnd(-1, 1) * R, vx: rnd(-3, -1) * (c.att === 0 ? 1 : -1), vy: rnd(-1, 1), g: 0, life: 22, max: 22, s: rnd(3, 6) * DPR, c: '#ffffff'}); }});
   },
   async custom(c) {   // user-made skill picture, used as a projectile
