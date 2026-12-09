@@ -139,6 +139,9 @@ body.goldQ #timer i{background:#ffd23a;box-shadow:0 0 calc(var(--u)*1.4) #ffb700
 @keyframes stFlash{to{color:#ffe066}}
 #result{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6);background:#000d;border:1px solid var(--line);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1) calc(var(--u)*2.4);font-size:calc(var(--u)*2.4*var(--sz-ui));font-weight:800;text-align:center}
 #result:empty{display:none}
+#nextBig{align-self:center;margin-top:calc(var(--u)*1.2);font-family:var(--fd);font-weight:900;letter-spacing:.05em;font-size:calc(var(--u)*5.2*var(--sz-btn));padding:calc(var(--u)*1.2) calc(var(--u)*7);color:#2a1400;background:linear-gradient(180deg,#ffe38a,#ff9d00);border:calc(var(--u)*.3) solid #fff;border-radius:calc(var(--u)*2);box-shadow:0 calc(var(--u)*.6) 0 #8a4a00,0 0 calc(var(--u)*3) #ffb000aa;cursor:pointer;animation:goldPulse 1s infinite}
+#nextBig:hover{filter:brightness(1.12)}
+#nextBig.hide{display:none}
 #result .r1{font-family:var(--fd);font-size:calc(var(--u)*4*var(--sz-ui));letter-spacing:.04em}
 .tb{display:inline-block;padding:0 calc(var(--u)*1);border-radius:calc(var(--u)*.6);border:calc(var(--u)*.25) solid #fff;-webkit-text-stroke:calc(var(--u)*.2) #000;paint-order:stroke fill}
 .tbA{background:var(--cA)}.tbB{background:var(--cB)}
@@ -419,6 +422,7 @@ body[data-mode=phone]{background:#050201}
     <div id="ansLine"></div>
     <div id="status"></div>
     <div id="result"></div>
+    <button id="nextBig" class="hide">▶</button>
   </div>
 
   <div id="joinChip"><div class="qr" id="qrSmall"></div><div class="txt"><div><span class="dot" id="netDot"></span><span id="netTxt">…</span></div><div class="code" id="codeSmall">-----</div><div id="plCount" class="num"></div></div></div>
@@ -630,8 +634,8 @@ const I = {
     lobbyNote: 'Scan the QR code with your phone, type your name and pick a team.',
     needQ: 'No questions loaded. Open ⚙️ Settings → Questions.', needUrl: 'Phone link not set. Open ⚙️ Settings → Connect and paste the web address of this file (see the guide).',
     online: 'Online', offline: 'Offline – check internet', connecting: 'Connecting…', players: 'players',
-    first: '⚡ {t} ANSWERED FIRST! Counter chance…', fastest: '{t} ANSWERED FIRST!', blocked: '🛡 {t} blocked it · damage −{p}%',
-    fullHit: '💥 {t} could not block · full damage', chip: '⏱ Time up · {t} had more correct answers · weak hit', miss: '✖ MISS · nobody reached the target',
+    first: '⚡ {t} ANSWERED FIRST! Counter chance…', fastest: '{t} FIRST!', blocked: '🛡 {t} BLOCKED',
+    fullHit: '💥 {t} NOT BLOCKED', chip: '⏱ Time up · {t} weak hit', miss: '✖ MISS',
     stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', ansLab: 'answered', need: 'Need {n} correct per team',
     kill2: 'DOUBLE KILL', kill3: 'TRIPLE KILL', kill4: 'QUADRA KILL', kill5: 'PENTA KILL', killN: 'UNSTOPPABLE', inRow: '{t} · {n} in a row', shutdown: 'SHUTDOWN!',
     hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · HARD QUESTION · DAMAGE x{m}',
@@ -669,8 +673,8 @@ const I = {
     lobbyNote: 'Quét mã QR bằng điện thoại, nhập tên và chọn đội.',
     needQ: 'Chưa có câu hỏi. Mở ⚙️ Cài đặt → Câu hỏi.', needUrl: 'Chưa có link cho điện thoại. Mở ⚙️ Cài đặt → Kết nối và dán địa chỉ web của file này (xem hướng dẫn).',
     online: 'Đã kết nối', offline: 'Mất kết nối – kiểm tra internet', connecting: 'Đang kết nối…', players: 'người chơi',
-    first: '⚡ {t} ĐÚNG TRƯỚC! Chờ phản đòn…', fastest: '{t} ĐÚNG NHANH NHẤT!', blocked: '🛡 {t} đỡ đòn · giảm {p}% sát thương',
-    fullHit: '💥 {t} không đỡ được · trúng trọn', chip: '⏱ Hết giờ · {t} đúng nhiều hơn · đánh nhẹ', miss: '✖ TRƯỢT · không đội nào đạt mục tiêu',
+    first: '⚡ {t} ĐÚNG TRƯỚC! Chờ phản đòn…', fastest: '{t} NHANH NHẤT!', blocked: '🛡 {t} ĐÃ ĐỠ',
+    fullHit: '💥 {t} KHÔNG ĐỠ ĐƯỢC', chip: '⏱ Hết giờ · {t} đánh nhẹ', miss: '✖ TRƯỢT',
     stats: '{a}: {x}/{y} ✓  ·  {b}: {u}/{v} ✓', answered: '✍ {x}/{y} · 🎯{n}', ansLab: 'đã trả lời', need: 'Mỗi đội cần {n} bạn đúng',
     kill2: 'DOUBLE KILL', kill3: 'TRIPLE KILL', kill4: 'QUADRA KILL', kill5: 'PENTA KILL', killN: 'UNSTOPPABLE', inRow: '{t} · {n} lần liên tiếp', shutdown: 'SHUTDOWN!',
     hit: 'HIT!', goldHit: 'GOLD HIT!', blockedBig: 'BLOCKED!', missBig: 'MISS!', ko: 'K.O.!', ultLab: 'GOLD ART / LIMIT BREAK', ultSub: '{t} · CÂU KHÓ · SÁT THƯƠNG x{m}',
@@ -1353,6 +1357,7 @@ function setMain() {
   else if (S.phase === 'end') b.textContent = '🏆';
   else b.textContent = S.paused ? '▶' : '⏸';
   $('#bPause').textContent = S.paused ? '▶' : '⏸';
+  const nb = $('#nextBig'); nb.classList.toggle('hide', S.phase !== 'between'); nb.textContent = S.resume ? t('cont') : t('next');
 }
 let _fitQ = 0;
 function refit() { cancelAnimationFrame(_fitQ); _fitQ = requestAnimationFrame(() => { fitText($('#qtext'), innerHeight * .1 * (P.sizes.q / 100), 14); }); }
@@ -1999,7 +2004,7 @@ async function initHost() {
   startHost();
   if (!P.howtoSeen) showHowto(0);
   // buttons
-  $('#bMain').onclick = mainAction; $('#bSkip').onclick = skipAction; $('#bPause').onclick = togglePause;
+  $('#bMain').onclick = mainAction; $('#nextBig').onclick = mainAction; $('#bSkip').onclick = skipAction; $('#bPause').onclick = togglePause;
   $('#bPlayers').onclick = () => { $('#players').classList.remove('hide'); renderPlayersPanel(); };
   $('#bFix').onclick = () => { $('#fixP').classList.remove('hide'); renderFix(); };
   $('#bSet').onclick = () => openSettings(); $('#lSet').onclick = () => openSettings();
