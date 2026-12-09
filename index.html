@@ -1419,7 +1419,8 @@ function onMsg(conn, m) {
 }
 function qPayload(pid) {
   const q = BANK[S.order[S.qi]]; if (!q) return null;
-  const perm = shuffle(q.opts.map((_, i) => i));
+  const pk = pid + ':' + S.qi; (S._perm = S._perm && S._perm.qi === S.qi ? S._perm : {qi: S.qi, m: {}});   // same shuffled order for a player if the question is re-sent (reconnect)
+  const perm = S._perm.m[pk] || (S._perm.m[pk] = shuffle(q.opts.map((_, i) => i)));
   const remain = S.phase === 'counter' ? Math.max(0, S.counterEnd - performance.now()) : Math.max(0, S.qDur - (performance.now() - S.qStart));
   return {t: 'q', qi: S.qi, n: S.qi + 1, total: S.order.length, text: q.q, typed: !!q.typed, opts: q.typed ? [] : perm.map(i => [i, q.opts[i]]), gold: S.gold, mult: P.goldMult, remain, paused: S.paused};
 }
