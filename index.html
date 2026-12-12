@@ -419,6 +419,11 @@ body[data-mode=phone]{background:#050201}
 .vc .vt{font-family:var(--fd);font-size:.9em;color:var(--c)}
 .vc.on{border-color:var(--c,#ffd23a);background:color-mix(in srgb,var(--c,#ffd23a) 35%,#000d);box-shadow:0 0 calc(4 * var(--u)) var(--c,#ffd23a),0 0 0 3px #fff;transform:scale(1.03)}
 .vc .vb{position:absolute;top:calc(-1.4 * var(--u));right:calc(-1 * var(--u));min-width:calc(7 * var(--u));height:calc(7 * var(--u));border-radius:50%;background:#ffd23a;color:#2a1400;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9em}
+.ph-nm{margin-top:calc(2 * var(--u));width:100%;display:flex;flex-direction:column;align-items:center;gap:calc(1.4 * var(--u))}
+.ph-nmb{font-family:inherit;font-weight:900;font-size:1em;color:#fff;background:#ffffff22;border:2px dashed #ffe9a8;border-radius:calc(3 * var(--u));padding:calc(1.6 * var(--u)) calc(3 * var(--u))}
+.ph-nmr{display:flex;gap:calc(1.4 * var(--u));width:100%}.ph-nmr.hide{display:none}
+.ph-nmi{flex:1;min-width:0;font-size:1em;padding:calc(1.6 * var(--u));border-radius:calc(2 * var(--u));border:2px solid #ffe9a8;font-family:inherit;font-weight:800}
+.ph-nmg{font-family:inherit;font-weight:900;font-size:1em;padding:0 calc(3 * var(--u));border-radius:calc(2 * var(--u));border:0;background:#ffd23a;color:#2a1400}
 </style>
 </head>
 <body data-mode="host" data-theme="arena">
@@ -656,7 +661,7 @@ const DEF = {
   sizes: {ui: 100, hud: 100, char: 100, q: 100, btn: 100},
   useShared: true, autoFit: true, phoneUrl: '', peerServer: '', fbUrl: '', room: '', howtoSeen: false, bank: SAMPLE_BANK,
 };
-const SND_CATS = ['start', 'charge', 'shoot', 'hit', 'block', 'gold', 'streak', 'tick', 'win', 'join'];
+const SND_CATS = ['start', 'charge', 'shoot', 'hit', 'block', 'gold', 'streak', 'tick', 'win', 'join', 'music'];   // 'music' = looping background music (upload only, shared through config/snd like the others)
 const FX_TYPES = [['orb', '🔮'], ['fire', '🔥'], ['lightning', '⚡'], ['ice', '❄️'], ['slash', '⚔️'], ['beam', '🌀'], ['shuriken', '✴️'], ['meteor', '☄️'], ['windstar', '💨']];
 const CHAR_TPL = {id: '', name: 'New fighter', skill: 'ULTIMATE', skillColor: '#ffcc33', fx: 'orb', facing: 'right', art: 'mystic', artAtk: 'mysticAtk'};
 
@@ -665,7 +670,7 @@ const CHAR_TPL = {id: '', name: 'New fighter', skill: 'ULTIMATE', skillColor: '#
    ============================================================ */
 const I = {
   en: {
-    sVote: 'Players vote for their fighter', sVoteH: 'after choosing a team, phones vote; the most votes wins (tie = random)', sVoteT: 'Voting countdown', sVoteTH: '0 = no countdown, the result shows right away', vTitle: 'VOTE YOUR FIGHTER!', vVoted: '{n}/{m} voted', vLeft: 'seconds left', vSkip: 'Show result', vCancel: 'Cancel', vReady: 'FIGHTERS READY!', vStart: '▶ START BATTLE', vBack: 'Back', vVotes: 'Votes: {n}', vHint: 'Tap the fighter for {t}', vEnds: 'Voting ends in {n}s', vWait: 'Waiting for the teacher…',
+    musicLab: '🎵 Background music' , musicH: 'Plays during the vote and the game, stops at the end. Choose a file (mp3 under ~5 MB), then Settings → Data → Save to GitHub so every computer gets it.', cShowImg: 'Show pictures (character, skill)', cHideImg: 'Hide pictures', pRename: 'Change name', pRenameGo: 'Save', sVote: 'Players vote for their fighter', sVoteH: 'after choosing a team, phones vote; the most votes wins (tie = random)', sVoteT: 'Voting countdown', sVoteTH: '0 = no countdown, the result shows right away', vTitle: 'VOTE YOUR FIGHTER!', vVoted: '{n}/{m} voted', vLeft: 'seconds left', vSkip: 'Show result', vCancel: 'Cancel', vReady: 'FIGHTERS READY!', vStart: '▶ START BATTLE', vBack: 'Back', vVotes: 'Votes: {n}', vHint: 'Tap the fighter for {t}', vEnds: 'Voting ends in {n}s', vWait: 'Waiting for the teacher…',
     q: 'QUESTION', goldChip: '⚡ HARD QUESTION · DAMAGE x2 ⚡', start: '▶ START BATTLE', bots: '🤖 +2 test bots', settings: '⚙️ Settings',
     lobbyNote: 'Scan the QR code with your phone, type your name and pick a team.',
     needQ: 'No questions loaded. Open ⚙️ Settings → Questions.', needUrl: 'Phone link not set. Open ⚙️ Settings → Connect and paste the web address of this file (see the guide).',
@@ -705,7 +710,7 @@ const I = {
     pEnd: 'Game over', pWin: '🎉 Your team won!', pLose: 'Your team lost – good fight!', pDraw: 'Draw!', pScore: 'Your score', pRank: 'Rank in your team', pKicked: 'You were removed from the game.', pLost: 'Connection lost – reconnecting…', pNoRoom: 'Game not found. Check the code / ask the teacher to open the game.', pPaused: '⏸ Paused',
   },
   vi: {
-    sVote: 'Học sinh vote chọn nhân vật', sVoteH: 'sau khi chọn đội, điện thoại hiện màn vote; nhiều phiếu nhất thắng (bằng nhau = ngẫu nhiên)', sVoteT: 'Đếm ngược vote', sVoteTH: '0 = không đếm ngược, hiện kết quả ngay', vTitle: 'VOTE NHÂN VẬT!', vVoted: 'Đã vote {n}/{m}', vLeft: 'giây', vSkip: 'Xem kết quả', vCancel: 'Huỷ', vReady: 'NHÂN VẬT ĐÃ SẴN SÀNG!', vStart: '▶ BẮT ĐẦU', vBack: 'Quay lại', vVotes: 'Phiếu: {n}', vHint: 'Chạm vào nhân vật cho đội {t}', vEnds: 'Còn {n} giây để vote', vWait: 'Chờ thầy cô bắt đầu…',
+    musicLab: '🎵 Nhạc nền', musicH: 'Phát khi vote và trong lúc chơi, tắt khi kết thúc. Chọn file (mp3 dưới ~5 MB), rồi Cài đặt → Dữ liệu → Lưu lên GitHub để mọi máy tự có.', cShowImg: 'Hiện phần hình (nhân vật, skill)', cHideImg: 'Ẩn phần hình', pRename: 'Đổi tên', pRenameGo: 'Lưu', sVote: 'Học sinh vote chọn nhân vật', sVoteH: 'sau khi chọn đội, điện thoại hiện màn vote; nhiều phiếu nhất thắng (bằng nhau = ngẫu nhiên)', sVoteT: 'Đếm ngược vote', sVoteTH: '0 = không đếm ngược, hiện kết quả ngay', vTitle: 'VOTE NHÂN VẬT!', vVoted: 'Đã vote {n}/{m}', vLeft: 'giây', vSkip: 'Xem kết quả', vCancel: 'Huỷ', vReady: 'NHÂN VẬT ĐÃ SẴN SÀNG!', vStart: '▶ BẮT ĐẦU', vBack: 'Quay lại', vVotes: 'Phiếu: {n}', vHint: 'Chạm vào nhân vật cho đội {t}', vEnds: 'Còn {n} giây để vote', vWait: 'Chờ thầy cô bắt đầu…',
     q: 'CÂU', goldChip: '⚡ CÂU KHÓ · SÁT THƯƠNG x2 ⚡', start: '▶ BẮT ĐẦU', bots: '🤖 +2 bot thử', settings: '⚙️ Cài đặt',
     lobbyNote: 'Quét mã QR bằng điện thoại, nhập tên và chọn đội.',
     needQ: 'Chưa có câu hỏi. Mở ⚙️ Cài đặt → Câu hỏi.', needUrl: 'Chưa có link cho điện thoại. Mở ⚙️ Cài đặt → Kết nối và dán địa chỉ web của file này (xem hướng dẫn).',
@@ -799,7 +804,12 @@ function bankToCSV(qs) {
 }
 function typedOk(q, text) {
   const nz = s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().replace(/^[\s.,!?;:"]+|[\s.,!?;:"]+$/g, '');
-  const x = nz(text); return !!x && (q.answers || q.opts).some(a => nz(a) === x);
+  const x = nz(text); if (!x) return false;
+  const ans = (q.answers || q.opts).map(nz);
+  if (ans.includes(x)) return true;
+  // the question shows the first letter(s) as a hint, e.g. "n-...." or "n___": students may type the whole word (nice) OR only the missing part (ice)
+  const hs = [...String(q.q || '').toLowerCase().matchAll(/([a-z]{1,4})\s*(?:[-–_.…*]\s*){2,}/g)].map(m => m[1]);
+  return ans.some(a => hs.some(h => a.length > h.length && a.startsWith(h) && a.slice(h.length) === x));
 }
 function parseBank(text) {
   const qs = [], errs = [];
@@ -893,6 +903,23 @@ const AU = {
   },
 };
 
+const BGM = {   // background music: loops from the vote/start of a game until the game ends
+  src: null, g: null,
+  async start() {
+    AU.init(); if (!AU.ctx || P.mute || !AU.uploads.music || this.src) return;
+    try {
+      if (!AU.bufs.music) { const r = await fetch(AU.uploads.music); AU.bufs.music = await AU.ctx.decodeAudioData(await r.arrayBuffer()); }
+      if (this.src) return;
+      const s = AU.ctx.createBufferSource(), g = AU.ctx.createGain(); s.buffer = AU.bufs.music; s.loop = true;
+      g.gain.value = 0; s.connect(g).connect(AU.master); s.start(); g.gain.setTargetAtTime((P.catVol.music ?? 35) / 100, AU.ctx.currentTime, .6); this.src = s; this.g = g;
+    } catch (e) { console.warn('music failed', e); }
+  },
+  stop() {
+    if (!this.src) return; const s = this.src, g = this.g; this.src = null; this.g = null;
+    try { g.gain.setTargetAtTime(0, AU.ctx.currentTime, .35); } catch (e) {} setTimeout(() => { try { s.stop(); } catch (e) {} }, 1600);
+  },
+  vol() { if (this.g) this.g.gain.value = (P.catVol.music ?? 35) / 100; },
+};
 /* ============================================================
    QR (SVG path from qrcode-generator)
    ============================================================ */
@@ -1448,6 +1475,10 @@ function onMsg(conn, m) {
     conn.send({t: 'welcome', pid, name: p.name, team: p.team, score: p.score, ...helloInfo()});
     sendCurrent(pid); sendVote(pid);
     renderLobby(); renderHUD(); saveS();
+  } else if (m.t === 'rename') {
+    const pid = conn._pid, p = S.players[pid]; if (!p || (S.phase !== 'lobby' && S.phase !== 'voting')) return;
+    const nm = String(m.name || '').replace(/\s+/g, ' ').trim().slice(0, 16); if (!nm) return;
+    p.name = nm; conn.send({t: 'welcome', pid, name: p.name, team: p.team, score: p.score, ...helloInfo()}); sendVote(pid); renderLobby(); renderHUD(); saveS();
   } else if (m.t === 'vote') {
     onVoteMsg(conn._pid, m.id);
   } else if (m.t === 'team') {
@@ -1512,6 +1543,8 @@ function teamBadge(i) { return `<span class="tb tb${KEYS[i]}">${esc(P.teams[i].n
 
 function hideScreens() { ['#lobby', '#winner'].forEach(s => $(s).classList.add('hide')); }
 async function startGame(skipCheck) {
+  clearTimeout(RESET_T); RESET_T = 0;
+  BGM.start();
   AU.init();
   if (!BANK.length) { openSettings('q'); return; }
   if (!skipCheck && (teamPlayers(0, true).length === 0 || teamPlayers(1, true).length === 0)) { if (!await ask(t('cfEmpty'))) return; }
@@ -1726,10 +1759,23 @@ function endPayload(pid) {
   const mates = teamPlayers(p.team).map(([, x]) => x).sort((a, b) => b.score - a.score);
   return {t: 'end', winner: S.winner, myTeam: p.team, score: p.score, rank: mates.indexOf(p) + 1, of: mates.length, correct: p.correct, total: S.qi + 1};
 }
+let RESET_T = 0;
+const RESET_MS = 5 * 60 * 1000;   // 5 minutes after the end screen: everybody is sent back to the join screen with an empty name
+function autoReset() {
+  RESET_T = 0; if (S.phase !== 'end') return;
+  const keep = Object.fromEntries(Object.entries(S.players).filter(([, p]) => p.bot)); S.gen++; voteReset(); BGM.stop();
+  S = freshState(); S.players = keep; S.sid = 's' + mkCode(8);
+  document.body.classList.remove('goldQ'); clearCenter(); $('#qtext').textContent = ''; $('#goldChip').classList.add('hide'); $('#streakBan').innerHTML = '';
+  KEYS.forEach(k => $('#f' + k).classList.remove('ko', 'win', 'attacking', 'lunge'));
+  hideScreens(); $('#lobby').classList.remove('hide');
+  for (const [pid, c] of NET.conns) { if (c.open) { try { c.send({t: 'reset', ...helloInfo()}); } catch (e) {} } c._pid = null; }
+  NET.conns.clear(); renderHUD(); renderLobby(); setMain(); saveS();
+}
 function endGame(w) {
+  clearTimeout(RESET_T); RESET_T = setTimeout(autoReset, RESET_MS);
   S.gen++;
   if (w === undefined || w === null) w = S.hp[0] > S.hp[1] ? 0 : S.hp[1] > S.hp[0] ? 1 : -1;
-  S.winner = w; S.phase = 'end'; document.body.classList.remove('goldQ'); setMain(); saveS();
+  BGM.stop(); S.winner = w; S.phase = 'end'; document.body.classList.remove('goldQ'); setMain(); saveS();
   $('#winner').classList.remove('hide');
   if (w >= 0) {
     $('#winner').style.setProperty('--wc', P.teams[w].color);
@@ -1768,7 +1814,8 @@ function skipAction() {
   else if (S.phase === 'between') nextQuestion();
 }
 function newGame(toLobby) {
-  S.gen++; voteReset(); const players = S.players;
+  clearTimeout(RESET_T); RESET_T = 0;
+  S.gen++; voteReset(); BGM.stop(); const players = S.players;
   for (const p of Object.values(players)) { p.score = 0; p.correct = 0; }
   const room = S; S = freshState(); S.players = players; S.sid = room.sid || S.sid;
   document.body.classList.remove('goldQ'); clearCenter(); $('#qtext').textContent = ''; $('#goldChip').classList.add('hide'); $('#streakBan').innerHTML = '';
@@ -1888,13 +1935,14 @@ function buildSettings() {
     p.append(fld(t('vol'), '', slider('vol', 0, 100, 5, '%', () => AU.setVol())));
     p.append(fld(t('mute'), 'M', toggle('mute', () => { AU.setVol(); applyLook(); })));
     SND_CATS.forEach(cat => {
-      const r = el('input', {type: 'range', min: 0, max: 150, step: 5}); r.value = P.catVol[cat] ?? 100; r.oninput = () => { P.catVol[cat] = +r.value; saveP(); };
-      const pb = el('button', {class: 'btn', text: '▶'}); pb.onclick = () => AU.play(cat);
+      const mus = cat === 'music';
+      const r = el('input', {type: 'range', min: 0, max: 150, step: 5}); r.value = P.catVol[cat] ?? (mus ? 35 : 100); r.oninput = () => { P.catVol[cat] = +r.value; saveP(); if (mus) BGM.vol(); };
+      const pb = el('button', {class: 'btn', text: '▶'}); pb.onclick = () => { if (mus) { BGM.src ? BGM.stop() : BGM.start(); } else AU.play(cat); };
       const fi = el('input', {type: 'file', accept: 'audio/*', class: 'hide'});
-      fi.onchange = async () => { const f = fi.files[0]; if (!f) return; const d = await fileToDataURL(f); AU.uploads[cat] = d; delete AU.bufs[cat]; await IDB.set('snd_' + cat, d); buildSettings(); AU.play(cat); };
+      fi.onchange = async () => { const f = fi.files[0]; if (!f) return; const d = await fileToDataURL(f); if (cat === 'music') BGM.stop(); AU.uploads[cat] = d; delete AU.bufs[cat]; await IDB.set('snd_' + cat, d); buildSettings(); if (cat !== 'music') AU.play(cat); };
       const up = el('button', {class: 'btn y', text: '📂'}); up.onclick = () => fi.click();
-      const rs = el('button', {class: 'btn', text: '↺'}); rs.onclick = async () => { delete AU.uploads[cat]; delete AU.bufs[cat]; await IDB.del('snd_' + cat); buildSettings(); };
-      p.append(fld(cat + (AU.uploads[cat] ? ' 🎵' : ''), '', el('div', {class: 'sl'}, r, pb, up, rs, fi)));
+      const rs = el('button', {class: 'btn', text: '↺'}); rs.onclick = async () => { if (cat === 'music') BGM.stop(); delete AU.uploads[cat]; delete AU.bufs[cat]; await IDB.del('snd_' + cat); buildSettings(); };
+      p.append(fld(mus ? t('musicLab') : cat + (AU.uploads[cat] ? ' 🎵' : ''), mus ? t('musicH') : '', el('div', {class: 'sl'}, r, pb, up, rs, fi)));
     });
   } else if (TAB === 'net') {
     H(t('tabNet'));
@@ -2563,6 +2611,7 @@ function skillRow(c) {
   const rm = el('button', {class: 'btn', text: t('remove')}); rm.onclick = async () => { await IDB.del('cimg_' + c.id + '_skill'); await fitChar(c); buildSettings(); };
   box.append(pvw, el('div', {class: 'seg'}, up, rm), fi); return box;
 }
+const CH_SHOW = new Set();   // characters whose picture fields are currently shown in Settings
 function buildCharsTab(p) {
   p.append(el('h2', {text: t('tabChars')}), el('div', {class: 'hint', text: t('cHint') + ' ' + t('imgHint')}));
   p.append(fld(t('sAutoFit'), t('sAutoFitH'), toggle('autoFit', async () => { await loadImages(); renderFighters(); buildSettings(); })));
@@ -2584,7 +2633,10 @@ function buildCharsTab(p) {
       P.teams.forEach((tm, i) => { if (tm.char === c.id) tm.char = P.chars[i % P.chars.length].id; });
       saveP(); applyLook(); buildSettings();
     };
-    card.append(fld(t('cName'), '', nm), fld(t('skillName'), '', sk), fld(t('skillColor'), '', sc), fld(t('cFx'), '', fxSeg), fld(t('cFacing'), '', face), fld(t('imgSkill'), t('imgSkillH'), skillRow(c)), fld(t('imgSpinL'), '', spinSeg));
+    card.append(fld(t('cName'), '', nm), fld(t('skillName'), '', sk), fld(t('skillColor'), '', sc), fld(t('cFx'), '', fxSeg), fld(t('cFacing'), '', face));
+    const shown = CH_SHOW.has(c.id), imgBox = el('div', {class: shown ? '' : 'hide'});   // picture uploads stay hidden until 'Show images' is pressed
+    const tg = el('button', {class: 'btn', text: (shown ? '🙈 ' + t('cHideImg') : '🖼 ' + t('cShowImg'))}); tg.onclick = () => { shown ? CH_SHOW.delete(c.id) : CH_SHOW.add(c.id); buildSettings(); };
+    if (shown) imgBox.append(fld(t('imgSkill'), t('imgSkillH'), skillRow(c)), fld(t('imgSpinL'), '', spinSeg));
     const slots = el('div', {class: 'slots'});
     [['idle', t('imgIdle')], ['atk', t('imgAtk')], ['ult', t('imgUlt')]].forEach(([s, lab]) => {
       const key = 'c_' + c.id + '_' + s; const pvw = el('div', {class: 'pv'}); const im = el('img'); im.src = charSrc(c, s, '#9aa4ff'); pvw.append(im);
@@ -2594,7 +2646,8 @@ function buildCharsTab(p) {
       const rm = el('button', {class: 'btn', text: t('remove')}); rm.onclick = async () => { await IDB.del('cimg_' + c.id + '_' + s); await fitChar(c); renderFighters(); buildSettings(); };
       slots.append(el('div', {class: 'slot'}, el('b', {text: lab}), pvw, el('div', {class: 'seg'}, up, rm), fi));
     });
-    card.append(slots, el('div', {class: 'seg', style: 'margin-top:1vh'}, pv, pvg, del));
+    if (shown) imgBox.append(slots);
+    card.append(el('div', {class: 'seg', style: 'margin-top:1vh'}, tg), imgBox, el('div', {class: 'seg', style: 'margin-top:1vh'}, pv, pvg, del));
     p.append(card);
   });
   const add = el('button', {class: 'btn y', text: t('cAdd')});
@@ -2776,7 +2829,7 @@ function onVoteMsg(pid, id) {
   S.votes = S.votes || {}; S.votes[pid] = id; pushTally(); saveS();
 }
 async function beginVote() {
-  AU.init();
+  AU.init(); BGM.start();
   if (!BANK.length) { openSettings('q'); return; }
   if (teamPlayers(0, true).length === 0 || teamPlayers(1, true).length === 0) { if (!await ask(t('cfEmpty'))) return; }
   if (!P.voteChars || P.chars.length < 2) { startGame(true); return; }
@@ -2812,6 +2865,7 @@ function voteResolve() {
 }
 function voteStart() { clearInterval(VT.t); VT.stage = ''; $('#voteScr').classList.add('hide'); startGame(true); }
 function voteCancel() {
+  BGM.stop();
   clearInterval(VT.t); VT.stage = ''; S.voteResult = null; if (S.phase === 'voting') S.phase = 'lobby';
   $('#voteScr').classList.add('hide'); setMain(); for (const pid of NET.conns.keys()) sendVote(pid);
 }
@@ -2862,6 +2916,16 @@ function phSwBtn(sw) {
     if (ot) { const b = el('button', {class: 'ph-swb', text: '⇄ ' + t('pSw', {t: ot.name})}); b.style.background = ot.color; b.onclick = () => { phSend({t: 'team', team: o}); vib([30]); }; sw.append(b); }
   }
 }
+function phNameBox(box) {   // visible "change name" control for the lobby / vote screens
+  if (!PH.lobby) return;
+  const wrap = el('div', {class: 'ph-nm'}), b = el('button', {class: 'ph-nmb', text: '✏️ ' + t('pRename') + ': ' + (PH.name || '')});
+  const row = el('div', {class: 'ph-nmr hide'}), inp = el('input', {type: 'text', maxlength: 16, autocomplete: 'off', class: 'ph-nmi'}), go = el('button', {class: 'ph-nmg', text: t('pRenameGo')});
+  inp.value = PH.name || '';
+  b.onclick = () => { row.classList.toggle('hide'); if (!row.classList.contains('hide')) { inp.focus(); inp.select(); } };
+  const send = () => { const n = inp.value.replace(/\s+/g, ' ').trim().slice(0, 16); if (!n) return; phSend({t: 'rename', name: n}); row.classList.add('hide'); vib([30]); };
+  go.onclick = send; inp.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+  row.append(inp, go); wrap.append(b, row); box.append(wrap);
+}
 function phVoteShow(m) {
   if (m.chars) PH.vchars = m.chars;
   PH.vres = null; PH.vmine = m.mine || null; PH.vtally = m.tally || {}; PH.vend = m.end != null ? performance.now() + m.end : null;
@@ -2890,7 +2954,7 @@ function phVoteRender() {
     b.onclick = () => { PH.vmine = c.id; phSend({t: 'vote', id: c.id}); phSnd('tap'); vib(25); phVoteRender(); };
     g.append(b);
   });
-  phSwBtn($('#phVs')); phVoteTick();
+  phSwBtn($('#phVs')); phNameBox($('#phVs')); phVoteTick();
 }
 function phVoteTick() {
   if (PH.vres || $('#phVote').classList.contains('hide')) return;
@@ -2973,6 +3037,10 @@ function phMsg(m) {
     const saved = LS.get('answerclash_phone_' + ROOM_PARAM, null);
     if (saved && saved.pid && saved.sid && saved.sid === m.sid) { PH.pid = saved.pid; PH.name = saved.name; phSend({t: 'join', pid: PH.pid, name: PH.name}); }
     else { if (saved) LS.del('answerclash_phone_' + ROOM_PARAM); phShow('phJoin'); phBuildTeams(); phTop(); }
+  } else if (m.t === 'reset') {   // the host closed the old game: forget the name and start from the join screen again
+    LS.del('answerclash_phone_' + ROOM_PARAM); PH.pid = null; PH.name = ''; PH.team = -1; PH.score = 0; PH.lobby = false; PH.q = null; PH.locked = false;
+    PH.teams = m.teams; PH.pick = m.pick; PH.counts = m.counts; const ni = $('#phNameIn'); if (ni) ni.value = '';
+    phShow('phJoin'); phBuildTeams(); phTop();
   } else if (m.t === 'welcome') {
     PH.pid = m.pid; PH.name = m.name; PH.team = m.team; PH.teams = m.teams; PH.score = m.score || 0; PH.pick = m.pick; PH.sw = !!m.sw; PH.lobby = m.phase === 'lobby' || m.phase === 'voting';
     LS.set('answerclash_phone_' + ROOM_PARAM, {pid: PH.pid, name: PH.name, sid: m.sid});
@@ -3001,6 +3069,7 @@ function phWait() {
     if (ot) { const b = el('button', {class: 'ph-swb', text: '⇄ ' + t('pSw', {t: ot.name})}); b.style.background = ot.color; b.onclick = () => { phSend({t: 'team', team: o}); vib([30]); };
       sw.append(b, el('div', {class: 'ph-msg', text: t('pSwH')})); }
   }
+  phNameBox(sw);
   phShow('phWait');
 }
 function phQuestion(m) {
