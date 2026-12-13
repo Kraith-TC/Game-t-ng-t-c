@@ -426,7 +426,7 @@ body[data-mode=phone]{background:#050201}
 .ph-nmg{font-family:inherit;font-weight:900;font-size:1em;padding:0 calc(3 * var(--u));border-radius:calc(2 * var(--u));border:0;background:#ffd23a;color:#2a1400}
 
 /* two-tab mode: TV tab hides the teacher buttons; teacher tab shows only the control panel and the settings */
-body.tv #bar, body.tv #nextBig, body.tv #lStart, body.tv #lChars, body.tv #lKickOff, body.tv #lBots, body.tv #lSet, body.tv #lHelp, body.tv #wNew, body.tv #wLobby, body.tv #wBack{display:none!important}
+body.tv #bar, body.tv #nextBig, body.tv #lStart, body.tv #lChars, body.tv #lKickOff, body.tv #lBots, body.tv #lSet, body.tv #lSplit, body.tv #bSplit, body.tv #lHelp, body.tv #wNew, body.tv #wLobby, body.tv #wBack{display:none!important}
 body.ctl #host>*:not(#settings):not(#confirm):not(#ctlp){display:none!important}
 body.ctl #host{background:#0b1020;overflow:auto}
 #ctlp{position:absolute;inset:0;overflow:auto;padding:18px 22px;color:#fff;font-family:'Segoe UI',system-ui,Arial,sans-serif;display:flex;flex-direction:column;gap:14px}
@@ -496,6 +496,7 @@ body.ctl #host{background:#0b1020;overflow:auto}
     <button class="tbtn" id="bPause" title="Pause">⏸</button>
     <button class="tbtn" id="bPlayers" title="Players">👥</button>
     <button class="tbtn" id="bFix" title="Fix HP">⚖️</button>
+    <button class="tbtn" id="bSplit" title="Teacher screen + TV screen">🖥️</button>
     <button class="tbtn" id="bSet" title="Settings">⚙️</button>
     <button class="tbtn" id="bHelp" title="How to play">❓</button>
     <button class="tbtn" id="bSize" title="Display size">🔍</button>
@@ -528,6 +529,7 @@ body.ctl #host{background:#0b1020;overflow:auto}
       <button class="bigBtn sec" id="lChars">🥷</button>
       <button class="bigBtn sec" id="lKickOff"></button>
       <button class="bigBtn sec" id="lBots">🤖 +2 test bots</button>
+      <button class="bigBtn sec" id="lSplit">🖥️ Split: teacher screen + TV</button>
       <button class="bigBtn sec" id="lSet">⚙️ Settings</button>
       <button class="bigBtn sec" id="lHelp">❓</button>
     </div>
@@ -3050,7 +3052,14 @@ function syncPrefsFromStorage() {
 function ctlStorage() {
   addEventListener('storage', e => { if (e.key !== 'answerclash_prefs' || !e.newValue) return; clearTimeout(_pT); _pT = setTimeout(syncPrefsFromStorage, 120); });
 }
+// split: this page becomes the TV tab, and the teacher panel opens in its own window (drag whichever to the other screen)
+function splitScreens() {
+  const w = window.open(location.pathname + '?ctl=1', 'answerclash_ctl', 'popup=yes,width=620,height=940');
+  if (!w) { alert(TX('The browser blocked the teacher window. Allow pop-ups for this site, then press the button again.', 'Trình duyệt đã chặn cửa sổ giáo viên. Hãy cho phép cửa sổ bật lên (pop-up) rồi bấm lại.')); return; }
+  document.body.classList.add('tv'); try { history.replaceState(null, '', location.pathname + '?tv=1'); } catch (e) {}
+}
 function initTvLink() {
+  const sp = $('#lSplit'), sb = $('#bSplit'); if (sp) { sp.textContent = '🖥️ ' + TX('Split: teacher screen + TV', 'Tách 2 màn: giáo viên + TV'); sp.onclick = splitScreens; } if (sb) sb.onclick = splitScreens;
   if (URLP.get('tv') === '1') document.body.classList.add('tv');
   ctlStorage(); if (!CHN) return;
   CHN.onmessage = async e => {
@@ -3104,7 +3113,7 @@ function buildCtl() {
   if (!s) { box.append(el('div', {class: 'ctNote', text: TX('Open the TV tab (button above) and drag it to the TV screen. The game runs there; you control it here.', 'Bấm "Mở tab TV" ở trên rồi kéo tab đó sang màn hình TV. Game chạy bên TV, thầy điều khiển ở đây.')})); return; }
   // main controls
   const mc = el('div', {class: 'ctRow big'});
-  mc.append(b(mainL, () => { if (ph === 'lobby' && (!TVW || TVW.closed)) openTv(); cmd(ph === 'end' ? 'again' : 'main'); }, 'main' + (ph === 'between' || ph === 'lobby' ? ' pulse' : '')));
+  mc.append(b(mainL, () => { if (ph === 'lobby' && !s && (!TVW || TVW.closed)) openTv(); cmd(ph === 'end' ? 'again' : 'main'); }, 'main' + (ph === 'between' || ph === 'lobby' ? ' pulse' : '')));
   if (['question', 'counter'].includes(ph)) mc.append(b('⏭ ' + TX('Skip / show answer', 'Bỏ qua / hiện đáp án'), () => cmd('skip')));
   if (ph === 'end') mc.append(b('🏠 ' + TX('Back to lobby', 'Về sảnh'), () => cmd('new')));
   else if (ph !== 'lobby') { mc.append(b('🏁 ' + TX('End game', 'Kết thúc'), async () => { if (await ask(t('cfEnd'))) cmd('end'); }, 'r')); }
