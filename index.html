@@ -3041,6 +3041,25 @@ function initTvLink() {
 let CTL = null;   // last snapshot
 let _aT = 0;
 function ctlAssetsPing() { clearTimeout(_aT); _aT = setTimeout(() => CHN && CHN.postMessage({t: 'assets'}), 900); }
+let TVW = null;
+// open the TV tab as a window on the OTHER screen (Window Management API; asks for permission once). Falls back to a normal window.
+async function openTv() {
+  if (TVW && !TVW.closed) { try { TVW.focus(); } catch (e) {} return; }
+  const url = location.pathname + '?tv=1'; let sc = null;
+  try {
+    if (window.getScreenDetails) {
+      const d = await getScreenDetails(), cur = d.currentScreen;
+      sc = d.screens.find(s => s !== cur && (s.left !== cur.left || s.top !== cur.top)) || null;
+    }
+  } catch (e) { sc = null; }
+  if (sc) {
+    TVW = window.open(url, 'answerclash_tv', `popup=yes,left=${sc.availLeft ?? sc.left},top=${sc.availTop ?? sc.top},width=${sc.availWidth || sc.width},height=${sc.availHeight || sc.height}`);
+    if (TVW) { const go = () => { try { TVW.moveTo(sc.left, sc.top); TVW.resizeTo(sc.width, sc.height); TVW.document.documentElement.requestFullscreen({screen: sc}).catch(() => {}); } catch (e) {} }; setTimeout(go, 600); setTimeout(go, 1600); }
+  } else {
+    TVW = window.open(url, 'answerclash_tv', 'popup=yes,width=1280,height=720');
+    if (!TVW) alert(TX('The browser blocked the TV window. Allow pop-ups for this site, then press the button again.', 'Trình duyệt đã chặn cửa sổ TV. Hãy cho phép cửa sổ bật lên (pop-up) cho trang này rồi bấm lại.'));
+  }
+}
 function cmd(c, extra) { if (CHN) CHN.postMessage({t: 'cmd', c, ...extra}); }
 function ctlTeamName(i) { return esc(P.teams[i].name); }
 function buildCtl() {
@@ -3054,13 +3073,13 @@ function buildCtl() {
     el('div', {class: 'ctChip', text: s ? lab + (s.total ? ' · ' + (s.qi + 1) + '/' + s.total : '') : TX('Waiting for the TV tab…', 'Đang chờ tab TV…')}));
   const hb = el('div', {class: 'ctRow'});
   const b = (txt, fn, cls) => { const x = el('button', {class: 'ctB ' + (cls || ''), text: txt}); x.onclick = fn; return x; };
-  hb.append(b('📺 ' + TX('Open TV tab', 'Mở tab TV'), () => window.open(location.pathname + '?tv=1', 'answerclash_tv')), b('⚙️ ' + TX('Settings', 'Cài đặt'), () => openSettings()),
+  hb.append(b('📺 ' + TX('Open TV tab', 'Mở tab TV'), openTv), b('⚙️ ' + TX('Settings', 'Cài đặt'), () => openSettings()),
     b(P.lang === 'en' ? 'EN' : 'VI', () => { P.lang = P.lang === 'en' ? 'vi' : 'en'; saveP(); applyLook(); buildCtl(); }));
   hd.append(hb); box.append(hd);
   if (!s) { box.append(el('div', {class: 'ctNote', text: TX('Open the TV tab (button above) and drag it to the TV screen. The game runs there; you control it here.', 'Bấm "Mở tab TV" ở trên rồi kéo tab đó sang màn hình TV. Game chạy bên TV, thầy điều khiển ở đây.')})); return; }
   // main controls
   const mc = el('div', {class: 'ctRow big'});
-  mc.append(b(mainL, () => cmd(ph === 'end' ? 'again' : 'main'), 'main' + (ph === 'between' || ph === 'lobby' ? ' pulse' : '')));
+  mc.append(b(mainL, () => { if (ph === 'lobby' && (!TVW || TVW.closed)) openTv(); cmd(ph === 'end' ? 'again' : 'main'); }, 'main' + (ph === 'between' || ph === 'lobby' ? ' pulse' : '')));
   if (['question', 'counter'].includes(ph)) mc.append(b('⏭ ' + TX('Skip / show answer', 'Bỏ qua / hiện đáp án'), () => cmd('skip')));
   if (ph === 'end') mc.append(b('🏠 ' + TX('Back to lobby', 'Về sảnh'), () => cmd('new')));
   else if (ph !== 'lobby') { mc.append(b('🏁 ' + TX('End game', 'Kết thúc'), async () => { if (await ask(t('cfEnd'))) cmd('end'); }, 'r')); }
