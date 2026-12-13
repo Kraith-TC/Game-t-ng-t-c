@@ -22,7 +22,7 @@ body[data-theme=arena]{--bg1:#2b1306;--bg2:#120803;--bg3:#050201;--glow:#ff9a1f;
 body[data-theme=kids]{--bg1:#4b7bff;--bg2:#2a2f9e;--bg3:#120d4a;--glow:#ffe066;--glow2:#fff3b0;--panel:#14124aee;--line:#ffffff66;--floor:#7df9ff;--fd:'Lilita One','Arial Rounded MT Bold','Arial Black',sans-serif;}
 *{box-sizing:border-box}
 html,body{margin:0;height:100dvh;overflow:hidden;background:#000;color:#fff;font-family:var(--fb);-webkit-tap-highlight-color:transparent}
-body[data-mode=host] #phone{display:none}
+body[data-mode=host] #phone,body[data-mode=ctl] #phone{display:none}
 body[data-mode=phone] #host{display:none}
 button{font-family:inherit;cursor:pointer}
 .num{font-family:var(--fn);font-variant-numeric:tabular-nums}
@@ -424,6 +424,28 @@ body[data-mode=phone]{background:#050201}
 .ph-nmr{display:flex;gap:calc(1.4 * var(--u));width:100%}.ph-nmr.hide{display:none}
 .ph-nmi{flex:1;min-width:0;font-size:1em;padding:calc(1.6 * var(--u));border-radius:calc(2 * var(--u));border:2px solid #ffe9a8;font-family:inherit;font-weight:800}
 .ph-nmg{font-family:inherit;font-weight:900;font-size:1em;padding:0 calc(3 * var(--u));border-radius:calc(2 * var(--u));border:0;background:#ffd23a;color:#2a1400}
+
+/* two-tab mode: TV tab hides the teacher buttons; teacher tab shows only the control panel and the settings */
+body.tv #bar, body.tv #nextBig, body.tv #lStart, body.tv #lChars, body.tv #lKickOff, body.tv #lBots, body.tv #lSet, body.tv #lHelp, body.tv #wNew, body.tv #wLobby, body.tv #wBack{display:none!important}
+body.ctl #host>*:not(#settings):not(#confirm):not(#ctlp){display:none!important}
+body.ctl #host{background:#0b1020;overflow:auto}
+#ctlp{position:absolute;inset:0;overflow:auto;padding:18px 22px;color:#fff;font-family:'Segoe UI',system-ui,Arial,sans-serif;display:flex;flex-direction:column;gap:14px}
+.ctH{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ctT{font:900 26px/1 'Segoe UI',sans-serif;color:#ffd24a}
+.ctChip{background:#1d2748;border:2px solid #4b5b99;border-radius:99px;padding:6px 16px;font-weight:800;font-size:20px}
+.ctRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ctRow.big{gap:14px}
+.ctB{background:#26325c;color:#fff;border:2px solid #4b5b99;border-radius:12px;padding:10px 18px;font:800 20px 'Segoe UI',sans-serif;cursor:pointer}
+.ctB:hover{background:#34437a}.ctB.r{border-color:#ff6b6b}.ctB.main{background:#ffb400;color:#2a1800;border-color:#fff;font-size:30px;padding:16px 34px}
+.ctNote{font-size:22px;background:#1d2748;border-radius:14px;padding:18px}
+.ctTeams{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ctTeam{border:4px solid;border-radius:14px;padding:10px;background:#141b36}
+.ctTn{display:inline-block;color:#fff;font-weight:900;font-size:20px;padding:3px 14px;border-radius:8px;text-shadow:0 2px 3px #000a;margin-bottom:6px}
+.ctHp{position:relative;height:30px;background:#000a;border-radius:8px;overflow:hidden;margin:4px 0}.ctHp i{position:absolute;inset:0 auto 0 0}.ctHp span{position:relative;font-weight:900;line-height:30px;padding-left:10px;text-shadow:0 1px 3px #000}
+.ctSt{font-size:20px;font-weight:700}
+.ctQ{background:#141b36;border:2px solid #4b5b99;border-radius:14px;padding:14px 18px}.ctQt{font-size:30px;font-weight:800;margin-bottom:8px}.ctTime{font-size:26px;font-weight:900;color:#ffd24a;margin-bottom:6px}
+.ctO{font-size:24px;padding:4px 10px;border-radius:8px;opacity:.85}.ctO.ok,.ctOk{background:#1a6b3a;font-weight:900;opacity:1;font-size:26px;padding:6px 12px;border-radius:8px}
+.ctPl{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ctPl .ctRow{grid-column:1/3}
+.ctCol{border:3px solid;border-radius:14px;padding:10px;background:#141b36;min-height:80px}
+.ctP{display:flex;align-items:center;gap:8px;font-size:20px;padding:4px 6px;border-bottom:1px solid #ffffff22}.ctP.off{opacity:.45}.ctPn{flex:1;font-weight:700}.ctPs{font-weight:900;color:#ffd24a}
+.ctX{background:#26325c;color:#fff;border:1px solid #4b5b99;border-radius:8px;padding:2px 9px;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body data-mode="host" data-theme="arena">
@@ -1146,6 +1168,7 @@ class FBPhoneConn extends FBEmitter {
 const URLP = new URLSearchParams(location.search);
 const ROOM_PARAM = (URLP.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const IS_PHONE = !!ROOM_PARAM;
+const IS_CTL = !IS_PHONE && URLP.get('ctl') === '1';   // teacher control tab
 function peerOpts(server) {
   const o = {debug: 0, config: {iceCandidatePoolSize: 4, iceServers: [   // several STUN servers + a public TURN relay as a last resort (some Wi-Fi networks block the default Google STUN or peer-to-peer on the same router)
     {urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:global.stun.twilio.com:3478']},
@@ -1154,7 +1177,7 @@ function peerOpts(server) {
   const m = s.replace(/^wss?:\/\/|^https?:\/\//, '').match(/^([^:/]+)(?::(\d+))?(\/.*)?$/); if (!m) return o;
   return {...o, host: m[1], port: +(m[2] || (/^https/.test(s) ? 443 : 9000)), path: m[3] || '/', secure: /^(https|wss):/.test(s)};
 }
-document.body.dataset.mode = IS_PHONE ? 'phone' : 'host';
+document.body.dataset.mode = IS_PHONE ? 'phone' : IS_CTL ? 'ctl' : 'host';
 let P = loadPrefs(LS.get('answerclash_prefs', {}));
 function loadPrefs(saved) {
   const p = deepMerge(DEF, saved || {});
@@ -1856,10 +1879,10 @@ function seg(opts, cur, onPick) {
 const toggle = (key, after) => seg([[true, t('on')], [false, t('off')]], !!P[key], v => { P[key] = v; saveP(); after && after(); });
 let TAB = 'play';
 function openSettings(tab) { if (tab) TAB = tab; $('#settings').classList.remove('hide'); buildSettings(); }
-function closeSettings() { $('#settings').classList.add('hide'); applyLook(); }
+function closeSettings() { $('#settings').classList.add('hide'); applyLook(); if (IS_CTL) buildCtl(); }
 let PTAB = 'time';
 function buildSettings() {
-  const tabs = [['play', t('tabPlay')], ['teams', t('tabTeams')], ['chars', t('tabChars')], ['q', t('tabQ')], ['look', t('tabLook')], ['snd', t('tabSnd')], ['net', t('tabNet')], ['data', t('tabData')]];
+  const tabs = [['play', t('tabPlay')], ['teams', t('tabTeams')], ['chars', t('tabChars')], ['q', t('tabQ')], ['look', t('tabLook')], ['snd', t('tabSnd')], ['net', t('tabNet')], ['data', t('tabData')]].filter(x => !(IS_CTL && x[0] === 'net'));   // network/room settings stay in the TV tab
   const tb = $('#tabs'); tb.innerHTML = '';
   tabs.forEach(([k, lab]) => { const b = el('button', {text: lab, class: k === TAB ? 'on' : ''}); b.onclick = () => { TAB = k; buildSettings(); }; tb.append(b); });
   const c = el('button', {class: 'close', text: t('close')}); c.onclick = closeSettings; tb.append(c);
@@ -2096,8 +2119,8 @@ async function initHost() {
   if (S.phase === 'lobby') $('#lobby').classList.remove('hide');
   else if (S.phase === 'end') { $('#lobby').classList.add('hide'); endGame(S.winner); }
   else { $('#lobby').classList.add('hide'); const q = BANK[S.order[S.qi]]; $('#qtext').textContent = q ? q.q : ''; $('#status').textContent = t('cont'); refit(); }
-  startHost();
-  if (!P.howtoSeen) showHowto(0);
+  startHost(); initTvLink();
+  if (!P.howtoSeen && URLP.get('tv') !== '1') showHowto(0);
   // buttons
   $('#bMain').onclick = mainAction; $('#nextBig').onclick = mainAction; $('#bSkip').onclick = skipAction; $('#bPause').onclick = togglePause;
   $('#bPlayers').onclick = () => { $('#players').classList.remove('hide'); renderPlayersPanel(); };
@@ -2962,6 +2985,144 @@ function phVoteTick() {
 }
 setInterval(() => { if (IS_PHONE) phVoteTick(); }, 300);
 /* ============================================================
+   TWO-TAB MODE: TV tab (the normal host page, ?tv=1 hides its buttons) + teacher tab (?ctl=1)
+   Both tabs are on the same computer and the same website, so they talk through BroadcastChannel,
+   and settings travel through the shared localStorage / IndexedDB (a change in the teacher tab shows on the TV straight away).
+   ============================================================ */
+const CHN = 'BroadcastChannel' in window ? new BroadcastChannel('answerclash_ctl') : null;
+const vi = () => P.lang === 'vi';
+const TX = (en, v) => vi() ? v : en;
+
+/* ---------- TV side ---------- */
+function ctlSnap() {
+  const q = BANK[S.order[S.qi]], now = performance.now();
+  const rem = S.paused ? Math.max(0, S.qDur - (S.pausedAt - S.qStart)) : S.phase === 'counter' ? Math.max(0, S.counterEnd - now) : S.phase === 'question' ? Math.max(0, S.qDur - (now - S.qStart)) : 0;
+  return {t: 'snap', phase: S.phase, paused: !!S.paused, qi: S.qi, total: S.order.length, hp: S.hp, maxHp: S.maxHp, gold: !!S.gold, resume: !!S.resume, rem,
+    q: q ? {q: q.q, ok: q.opts[0], answers: q.answers || [q.opts[0]], opts: q.typed ? [] : q.opts, typed: !!q.typed} : null,
+    stats: [teamStats(0), teamStats(1)], room: P.room, net: NET.status, bank: BANK.length,
+    players: Object.entries(S.players).map(([id, p]) => ({id, name: p.name, team: p.team, online: !!p.online, bot: !!p.bot, score: p.score || 0, ans: S.ans[id] ? (S.ans[id].ok ? 1 : 2) : 0}))};
+}
+function ctlRun(m) {
+  const c = m.c; AU.init();
+  if (c === 'main') mainAction(); else if (c === 'skip') skipAction(); else if (c === 'pause') togglePause();
+  else if (c === 'new') newGame(true); else if (c === 'again') newGame(false); else if (c === 'end') { if (S.phase !== 'lobby' && S.phase !== 'end') endGame(); }
+  else if (c === 'kick') kickPlayer(m.id); else if (c === 'move') movePlayer(m.id); else if (c === 'kickOff') kickOffline(); else if (c === 'bots') addBots(2);
+  else if (c === 'start') beginVote();
+  setMain();
+}
+let _pT = 0;
+function syncPrefsFromStorage() {
+  const np = loadPrefs(LS.get('answerclash_prefs', {})), ob = P.bank, oc = JSON.stringify(P.chars), ot = JSON.stringify(P.teams.map(x => x.char));
+  for (const k of Object.keys(P)) delete P[k]; Object.assign(P, np);
+  AU.setVol(); BGM.vol();
+  if (!IS_CTL) {
+    applyLook(); renderFighters(); renderHUD(); renderLobby(); refit();
+    if (P.bank !== ob) BANK = parseBank(P.bank).qs;
+    if (JSON.stringify(P.chars) !== oc) loadImages().then(renderFighters);
+    if (S.phase === 'lobby' || S.phase === 'voting') { /* nothing else: HP / timers apply to the next game or question */ }
+  } else { applyLook(); if (P.bank !== ob) BANK = parseBank(P.bank).qs; if (!$('#settings').classList.contains('hide')) { /* keep what the teacher is editing */ } else buildCtl(); }
+}
+function ctlStorage() {
+  addEventListener('storage', e => { if (e.key !== 'answerclash_prefs' || !e.newValue) return; clearTimeout(_pT); _pT = setTimeout(syncPrefsFromStorage, 120); });
+}
+function initTvLink() {
+  if (URLP.get('tv') === '1') document.body.classList.add('tv');
+  ctlStorage(); if (!CHN) return;
+  CHN.onmessage = async e => {
+    const m = e.data || {};
+    if (m.t === 'cmd') ctlRun(m);
+    else if (m.t === 'hi') CHN.postMessage(ctlSnap());
+    else if (m.t === 'assets') { await loadImages(); AU.uploads = {}; AU.bufs = {}; await loadSounds(); renderFighters(); if (BGM.src) { BGM.stop(); BGM.start(); } }
+  };
+  setInterval(() => { try { CHN.postMessage(ctlSnap()); } catch (e) {} }, 500);
+}
+
+/* ---------- teacher side ---------- */
+let CTL = null;   // last snapshot
+let _aT = 0;
+function ctlAssetsPing() { clearTimeout(_aT); _aT = setTimeout(() => CHN && CHN.postMessage({t: 'assets'}), 900); }
+function cmd(c, extra) { if (CHN) CHN.postMessage({t: 'cmd', c, ...extra}); }
+function ctlTeamName(i) { return esc(P.teams[i].name); }
+function buildCtl() {
+  const box = $('#ctlp'); if (!box) return;
+  const s = CTL, ph = s ? s.phase : 'lobby';
+  const lab = {lobby: TX('Lobby', 'Sảnh chờ'), voting: TX('Choosing fighters', 'Chọn nhân vật'), intro: TX('Intro', 'Giới thiệu'), counter: TX('Block time', 'Thời gian chặn'), question: TX('Question', 'Đang hỏi'), between: TX('Result', 'Kết quả'), end: TX('Game over', 'Kết thúc')}[ph] || ph;
+  const mainL = !s ? '…' : ph === 'lobby' ? '▶ ' + TX('START BATTLE', 'BẮT ĐẦU') : ph === 'voting' ? '▶ ' + TX('Continue', 'Tiếp tục') : ph === 'between' ? '▶ ' + (s.resume ? TX('Continue', 'Tiếp tục') : TX('Next question', 'Câu tiếp theo')) : ph === 'end' ? '🔁 ' + TX('Play again', 'Chơi lại') : (s.paused ? '▶ ' + TX('Resume', 'Tiếp tục') : '⏸ ' + TX('Pause', 'Dừng'));
+  box.innerHTML = '';
+  const hd = el('div', {class: 'ctH'});
+  hd.append(el('div', {class: 'ctT', text: 'ANSWER CLASH · ' + TX('Teacher', 'Giáo viên')}),
+    el('div', {class: 'ctChip', text: s ? lab + (s.total ? ' · ' + (s.qi + 1) + '/' + s.total : '') : TX('Waiting for the TV tab…', 'Đang chờ tab TV…')}));
+  const hb = el('div', {class: 'ctRow'});
+  const b = (txt, fn, cls) => { const x = el('button', {class: 'ctB ' + (cls || ''), text: txt}); x.onclick = fn; return x; };
+  hb.append(b('📺 ' + TX('Open TV tab', 'Mở tab TV'), () => window.open(location.pathname + '?tv=1', 'answerclash_tv')), b('⚙️ ' + TX('Settings', 'Cài đặt'), () => openSettings()),
+    b(P.lang === 'en' ? 'EN' : 'VI', () => { P.lang = P.lang === 'en' ? 'vi' : 'en'; saveP(); applyLook(); buildCtl(); }));
+  hd.append(hb); box.append(hd);
+  if (!s) { box.append(el('div', {class: 'ctNote', text: TX('Open the TV tab (button above) and drag it to the TV screen. The game runs there; you control it here.', 'Bấm "Mở tab TV" ở trên rồi kéo tab đó sang màn hình TV. Game chạy bên TV, thầy điều khiển ở đây.')})); return; }
+  // main controls
+  const mc = el('div', {class: 'ctRow big'});
+  mc.append(b(mainL, () => cmd(ph === 'end' ? 'again' : 'main'), 'main' + (ph === 'between' || ph === 'lobby' ? ' pulse' : '')));
+  if (['question', 'counter'].includes(ph)) mc.append(b('⏭ ' + TX('Skip / show answer', 'Bỏ qua / hiện đáp án'), () => cmd('skip')));
+  if (ph === 'end') mc.append(b('🏠 ' + TX('Back to lobby', 'Về sảnh'), () => cmd('new')));
+  else if (ph !== 'lobby') { mc.append(b('🏁 ' + TX('End game', 'Kết thúc'), async () => { if (await ask(t('cfEnd'))) cmd('end'); }, 'r')); }
+  if (ph !== 'lobby') mc.append(b('🆕 ' + TX('New game', 'Game mới'), async () => { if (await ask(t('cfNew'))) cmd('new'); }));
+  box.append(mc);
+  // teams
+  const tm = el('div', {class: 'ctTeams'});
+  [0, 1].forEach(i => {
+    const st = s.stats[i], pct = s.maxHp ? Math.max(0, s.hp[i] / s.maxHp * 100) : 0;
+    tm.append(el('div', {class: 'ctTeam', style: `border-color:${P.teams[i].color}`},
+      el('div', {class: 'ctTn', text: P.teams[i].name, style: `background:${P.teams[i].color}`}),
+      el('div', {class: 'ctHp'}, el('i', {style: `width:${pct}%;background:${P.teams[i].color}`}), el('span', {text: 'HP ' + Math.round(s.hp[i]) + '/' + s.maxHp})),
+      el('div', {class: 'ctSt', text: TX('Correct ', 'Đúng ') + st.corr + '/' + st.need + ' · ' + TX('answered ', 'đã trả lời ') + st.tot + '/' + st.on})));
+  });
+  box.append(tm);
+  // question
+  if (s.q && ph !== 'lobby' && ph !== 'voting') {
+    const qd = el('div', {class: 'ctQ'});
+    qd.append(el('div', {class: 'ctQt', text: (s.qi + 1) + '. ' + s.q.q + (s.gold ? '  ⭐' : '')}));
+    if (['question', 'counter'].includes(ph)) qd.append(el('div', {class: 'ctTime', id: 'ctTime', text: '⏱ ' + Math.ceil(s.rem / 1000) + 's' + (s.paused ? '  ⏸' : '')}));
+    if (s.q.typed) qd.append(el('div', {class: 'ctOk', text: '✔ ' + s.q.answers.join('  /  ')}));
+    else s.q.opts.forEach((o, i) => qd.append(el('div', {class: 'ctO' + (i === 0 ? ' ok' : ''), text: (i === 0 ? '✔ ' : '• ') + o})));
+    box.append(qd);
+  }
+  // players
+  const pl = el('div', {class: 'ctPl'});
+  const bar = el('div', {class: 'ctRow'}); bar.append(el('b', {text: TX('Players', 'Người chơi') + ' (' + s.players.filter(p => p.online).length + '/' + s.players.length + ')'}), b('🤖 +2', () => cmd('bots')), b('🧹 ' + TX('Remove offline', 'Xoá người offline'), () => cmd('kickOff')));
+  pl.append(bar);
+  [0, 1].forEach(i => {
+    const col = el('div', {class: 'ctCol', style: `border-color:${P.teams[i].color}`}, el('div', {class: 'ctTn', text: P.teams[i].name, style: `background:${P.teams[i].color}`}));
+    s.players.filter(p => p.team === i).forEach(p => {
+      const r = el('div', {class: 'ctP' + (p.online ? '' : ' off')}, el('span', {class: 'ctPn', text: (p.ans === 1 ? '✅ ' : p.ans === 2 ? '❌ ' : '') + p.name}), el('span', {class: 'ctPs', text: p.score}));
+      const mv = el('button', {class: 'ctX', text: '⇄', title: TX('Move to the other team', 'Chuyển đội')}); mv.onclick = () => cmd('move', {id: p.id});
+      const kk = el('button', {class: 'ctX', text: '✕', title: TX('Kick', 'Đuổi')}); kk.onclick = () => cmd('kick', {id: p.id});
+      r.append(mv, kk); col.append(r);
+    });
+    pl.append(col);
+  });
+  box.append(pl);
+}
+function ctlTick() {
+  const s = CTL; if (!s) return; const e = $('#ctTime'); if (!e) return;
+  if (['question', 'counter'].includes(s.phase) && !s.paused) { const left = Math.max(0, s.rem - (performance.now() - s.at)); e.textContent = '⏱ ' + Math.ceil(left / 1000) + 's'; }
+}
+function initCtl() {
+  document.body.classList.add('ctl');
+  S = freshState(); BANK = parseBank(P.bank).qs;
+  const IS = IDB.set, ID = IDB.del;
+  IDB.set = (...a) => IS(...a).then(r => { ctlAssetsPing(); return r; }); IDB.del = (...a) => ID(...a).then(r => { ctlAssetsPing(); return r; });
+  const p = el('div', {id: 'ctlp'}); $('#host').append(p);
+  applyLook(); Promise.all([loadImages(), loadSounds()]).then(() => {});
+  ctlStorage();
+  $('#ctlp').addEventListener('click', () => AU.init());
+  $('#bSet').onclick = () => openSettings();
+  if (CHN) {
+    CHN.onmessage = e => { const m = e.data; if (m && m.t === 'snap') { const first = !CTL; const key = k => JSON.stringify([k.phase, k.paused, k.qi, k.hp, k.stats, k.players, k.q && k.q.q, k.gold, k.resume]); const ch = first || key(m) !== key(CTL); CTL = m; CTL.at = performance.now(); if (ch && $('#settings').classList.contains('hide')) buildCtl(); } };
+    CHN.postMessage({t: 'hi'});
+    setInterval(() => { if (CTL && performance.now() - CTL.at > 3000) { CTL = null; buildCtl(); } ctlTick(); }, 250);
+  }
+  buildCtl(); setInterval(() => { if (!CTL) CHN && CHN.postMessage({t: 'hi'}); }, 1500);
+}
+/* ============================================================
    PHONE (player) MODE
    ============================================================ */
 const PH = {peer: null, conn: null, pid: null, name: '', team: -1, teams: [], pick: true, score: 0, q: null, deadline: 0, locked: false, ctx: null, retry: 0, kicked: false, lastRes: null};
@@ -3146,7 +3307,7 @@ function initPhone() {
 /* ============================================================
    BOOT
    ============================================================ */
-if (IS_PHONE) initPhone(); else initHost();
+if (IS_PHONE) initPhone(); else if (IS_CTL) initCtl(); else initHost();
 
 </script>
 </body>
