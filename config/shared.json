@@ -1,6 +1,6 @@
 {
- "rev": "mxmv9ehp",
- "saved": "2026-12-14T06:03:09.853Z",
+ "rev": "mxmvbwiu",
+ "saved": "2026-12-14T06:05:06.534Z",
  "prefs": {
   "lang": "en",
   "theme": "arena",
@@ -112,8 +112,8 @@
    }
   ],
   "qTime": 25,
-  "counter": 8,
-  "thr": 50,
+  "counter": 5,
+  "thr": 70,
   "hp": 100,
   "dmg": 10,
   "dmgAuto": true,
