@@ -2016,7 +2016,7 @@ function buildSettings() {
     });
   } else if (TAB === 'net') {
     H(t('tabNet'));
-    const u = el('input', {type: 'text', placeholder: 'https://…/ANSWER_CLASH.html'}); u.value = P.phoneUrl; u.onchange = () => { P.phoneUrl = u.value.trim(); saveP(); renderNet(); renderLobby(); };
+    const u = el('input', {type: 'text', placeholder: 'https://…/index.html'}); u.value = P.phoneUrl; u.onchange = () => { P.phoneUrl = u.value.trim(); saveP(); renderNet(); renderLobby(); };
     p.append(fld(t('netUrl'), t('netUrlH'), u));
     const nb = el('button', {class: 'btn y', text: t('newRoom')}); nb.onclick = async () => { P.room = mkCode(5); saveP(); NET.conns.clear(); for (const p2 of Object.values(S.players)) p2.online = false; startHost(); renderLobby(); buildSettings(); };
     const fbI = el('input', {type: 'text', placeholder: 'https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app'}); fbI.value = P.fbUrl;
