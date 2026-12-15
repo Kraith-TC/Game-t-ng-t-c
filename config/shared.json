@@ -1,6 +1,6 @@
 {
- "rev": "mxmvbwiu",
- "saved": "2026-12-14T06:05:06.534Z",
+ "rev": "mxonx5fi",
+ "saved": "2026-12-15T12:13:13.278Z",
  "prefs": {
   "lang": "en",
   "theme": "arena",
@@ -153,7 +153,10 @@
   },
   "useShared": true,
   "autoFit": true,
-  "bank": "question,correct,wrong1,wrong2,wrong3,hard\nMy brother is ___ than me.,taller,more tall,tallest,more taller,\nToday ___ hotter than yesterday.,is,are,be,am,\nWhich spelling is correct?,bigger,biger,more big,biggerer,\nAn elephant is bigger ___ a horse.,than,then,that,to,\nThis is ___ movie of the year.,the most interesting,the interestingest,more interesting,the more interesting,\nWhich sentence is correct?,My bag is heavier than yours.,My bag heavier than yours.,My bag is heavyer than yours.,My bag is more heavier than yours.,x\nShe is ___ student in our class.,the happiest,the happyest,the most happy,happier than,x\n\"TRUE or FALSE: \"\"A cheetah is faster than a dog.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"My house bigger than your house.\"\"\",False,True,,,\n\"TRUE or FALSE: \"\"This book is more cheap than that one.\"\"\",False,True,,,\n\"TRUE or FALSE: \"\"The superlative of hot is hottest.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"Lan is more beautiful than her sister.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"He is the most tallest boy in the class.\"\"\",False,True,,,x\nA lion is ___ (strong) than a cat.,stronger,,,,\nThis box is ___ (big) than that one.,bigger,,,,\nMaths is ___ (difficult) than Art.,more difficult,,,,\nMy dad ___ (be) older than my mum.,is,,,,\nMinh is taller ___ Nam.,than,,,,\nIt is the ___ (easy) question in the test.,easiest,,,,x\nThese shoes ___ (be / nice) than those ones.,are nicer,,,,x\n"
+  "bank": "question,correct,wrong1,wrong2,wrong3,hard\nMy brother is ___ than me.,taller,more tall,tallest,more taller,\nToday ___ hotter than yesterday.,is,are,be,am,\nWhich spelling is correct?,bigger,biger,more big,biggerer,\nAn elephant is bigger ___ a horse.,than,then,that,to,\nThis is ___ movie of the year.,the most interesting,the interestingest,more interesting,the more interesting,\nWhich sentence is correct?,My bag is heavier than yours.,My bag heavier than yours.,My bag is heavyer than yours.,My bag is more heavier than yours.,x\nShe is ___ student in our class.,the happiest,the happyest,the most happy,happier than,x\n\"TRUE or FALSE: \"\"A cheetah is faster than a dog.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"My house bigger than your house.\"\"\",False,True,,,\n\"TRUE or FALSE: \"\"This book is more cheap than that one.\"\"\",False,True,,,\n\"TRUE or FALSE: \"\"The superlative of hot is hottest.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"Lan is more beautiful than her sister.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"He is the most tallest boy in the class.\"\"\",False,True,,,x\nA lion is ___ (strong) than a cat.,stronger,,,,\nThis box is ___ (big) than that one.,bigger,,,,\nMaths is ___ (difficult) than Art.,more difficult,,,,\nMy dad ___ (be) older than my mum.,is,,,,\nMinh is taller ___ Nam.,than,,,,\nIt is the ___ (easy) question in the test.,easiest,,,,x\nThese shoes ___ (be / nice) than those ones.,are nicer,,,,x\n",
+  "rulesV2": true,
+  "rulesV3": true,
+  "maxQv2": true
  },
  "images": {
   "cimg_ninja_idle": "config/img/cimg_ninja_idle.webp",
