@@ -657,26 +657,30 @@ const mkCode = n => Array.from({length: n}, () => CODE_CH[Math.random() * CODE_C
    CONFIG / DEFAULTS
    ============================================================ */
 const SAMPLE_BANK = `question,correct,wrong1,wrong2,wrong3,hard
+# 1) MULTIPLE CHOICE: correct answer + 1-3 wrong answers
 She ___ to school every day.,goes,go,going,gone,
 They ___ football yesterday.,played,play,plays,playing,
 I have lived here ___ 2019.,since,for,from,at,
 "Opposite of ""cheap""",expensive,cheaper,free,small,
 "If it rains, we ___ at home.",will stay,stayed,would stay,staying,x
-"""Huge"" means very ___.",big,small,old,fast,
 He is ___ than his brother.,taller,tallest,more tall,tall,
-Where ___ you born?,were,was,did,are,
-Choose the correct spelling.,beautiful,beautifull,beatiful,beautyful,
 We ___ dinner when the phone rang.,were having,had,have,are having,x
-"Plural of ""child""",children,childs,childes,childrens,
 A person who flies a plane is a ___.,pilot,driver,sailor,captain,
-I'm not used to ___ up early.,getting,get,got,to get,x
-"""Rarely"" is closest to ___.",not often,always,quickly,loudly,x
-She asked me where I ___.,lived,live,living,do live,
+Where ___ you born?,were,was,did,are,
 There isn't ___ milk left.,any,some,many,a,
-The film was so ___ that I fell asleep.,boring,bored,bore,bores,
-You ___ wear a seatbelt. It's the law.,must,might,could,would,
-"Past tense of ""catch""",caught,catched,cought,catch,
-He has ___ finished his homework.,already,yet,still,ever,x`;
+# 2) TRUE / FALSE: correct = True or False and wrong1 = the other one
+The sun rises in the west.,False,True,,,
+"""Huge"" means very big.",True,False,,,
+"The past tense of ""catch"" is ""catched"".",False,True,,,
+"""Rarely"" means ""not often"".",True,False,,,x
+Penguins can fly.,False,True,,,
+# 3) FILL IN THE GAP: leave wrong1-3 empty and students type the answer (use / for more than one right answer)
+She ___ (go) to school every day.,goes,,,,
+Yesterday we ___ (buy) a new car.,bought,,,,
+I'm h___. Can I have a sandwich?,hungry,,,,
+My favourite c___ is blue.,colour / color,,,,
+"Plural of ""child"": ___",children,,,,
+I'm not used to ___ (get) up early.,getting,,,,x`;
 
 const DEF = {
   lang: 'en', theme: 'arena',
@@ -726,7 +730,7 @@ const I = {
     pcName: 'Computer', sPc: '🤖 Play against the computer (1-on-1)', sPcH: 'One computer player joins the team opposite the student. You still control the questions.', sPcAcc: 'Computer accuracy', sPcMin: 'Computer fastest answer', sPcMax: 'Computer slowest answer', sTeamSw: 'Students can switch team in the waiting room', sTeamSwH: 'adds a switch button on their phone until the game starts', sGrpTime: '⏱ Time', sGrpDmg: '💥 Damage', sGrpPl: '👥 Players', sGrpQ: '❓ Questions', sGrpRule: '⚔️ Rules', sAuto: 'Auto next question (off = teacher presses Next)', sDelay: 'Pause before next', sAnim: 'Animation length', sMaxQ: 'Questions per game', sMaxQH: '0 = use every question you add', sShuffle: 'Shuffle question order', sTeamPick: 'Students pick their team', sTeamPickH: 'off = game balances teams automatically', sBot: 'Test bot accuracy',
     on: 'On', off: 'Off', teamName: 'Team name', teamColor: 'Team colour', skillName: 'Ultimate skill name', skillColor: 'Skill colour', flip: 'Face the other way',
     imgSkill: 'Skill picture (optional)', imgSkillH: 'Upload your own skill shape (PNG, transparent). It flies as the projectile.', imgSpin: 'Spinning', imgStraight: 'Straight', imgSpinL: 'Skill picture motion', imgIdle: 'Standing', imgAtk: 'Attack pose', imgUlt: 'Ultimate art (cut-in)', upload: 'Upload', remove: 'Remove', imgHint: 'PNG with transparent background works best. Missing images fall back to the standing image.',
-    qHint: 'Use a CSV file (Excel / Google Sheets): question, correct, wrong1, wrong2, wrong3, hard. Put x in the hard column to make a question hard (damage ×). Leave wrong1–3 empty for a TYPED question (students type the answer; upper/lower case both count; use "color / colour" for several accepted answers). Import a file or paste here, then press Apply.', apply: '✔ Apply', importF: '📂 Import CSV', template: '⬇ CSV template', exportQ: '⬇ Export CSV', hardN: '{n} hard questions', sample: '↺ Sample questions', qOk: '{n} questions ready.', qErr: 'Line {l} skipped: needs a question, a correct answer and at least one wrong answer.',
+    qHint: 'Use a CSV file (Excel / Google Sheets): question, correct, wrong1, wrong2, wrong3, hard. Put x in the hard column to make a question hard (damage ×). 3 kinds: multiple choice = correct + 1-3 wrong; TRUE/FALSE = correct is True or False and wrong1 is the other one; FILL IN THE GAP = leave wrong1–3 empty and students type the answer (upper/lower case both count; use "color / colour" for several accepted answers). Press the CSV template button to get a file with all 3. Import a file or paste here, then press Apply.', apply: '✔ Apply', importF: '📂 Import CSV', template: '⬇ CSV template', exportQ: '⬇ Export CSV', hardN: '{n} hard questions', sample: '↺ Sample questions', qOk: '{n} questions ready.', qErr: 'Line {l} skipped: needs a question, a correct answer and at least one wrong answer.',
     theme: 'Theme', thArena: '🔥 Arena (teens/adults)', thKids: '🌈 Kids', vol: 'Master volume', mute: 'Mute', preview: '▶', reset: '↺',
     netUrl: 'Phone link (web address of this file)', netUrlH: 'Only needed when you open the game from your computer (file://). If you open it from the web address, it is detected automatically.', room: 'Room code', newRoom: '🔄 New code',
     exp: '⬇ Export settings', imp: '📂 Import settings', factory: '⚠ Factory reset', credits: 'Placeholder fighters: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Network: PeerJS (MIT). QR: qrcode-generator (MIT).',
@@ -766,7 +770,7 @@ const I = {
     pcName: 'Máy', sPc: '🤖 Chơi với máy (1-1)', sPcH: 'Có 1 người chơi máy ở đội đối diện học sinh. Thầy vẫn điều khiển câu hỏi.', sPcAcc: 'Độ chính xác của máy', sPcMin: 'Máy trả lời nhanh nhất', sPcMax: 'Máy trả lời chậm nhất', sTeamSw: 'Học sinh được tự đổi đội ở phòng chờ', sTeamSwH: 'hiện nút đổi đội trên điện thoại cho đến khi game bắt đầu', sGrpTime: '⏱ Thời gian', sGrpDmg: '💥 Sát thương', sGrpPl: '👥 Người chơi', sGrpQ: '❓ Câu hỏi', sGrpRule: '⚔️ Luật', sAuto: 'Tự chuyển câu (tắt = thầy bấm Next)', sDelay: 'Nghỉ trước câu sau', sAnim: 'Độ dài hiệu ứng', sMaxQ: 'Số câu mỗi ván', sMaxQH: '0 = dùng hết mọi câu đã thêm', sShuffle: 'Xáo trộn thứ tự câu', sTeamPick: 'Học sinh tự chọn đội', sTeamPickH: 'tắt = game tự chia đội cho đều', sBot: 'Độ chính xác của bot',
     on: 'Bật', off: 'Tắt', teamName: 'Tên đội', teamColor: 'Màu đội', skillName: 'Tên chiêu cuối', skillColor: 'Màu chiêu', flip: 'Quay mặt ngược lại',
     imgSkill: 'Hình skill (tuỳ chọn)', imgSkillH: 'Tải hình skill của thầy (PNG nền trong suốt). Hình sẽ bay đi như đạn skill.', imgSpin: 'Xoay tròn', imgStraight: 'Bay thẳng', imgSpinL: 'Kiểu bay của hình skill', imgIdle: 'Đứng', imgAtk: 'Tư thế đánh', imgUlt: 'Ảnh chiêu cuối (cut-in)', upload: 'Tải ảnh', remove: 'Xóa', imgHint: 'Ảnh PNG nền trong suốt là đẹp nhất. Thiếu ảnh nào game sẽ dùng ảnh Đứng thay thế.',
-    qHint: 'Dùng file CSV (Excel / Google Sheets): question, correct, wrong1, wrong2, wrong3, hard. Ghi x vào cột hard để đánh dấu câu khó (nhân sát thương). Để trống wrong1–3 = câu ĐIỀN TỪ gõ tay (hoa hay thường đều đúng; ghi "color / colour" nếu nhận nhiều đáp án). Nhập file hoặc dán vào đây rồi bấm Áp dụng.', apply: '✔ Áp dụng', importF: '📂 Nhập CSV', template: '⬇ File CSV mẫu', exportQ: '⬇ Xuất CSV', hardN: '{n} câu khó', sample: '↺ Câu hỏi mẫu', qOk: 'Đã sẵn sàng {n} câu.', qErr: 'Bỏ qua dòng {l}: cần câu hỏi, đáp án đúng và ít nhất 1 đáp án sai.',
+    qHint: 'Dùng file CSV (Excel / Google Sheets): question, correct, wrong1, wrong2, wrong3, hard. Ghi x vào cột hard để đánh dấu câu khó (nhân sát thương). 3 loại: trắc nghiệm = đáp án đúng + 1-3 đáp án sai; ĐÚNG/SAI = correct ghi True hoặc False, wrong1 ghi cái còn lại; ĐIỀN TỪ = để trống wrong1–3, học sinh gõ (hoa hay thường đều đúng; ghi "color / colour" nếu nhận nhiều đáp án). Bấm nút File CSV mẫu để có file đủ 3 loại. Nhập file hoặc dán vào đây rồi bấm Áp dụng.', apply: '✔ Áp dụng', importF: '📂 Nhập CSV', template: '⬇ File CSV mẫu', exportQ: '⬇ Xuất CSV', hardN: '{n} câu khó', sample: '↺ Câu hỏi mẫu', qOk: 'Đã sẵn sàng {n} câu.', qErr: 'Bỏ qua dòng {l}: cần câu hỏi, đáp án đúng và ít nhất 1 đáp án sai.',
     theme: 'Giao diện', thArena: '🔥 Đấu trường (teen/người lớn)', thKids: '🌈 Trẻ em', vol: 'Âm lượng chung', mute: 'Tắt tiếng', preview: '▶', reset: '↺',
     netUrl: 'Link cho điện thoại (địa chỉ web của file này)', netUrlH: 'Chỉ cần khi bạn mở game từ máy tính (file://). Nếu mở bằng địa chỉ web thì game tự nhận.', room: 'Mã phòng', newRoom: '🔄 Đổi mã',
     exp: '⬇ Xuất cài đặt', imp: '📂 Nhập cài đặt', factory: '⚠ Khôi phục gốc', credits: 'Nhân vật mẫu: game-icons.net (darkzaitzev, Delapouite), CC BY 3.0. Kết nối: PeerJS (MIT). QR: qrcode-generator (MIT).',
@@ -838,6 +842,16 @@ const HARD_WORD = /^(hard|difficult|khó|kho|★|\*|x2)$/i, HARD_COL = /^(hard|d
 function bankToCSV(qs) {
   const q = v => /[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
   return '\ufeff' + ['question,correct,wrong1,wrong2,wrong3,hard'].concat(qs.map(o => [o.q, o.typed ? o.answers.join(' / ') : o.opts[0], o.opts[1] || '', o.opts[2] || '', o.opts[3] || '', o.hard ? 'x' : ''].map(q).join(','))).join('\r\n');
+}
+/** Option order: shuffled, but a true/false question (2 options True+False) always shows True first. */
+function optOrder(q) {
+  const ix = q.opts.map((_, i) => i);
+  if (q.opts.length === 2) {
+    const T = /^(true|t|yes|right|correct|đúng|dung)$/i, F = /^(false|f|no|wrong|incorrect|sai)$/i;
+    const a = q.opts.findIndex(o => T.test(String(o).trim())), b = q.opts.findIndex(o => F.test(String(o).trim()));
+    if (a >= 0 && b >= 0 && a !== b) return [a, b];
+  }
+  return shuffle(ix);
 }
 function typedOk(q, text) {
   const nz = s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().replace(/^[\s.,!?;:"]+|[\s.,!?;:"]+$/g, '');
@@ -1530,7 +1544,7 @@ function onMsg(conn, m) {
 function qPayload(pid) {
   const q = BANK[S.order[S.qi]]; if (!q) return null;
   const pk = pid + ':' + S.qi; (S._perm = S._perm && S._perm.qi === S.qi ? S._perm : {qi: S.qi, m: {}});   // same shuffled order for a player if the question is re-sent (reconnect)
-  const perm = S._perm.m[pk] || (S._perm.m[pk] = shuffle(q.opts.map((_, i) => i)));
+  const perm = S._perm.m[pk] || (S._perm.m[pk] = optOrder(q));
   const remain = S.phase === 'counter' ? Math.max(0, S.counterEnd - performance.now()) : Math.max(0, S.qDur - (performance.now() - S.qStart));
   return {t: 'q', qi: S.qi, n: S.qi + 1, total: S.order.length, text: q.q, typed: !!q.typed, opts: q.typed ? [] : perm.map(i => [i, q.opts[i]]), gold: S.gold, mult: P.goldMult, remain, paused: S.paused};
 }
@@ -1992,7 +2006,7 @@ function buildSettings() {
     fi.onchange = async () => { const f = fi.files[0]; if (!f) return; ta.value = await f.text(); apply(); };
     const b1 = el('button', {class: 'btn y', text: t('apply')}); b1.onclick = apply;
     const b2 = el('button', {class: 'btn', text: t('importF')}); b2.onclick = () => fi.click();
-    const b3 = el('button', {class: 'btn', text: t('template')}); b3.onclick = () => download('class_fighter_questions.csv', '\ufeff' + (SAMPLE_BANK.trimEnd() + '\n"Type the past tense of go",went,,,,\n"Type the British spelling of color",colour / color,,,,x').replace(/\n/g, '\r\n'));
+    const b3 = el('button', {class: 'btn', text: t('template')}); b3.onclick = () => download('class_fighter_questions.csv', '\ufeff' + SAMPLE_BANK.trim().replace(/\r?\n/g, '\r\n'));
     const bx = el('button', {class: 'btn', text: t('exportQ')}); bx.onclick = () => download('class_fighter_questions.csv', bankToCSV(parseBank(ta.value).qs));
     const b4 = el('button', {class: 'btn', text: t('sample')}); b4.onclick = () => { ta.value = SAMPLE_BANK; apply(); };
     p.append(el('div', {class: 'seg', style: 'margin-top:1vh'}, b1, b2, b3, bx, b4, fi), info); show();
