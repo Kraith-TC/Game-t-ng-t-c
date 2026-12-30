@@ -1,19 +1,20 @@
 {
- "rev": "mxonx5fi",
- "saved": "2026-12-15T12:13:13.278Z",
+ "rev": "my9x17lv",
+ "saved": "2026-12-30T09:11:28.963Z",
  "prefs": {
   "lang": "en",
   "theme": "arena",
+  "arena": "cyber",
   "teams": [
    {
     "name": "Blue Dragons",
     "color": "#2f8cff",
-    "char": "cbdp44c"
+    "char": "brawler"
    },
    {
     "name": "Red Phoenix",
     "color": "#ff3b4f",
-    "char": "mystic"
+    "char": "ninja"
    }
   ],
   "chars": [
@@ -109,11 +110,21 @@
     "facing": "right",
     "art": "mystic",
     "artAtk": "mysticAtk"
+   },
+   {
+    "id": "cymj8uq",
+    "name": "Teacher Ken",
+    "skill": "Listen everyone!!!!!!",
+    "skillColor": "#3ca305",
+    "fx": "slash",
+    "facing": "left",
+    "art": "mystic",
+    "artAtk": "mysticAtk"
    }
   ],
   "qTime": 25,
-  "counter": 5,
-  "thr": 70,
+  "counter": 8,
+  "thr": 60,
   "hp": 100,
   "dmg": 10,
   "dmgAuto": true,
@@ -137,11 +148,11 @@
   "balOn": true,
   "balGap": 60,
   "botAcc": 95,
-  "pcOn": true,
+  "pcOn": false,
   "pcAcc": 85,
   "pcMin": 5,
   "pcMax": 9,
-  "vol": 80,
+  "vol": 55,
   "mute": false,
   "catVol": {},
   "sizes": {
@@ -153,10 +164,7 @@
   },
   "useShared": true,
   "autoFit": true,
-  "bank": "question,correct,wrong1,wrong2,wrong3,hard\nMy brother is ___ than me.,taller,more tall,tallest,more taller,\nToday ___ hotter than yesterday.,is,are,be,am,\nWhich spelling is correct?,bigger,biger,more big,biggerer,\nAn elephant is bigger ___ a horse.,than,then,that,to,\nThis is ___ movie of the year.,the most interesting,the interestingest,more interesting,the more interesting,\nWhich sentence is correct?,My bag is heavier than yours.,My bag heavier than yours.,My bag is heavyer than yours.,My bag is more heavier than yours.,x\nShe is ___ student in our class.,the happiest,the happyest,the most happy,happier than,x\n\"TRUE or FALSE: \"\"A cheetah is faster than a dog.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"My house bigger than your house.\"\"\",False,True,,,\n\"TRUE or FALSE: \"\"This book is more cheap than that one.\"\"\",False,True,,,\n\"TRUE or FALSE: \"\"The superlative of hot is hottest.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"Lan is more beautiful than her sister.\"\"\",True,False,,,\n\"TRUE or FALSE: \"\"He is the most tallest boy in the class.\"\"\",False,True,,,x\nA lion is ___ (strong) than a cat.,stronger,,,,\nThis box is ___ (big) than that one.,bigger,,,,\nMaths is ___ (difficult) than Art.,more difficult,,,,\nMy dad ___ (be) older than my mum.,is,,,,\nMinh is taller ___ Nam.,than,,,,\nIt is the ___ (easy) question in the test.,easiest,,,,x\nThese shoes ___ (be / nice) than those ones.,are nicer,,,,x\n",
-  "rulesV2": true,
-  "rulesV3": true,
-  "maxQv2": true
+  "bank": "question,correct,wrong1,wrong2,wrong3,hard\nMy sister is very athletic. She can ___ gymnastics really well.,do,does,play,plays,\n\"On Saturdays, we usually ___ basketball at the park near our school.\",play,,,,\n\"Ben broke his arm last week, so he can't plays volleyball with us today.\",FALSE,TRUE,,,x\nCan your little sister ___ (cycle) to school by herself?,cycle,,,,x\nLucy loves martial arts. She can <u>do</u> Taekwondo very well.,TRUE,FALSE,,,\n\"Every winter, Tom ___ skiing in the mountains, and his little brother can ___ really fast too.\",goes / ski,goes / skis,does / ski,plays / skis,x\n\"I am afraid of deep water, so I ___ dive into the swimming pool.\",can't,,,,\n\"In summer, my cousins often ___ diving at the beach.\",go,do,play,make,\n\"My dad is a great swimmer, and he can <u>dives</u> from the high board.\",FALSE,TRUE,,,\n\"It's raining heavily, so Mia ___ skateboarding in the park this afternoon.\",can't go,can't goes,can't do,can't plays,x\n\"Alex is only six years old, but he can skateboard down the hill without falling.\",TRUE,FALSE,,,x\nEmma wants to ___ Taekwondo after school on Tuesdays and Thursdays.,do,,,,\nCan Mark ___ volleyball? We need one more player for our team.,play,plays,do,goes,\n\"Your friend asks what you do on sunny weekends. You say: \"\"I love to <u>play</u> cycling with my dad.\"\"\",FALSE,TRUE,,,\n\"Sarah hurt her knee yesterday, so she can't ___ (do) gymnastics in PE class today.\",do,,,,x\n"
  },
  "images": {
   "cimg_ninja_idle": "config/img/cimg_ninja_idle.webp",
@@ -186,7 +194,10 @@
   "cimg_cbdp44c_skill": "config/img/cimg_cbdp44c_skill.png",
   "cimg_cstbt6k_idle": "config/img/cimg_cstbt6k_idle.png",
   "cimg_cstbt6k_atk": "config/img/cimg_cstbt6k_atk.webp",
-  "cimg_cstbt6k_ult": "config/img/cimg_cstbt6k_ult.webp"
+  "cimg_cstbt6k_ult": "config/img/cimg_cstbt6k_ult.webp",
+  "cimg_cymj8uq_idle": "config/img/cimg_cymj8uq_idle.webp",
+  "cimg_cymj8uq_atk": "config/img/cimg_cymj8uq_atk.webp",
+  "cimg_cymj8uq_ult": "config/img/cimg_cymj8uq_ult.webp"
  },
  "sounds": {
   "snd_music": "config/snd/snd_music.mp3"
