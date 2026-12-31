@@ -1,6 +1,6 @@
 {
- "rev": "myb9m83a",
- "saved": "2026-12-31T07:51:30.934Z",
+ "rev": "myba1se0",
+ "saved": "2026-12-31T08:03:37.080Z",
  "prefs": {
   "lang": "en",
   "theme": "arena",
@@ -192,10 +192,10 @@
   "maxQv2": true
  },
  "images": {
-  "cimg_ninja_idle": "config/img/cimg_ninja_idle.webp",
+  "cimg_ninja_idle": "config/img/cimg_ninja_idle.png",
   "cimg_ninja_atk": "config/img/cimg_ninja_atk.webp",
   "cimg_ninja_ult": "config/img/cimg_ninja_ult.webp",
-  "cimg_brawler_idle": "config/img/cimg_brawler_idle.webp",
+  "cimg_brawler_idle": "config/img/cimg_brawler_idle.png",
   "cimg_brawler_atk": "config/img/cimg_brawler_atk.webp",
   "cimg_brawler_ult": "config/img/cimg_brawler_ult.webp",
   "cimg_archer_idle": "config/img/cimg_archer_idle.webp",
