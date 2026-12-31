@@ -1,20 +1,20 @@
 {
- "rev": "myakc896",
- "saved": "2026-12-30T20:03:54.186Z",
+ "rev": "myb9m83a",
+ "saved": "2026-12-31T07:51:30.934Z",
  "prefs": {
   "lang": "en",
   "theme": "arena",
-  "arena": "cyber",
+  "arena": "sky",
   "teams": [
    {
     "name": "Blue Dragons",
     "color": "#2f8cff",
-    "char": "brawler"
+    "char": "cmsfnnw"
    },
    {
     "name": "Red Phoenix",
     "color": "#ff3b4f",
-    "char": "ninja"
+    "char": "cn6ek4r"
    }
   ],
   "chars": [
@@ -129,7 +129,19 @@
     "fx": "orb",
     "facing": "right",
     "art": "mystic",
-    "artAtk": "mysticAtk"
+    "artAtk": "mysticAtk",
+    "imgSpin": true
+   },
+   {
+    "id": "cmsfnnw",
+    "name": "Lionel Messi",
+    "skill": "GOAT!!!!~~~~",
+    "skillColor": "#0f9af0",
+    "fx": "orb",
+    "facing": "left",
+    "art": "mystic",
+    "artAtk": "mysticAtk",
+    "imgSpin": true
    }
   ],
   "qTime": 25,
@@ -138,13 +150,13 @@
   "hp": 100,
   "dmg": 10,
   "dmgAuto": true,
-  "dmgEnd": 75,
+  "dmgEnd": 90,
   "goldEvery": 3,
   "goldMult": 2.5,
   "revealSec": 4,
   "teamSwitch": false,
-  "block": 40,
-  "streakBonus": 2,
+  "block": 50,
+  "streakBonus": 0,
   "timeoutHit": true,
   "autoNext": false,
   "voteChars": true,
@@ -156,7 +168,7 @@
   "autoTeam": false,
   "teamChoice": true,
   "balOn": true,
-  "balGap": 60,
+  "balGap": 70,
   "botAcc": 95,
   "pcOn": false,
   "pcAcc": 85,
@@ -214,7 +226,11 @@
   "cimg_cn6ek4r_idle": "config/img/cimg_cn6ek4r_idle.webp",
   "cimg_cn6ek4r_atk": "config/img/cimg_cn6ek4r_atk.webp",
   "cimg_cn6ek4r_ult": "config/img/cimg_cn6ek4r_ult.webp",
-  "cimg_cn6ek4r_skill": "config/img/cimg_cn6ek4r_skill.webp"
+  "cimg_cn6ek4r_skill": "config/img/cimg_cn6ek4r_skill.webp",
+  "cimg_cmsfnnw_idle": "config/img/cimg_cmsfnnw_idle.webp",
+  "cimg_cmsfnnw_atk": "config/img/cimg_cmsfnnw_atk.webp",
+  "cimg_cmsfnnw_ult": "config/img/cimg_cmsfnnw_ult.webp",
+  "cimg_cmsfnnw_skill": "config/img/cimg_cmsfnnw_skill.webp"
  },
  "sounds": {
   "snd_music": "config/snd/snd_music.bin"
